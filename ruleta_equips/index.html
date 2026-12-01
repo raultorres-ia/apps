@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Raül Torres Cobos">
+  <meta name="description" content="Ruleta per triar una persona a l'atzar i generador d'equips aleatoris per a la pissarra digital de classe.">
+  <meta name="theme-color" content="#5b3df5">
+  <title>Ruleta i equips</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%A1%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estil.css">
+</head>
+<body>
+  <a class="salta" href="#escenari">Salta al contingut principal</a>
+
+  <div class="fons" aria-hidden="true">
+    <span class="bombolla b1"></span><span class="bombolla b2"></span><span class="bombolla b3"></span>
+  </div>
+
+  <header class="cap">
+    <div class="marca">
+      <span class="logo" aria-hidden="true">🎡</span>
+      <div>
+        <h1>Ruleta i equips</h1>
+        <p class="lema">Tria a l'atzar i fes equips en un moment</p>
+      </div>
+    </div>
+    <div class="accions-cap">
+      <button type="button" id="btn-so" class="btn-icona" aria-pressed="true" title="Activa o desactiva el so">
+        <span aria-hidden="true" id="icona-so">🔊</span><span class="text-btn">So</span>
+      </button>
+      <button type="button" id="btn-pantalla" class="btn-icona" aria-pressed="false" title="Mode pantalla completa">
+        <span aria-hidden="true">⛶</span><span class="text-btn">Pantalla completa</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="graella">
+    <section class="panell llista" aria-labelledby="t-llista">
+      <h2 id="t-llista"><span aria-hidden="true">👥</span> Participants</h2>
+
+      <label for="noms" class="etiqueta">Escriu o enganxa els noms (un per línia)</label>
+      <textarea id="noms" rows="9" spellcheck="false" autocomplete="off"
+        placeholder="Persona 1&#10;Persona 2&#10;Persona 3&#10;…"></textarea>
+      <p class="comptador" id="comptador" aria-live="polite">Encara no hi ha cap participant</p>
+
+      <div class="bloc-numeros">
+        <p class="etiqueta" id="t-numeros">O bé fes servir números de llista</p>
+        <div class="fila">
+          <label for="n-total" class="sr">Quants números?</label>
+          <span class="prefix" aria-hidden="true">1 a</span>
+          <input type="number" id="n-total" min="2" max="99" value="25" inputmode="numeric" aria-describedby="t-numeros">
+          <button type="button" id="btn-numeros" class="btn secundari">🔢 Genera els números</button>
+        </div>
+      </div>
+
+      <div class="fila botons-llista">
+        <button type="button" id="btn-buida" class="btn suau">🧹 Buida la llista</button>
+      </div>
+
+      <div class="privacitat">
+        <label class="interruptor">
+          <input type="checkbox" id="desar">
+          <span class="pista" aria-hidden="true"></span>
+          <span>Recorda la llista en aquest navegador</span>
+        </label>
+        <button type="button" id="btn-esborra" class="btn-enllac">🗑️ Esborra les dades desades</button>
+        <p class="nota">Els noms no surten mai d'aquest dispositiu. Si no actives l'opció, s'oblidaran en tancar la pàgina.</p>
+      </div>
+    </section>
+
+    <section class="panell escenari" id="escenari" tabindex="-1" aria-label="Ruleta i equips">
+      <div class="pestanyes" role="tablist" aria-label="Eines">
+        <button type="button" role="tab" id="tab-ruleta" aria-controls="pan-ruleta" aria-selected="true">🎡 Ruleta</button>
+        <button type="button" role="tab" id="tab-equips" aria-controls="pan-equips" aria-selected="false" tabindex="-1">🧩 Equips</button>
+      </div>
+
+      <!-- RULETA -->
+      <div role="tabpanel" id="pan-ruleta" aria-labelledby="tab-ruleta" class="pan">
+        <div class="ruleta-zona">
+          <div class="ruleta" id="ruleta">
+            <div class="punter" id="punter" aria-hidden="true"></div>
+            <canvas id="canvas-ruleta" role="img" aria-label="Ruleta amb els noms dels participants"></canvas>
+            <button type="button" id="btn-centre" class="centre" aria-label="Gira la ruleta">GIRA</button>
+          </div>
+          <div class="controls-ruleta">
+            <button type="button" id="btn-gira" class="btn primari gran">🎯 Gira la ruleta</button>
+            <label class="interruptor">
+              <input type="checkbox" id="no-repetir" checked>
+              <span class="pista" aria-hidden="true"></span>
+              <span>No repetir fins que surtin tots</span>
+            </label>
+            <p class="estat-ruleta" id="estat-ruleta" aria-live="polite"></p>
+            <div class="historial">
+              <div class="historial-cap">
+                <h3 id="t-historial">Han sortit</h3>
+                <button type="button" id="btn-reinicia" class="btn suau petit">↺ Torna a començar</button>
+              </div>
+              <ol class="xips" id="historial" aria-labelledby="t-historial"></ol>
+            </div>
+            <p class="ajuda">Drecera: prem <kbd>Espai</kbd> per girar.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- EQUIPS -->
+      <div role="tabpanel" id="pan-equips" aria-labelledby="tab-equips" class="pan" hidden>
+        <div class="controls-equips">
+          <fieldset class="segment">
+            <legend class="sr">Com vols fer els equips?</legend>
+            <label><input type="radio" name="mode" value="equips" checked><span>Nombre d'equips</span></label>
+            <label><input type="radio" name="mode" value="persones"><span>Persones per equip</span></label>
+          </fieldset>
+          <div class="pas" role="group" aria-labelledby="t-quantitat">
+            <span id="t-quantitat" class="etiqueta-pas">Equips:</span>
+            <button type="button" class="btn-rodo" id="menys" aria-label="Un menys">−</button>
+            <input type="number" id="quantitat" min="1" max="50" value="4" inputmode="numeric" aria-labelledby="t-quantitat">
+            <button type="button" class="btn-rodo" id="mes" aria-label="Un més">+</button>
+          </div>
+          <div class="fila">
+            <button type="button" id="btn-equips" class="btn primari gran">🧩 Fes equips</button>
+            <button type="button" id="btn-barreja" class="btn secundari gran" disabled>🔀 Torna a barrejar</button>
+            <button type="button" id="btn-copia" class="btn suau" disabled>📋 Copia</button>
+          </div>
+        </div>
+        <p class="estat-equips" id="estat-equips" aria-live="polite">Escriu els noms i prem «Fes equips».</p>
+        <div class="equips" id="equips"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="peu">
+    © 2026 Raül Torres Cobos · Codi: <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="license">AGPL v3</a> ·
+    Continguts: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca" rel="license">CC BY-SA 4.0</a>
+  </footer>
+
+  <dialog id="dlg-resultat" aria-labelledby="res-nom">
+    <canvas id="confeti" aria-hidden="true"></canvas>
+    <div class="targeta-resultat">
+      <p class="res-titol">🎉 Ha sortit…</p>
+      <p class="res-nom" id="res-nom"></p>
+      <p class="res-info" id="res-info"></p>
+      <div class="fila centrada">
+        <button type="button" id="btn-tanca" class="btn suau gran">D'acord</button>
+        <button type="button" id="btn-altra" class="btn primari gran">🎯 Una altra!</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="avis" id="avis" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

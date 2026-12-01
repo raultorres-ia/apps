@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Raül Torres Cobos">
+  <meta name="description" content="Generador de fitxes de càlcul per a primària: sumes, restes, multiplicacions i divisions, amb solucionari i impressió A4.">
+  <title>Generador de fitxes de càlcul</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9E%97%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estil.css">
+</head>
+<body>
+  <a class="salta" href="#vista">Salta a la vista prèvia</a>
+
+  <header class="capcalera no-imprimir">
+    <div class="capcalera-dins">
+      <div class="logo" aria-hidden="true">
+        <span>+</span><span>−</span><span>×</span><span>÷</span>
+      </div>
+      <div>
+        <h1>Generador de fitxes de càlcul</h1>
+        <p class="subtitol">Crea fitxes d'operacions per a primària, amb solucionari i a punt per imprimir.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="disseny">
+    <form id="opcions" class="panell no-imprimir" aria-label="Opcions de la fitxa" autocomplete="off">
+
+      <section class="targeta">
+        <h2><span aria-hidden="true">📝</span> La fitxa</h2>
+        <label class="camp">
+          <span>Títol de la fitxa</span>
+          <input type="text" id="titol" name="titol" maxlength="70" value="Practiquem el càlcul">
+        </label>
+        <label class="interruptor">
+          <input type="checkbox" id="nomData" name="nomData" checked>
+          <span>Espai per al nom i la data</span>
+        </label>
+        <label class="interruptor">
+          <input type="checkbox" id="solucionari" name="solucionari" checked>
+          <span>Imprimir el solucionari (2a pàgina)</span>
+        </label>
+      </section>
+
+      <section class="targeta">
+        <h2><span aria-hidden="true">🧮</span> Operacions</h2>
+        <fieldset class="botons-op">
+          <legend>Operació</legend>
+          <label><input type="radio" name="op" value="suma" checked><span><b aria-hidden="true">+</b> Sumes</span></label>
+          <label><input type="radio" name="op" value="resta"><span><b aria-hidden="true">−</b> Restes</span></label>
+          <label><input type="radio" name="op" value="mult"><span><b aria-hidden="true">×</b> Multiplicacions</span></label>
+          <label><input type="radio" name="op" value="div"><span><b aria-hidden="true">÷</b> Divisions</span></label>
+          <label class="ample"><input type="radio" name="op" value="mix"><span><b aria-hidden="true">🎲</b> Barrejades</span></label>
+        </fieldset>
+
+        <div class="fila-2">
+          <label class="camp">
+            <span id="etqX1">Xifres del 1r nombre</span>
+            <select id="xifres1" name="xifres1">
+              <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option>
+              <option value="4">4</option><option value="5">5</option>
+            </select>
+          </label>
+          <label class="camp">
+            <span id="etqX2">Xifres del 2n nombre</span>
+            <select id="xifres2" name="xifres2">
+              <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="camp" id="campPortar">
+          <span>Portant (emprant)</span>
+          <select id="portar" name="portar">
+            <option value="indif">Indiferent</option>
+            <option value="sense">Sense portar</option>
+            <option value="amb">Portant</option>
+          </select>
+        </label>
+
+        <label class="camp" id="campResidu">
+          <span>Divisions</span>
+          <select id="residu" name="residu">
+            <option value="exacta">Exactes (sense residu)</option>
+            <option value="residu">Amb residu</option>
+            <option value="indif">Indiferent</option>
+          </select>
+        </label>
+        <p class="avis" id="avisOpcions" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="targeta">
+        <h2><span aria-hidden="true">📐</span> Presentació</h2>
+        <label class="camp">
+          <span>Nombre d'exercicis: <output id="sortidaN" for="nombre">12</output></span>
+          <input type="range" id="nombre" name="nombre" min="2" max="40" step="1" value="12">
+        </label>
+        <fieldset class="segmentat">
+          <legend>Format</legend>
+          <div class="segments">
+            <label><input type="radio" name="format" value="columna" checked><span>En columna</span></label>
+            <label><input type="radio" name="format" value="horitzontal"><span>Horitzontal</span></label>
+          </div>
+        </fieldset>
+        <label class="camp">
+          <span>Problemes curts: <output id="sortidaP" for="problemes">0</output></span>
+          <input type="range" id="problemes" name="problemes" min="0" max="8" step="1" value="0">
+        </label>
+      </section>
+
+      <section class="targeta">
+        <h2><span aria-hidden="true">🌱</span> Llavor</h2>
+        <p class="ajuda">Amb les mateixes opcions i la mateixa llavor, sempre surt la mateixa fitxa.</p>
+        <div class="fila-llavor">
+          <label class="camp">
+            <span class="visualment-amagat">Llavor</span>
+            <input type="text" id="llavor" name="llavor" maxlength="24" spellcheck="false" aria-describedby="ajudaLlavor">
+          </label>
+          <button type="button" id="botoNova" class="boto boto-secundari">🔄 Nova fitxa</button>
+        </div>
+        <p class="ajuda" id="ajudaLlavor">L'enllaç de la pàgina també guarda les opcions: el pots desar als preferits.</p>
+      </section>
+
+      <div class="accions">
+        <button type="button" id="botoImprimir" class="boto boto-principal">🖨️ Imprimir</button>
+        <button type="button" id="botoProjectar" class="boto boto-secundari" aria-pressed="false">🖥️ Mode pantalla</button>
+      </div>
+
+      <section class="targeta targeta-dades">
+        <label class="interruptor">
+          <input type="checkbox" id="recordar" name="recordar">
+          <span>Recorda les opcions en aquest navegador</span>
+        </label>
+        <button type="button" id="botoEsborrar" class="boto boto-enllac">🗑️ Esborra les dades desades</button>
+      </section>
+    </form>
+
+    <section id="vista" class="vista" aria-label="Vista prèvia de la fitxa" tabindex="-1">
+      <div class="barra-vista no-imprimir">
+        <div class="pestanyes" role="tablist" aria-label="Pàgina">
+          <button type="button" role="tab" id="pestFitxa" aria-selected="true" aria-controls="fulls">📄 Fitxa</button>
+          <button type="button" role="tab" id="pestSol" aria-selected="false" aria-controls="fulls">✅ Solucionari</button>
+        </div>
+        <button type="button" id="botoSortir" class="boto boto-secundari nomes-projeccio">✖ Surt del mode pantalla</button>
+      </div>
+      <div id="fulls" class="fulls" role="tabpanel" aria-labelledby="pestFitxa"></div>
+    </section>
+  </main>
+
+  <footer class="peu no-imprimir">
+    <p>© 2026 Raül Torres Cobos · Codi: <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="license">AGPL v3</a> · Continguts: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca" rel="license">CC BY-SA 4.0</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

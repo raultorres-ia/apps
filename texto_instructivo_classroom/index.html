@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Raül Torres">
+  <meta name="description" content="Aprende qué es un texto instructivo, practica y escribe el tuyo. Para 4.º de primaria.">
+  <title>Escribimos un texto instructivo</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="cabecera__fila">
+      <h1 class="logo"><span aria-hidden="true">📝</span> Escribimos un texto instructivo</h1>
+      <div class="cabecera__alumno" id="etiquetaAlumno" hidden></div>
+    </div>
+    <nav aria-label="Progreso">
+      <ol class="progreso" id="progreso">
+        <li data-paso="inicio"><span aria-hidden="true">👋</span><b>Inicio</b></li>
+        <li data-paso="aprende"><span aria-hidden="true">💡</span><b>Aprende</b></li>
+        <li data-paso="practica"><span aria-hidden="true">🧩</span><b>Practica</b></li>
+        <li data-paso="escribe"><span aria-hidden="true">✏️</span><b>Escribe</b></li>
+        <li data-paso="revisa"><span aria-hidden="true">🔍</span><b>Revisa</b></li>
+        <li data-paso="fin"><span aria-hidden="true">🎉</span><b>¡Fin!</b></li>
+      </ol>
+    </nav>
+  </header>
+
+  <main id="principal" tabindex="-1">
+
+    <!-- ============ 0. INICIO ============ -->
+    <section class="pantalla" id="p-inicio" data-pantalla="inicio" aria-labelledby="t-inicio">
+      <div class="tarjeta tarjeta--hero">
+        <div class="hero__dibujo" aria-hidden="true">
+          <span class="flota f1">🍳</span><span class="flota f2">⚽</span><span class="flota f3">✂️</span><span class="flota f4">🌱</span>
+          <span class="hero__lapiz">📝</span>
+        </div>
+        <h2 id="t-inicio">¡Hola! Hoy vamos a escribir instrucciones</h2>
+        <p class="grande">Aprenderás a explicar <strong>cómo se hace algo</strong>, paso a paso, para que cualquiera lo pueda seguir.</p>
+      </div>
+
+      <form class="tarjeta" id="formInicio" novalidate>
+        <fieldset class="grupo-botones">
+          <legend><span class="num-circulo">1</span> ¿En qué grupo estás?</legend>
+          <div class="dos-botones">
+            <label class="boton-grupo boton-grupo--a">
+              <input type="radio" name="grupo" value="4t A" required>
+              <span><span aria-hidden="true">🦊</span> 4t A</span>
+            </label>
+            <label class="boton-grupo boton-grupo--b">
+              <input type="radio" name="grupo" value="4t B">
+              <span><span aria-hidden="true">🐼</span> 4t B</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="campo">
+          <label for="numero"><span class="num-circulo">2</span> Tu número de lista</label>
+          <input id="numero" name="numero" type="number" inputmode="numeric" min="1" max="30" placeholder="1 - 30" class="input input--corto" required>
+        </div>
+
+        <div class="campo">
+          <label for="nombre"><span class="num-circulo">3</span> Tu nombre</label>
+          <input id="nombre" name="nombre" type="text" maxlength="20" autocomplete="off" placeholder="Solo el nombre" class="input" required aria-describedby="avisoNombre">
+          <p class="aviso" id="avisoNombre"><span aria-hidden="true">⚠️</span> Escribe <strong>solo tu nombre</strong>, sin apellidos.</p>
+        </div>
+
+        <p class="error" id="errorInicio" role="alert" hidden></p>
+
+        <div class="acciones">
+          <button type="submit" class="boton boton--principal boton--grande">¡Empezamos! <span aria-hidden="true">🚀</span></button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============ 1. APRENDE ============ -->
+    <section class="pantalla" id="p-aprende" data-pantalla="aprende" aria-labelledby="t-aprende" hidden>
+      <div class="tarjeta">
+        <h2 id="t-aprende"><span aria-hidden="true">💡</span> ¿Qué es un texto instructivo?</h2>
+        <p class="grande">Es un texto que nos <strong>explica cómo hacer algo</strong>: una receta, las reglas de un juego, cómo montar un juguete…</p>
+
+        <ul class="rasgos">
+          <li class="rasgo rasgo--objetivo"><span class="rasgo__icono" aria-hidden="true">🎯</span><b>Objetivo</b><span>El título dice qué vamos a conseguir.</span></li>
+          <li class="rasgo rasgo--materiales"><span class="rasgo__icono" aria-hidden="true">🧺</span><b>Materiales</b><span>Lista de lo que necesitamos (o ingredientes).</span></li>
+          <li class="rasgo rasgo--pasos"><span class="rasgo__icono" aria-hidden="true">🔢</span><b>Pasos numerados</b><span>En orden: 1, 2, 3…</span></li>
+          <li class="rasgo rasgo--verbos"><span class="rasgo__icono" aria-hidden="true">🗣️</span><b>Verbos que mandan</b><span>En imperativo (<em>corta, pon</em>) o infinitivo (<em>cortar, poner</em>).</span></li>
+          <li class="rasgo rasgo--conectores"><span class="rasgo__icono" aria-hidden="true">🔗</span><b>Conectores de orden</b><span><em>primero, después, a continuación, finalmente</em>.</span></li>
+        </ul>
+      </div>
+
+      <div class="tarjeta">
+        <h3><span aria-hidden="true">👀</span> Un ejemplo: una receta</h3>
+        <p>Toca las etiquetas para ver cada parte en la receta.</p>
+        <div class="leyenda" role="group" aria-label="Partes de la receta">
+          <button type="button" class="chip chip--objetivo" data-resalta="objetivo">🎯 Objetivo</button>
+          <button type="button" class="chip chip--materiales" data-resalta="materiales">🧺 Materiales</button>
+          <button type="button" class="chip chip--pasos" data-resalta="pasos">🔢 Pasos</button>
+          <button type="button" class="chip chip--verbos" data-resalta="verbos">🗣️ Verbos</button>
+          <button type="button" class="chip chip--conectores" data-resalta="conectores">🔗 Conectores</button>
+        </div>
+
+        <article class="receta" id="receta" aria-label="Receta de ejemplo">
+          <div class="receta__titulo parte" data-parte="objetivo">
+            <span class="receta__emoji" aria-hidden="true">🍌🥛</span>
+            <h4>Cómo hacer un batido de plátano</h4>
+          </div>
+          <div class="receta__materiales parte" data-parte="materiales">
+            <h5>🧺 Ingredientes y materiales</h5>
+            <ul>
+              <li>🍌 1 plátano maduro</li>
+              <li>🥛 1 vaso de leche</li>
+              <li>🍯 1 cucharadita de miel</li>
+              <li>🔌 1 batidora</li>
+              <li>🥤 1 vaso grande</li>
+            </ul>
+          </div>
+          <ol class="receta__pasos parte" data-parte="pasos" id="pasosReceta">
+            <li><span class="paso__emoji" aria-hidden="true">🍌</span><span><span class="con">Primero</span>, <span class="vb">pela</span> el plátano y <span class="vb">córtalo</span> en trozos.</span></li>
+            <li><span class="paso__emoji" aria-hidden="true">🫙</span><span><span class="con">Después</span>, <span class="vb">pon</span> los trozos en el vaso de la batidora.</span></li>
+            <li><span class="paso__emoji" aria-hidden="true">🥛</span><span><span class="con">A continuación</span>, <span class="vb">añade</span> la leche y la miel.</span></li>
+            <li><span class="paso__emoji" aria-hidden="true">🌀</span><span><span class="con">Luego</span>, <span class="vb">bate</span> todo durante un minuto con la ayuda de un adulto.</span></li>
+            <li><span class="paso__emoji" aria-hidden="true">🥤</span><span><span class="con">Finalmente</span>, <span class="vb">sirve</span> el batido en el vaso grande.</span></li>
+          </ol>
+          <p class="receta__consejo parte" data-parte="consejo"><span aria-hidden="true">💬</span> <strong>Consejo:</strong> ¡bébetelo enseguida, que fresquito está más rico!</p>
+        </article>
+
+        <div class="acciones acciones--centro">
+          <button type="button" class="boton boton--secundario" id="btnAnimar"><span aria-hidden="true">▶️</span> Ver la receta paso a paso</button>
+        </div>
+      </div>
+
+      <div class="acciones acciones--separadas">
+        <button type="button" class="boton boton--suave" data-ir="inicio"><span aria-hidden="true">⬅️</span> Atrás</button>
+        <button type="button" class="boton boton--principal" data-ir="practica">¡Ahora practico! <span aria-hidden="true">➡️</span></button>
+      </div>
+    </section>
+
+    <!-- ============ 2. PRACTICA ============ -->
+    <section class="pantalla" id="p-practica" data-pantalla="practica" aria-labelledby="t-practica" hidden>
+      <h2 id="t-practica" class="titulo-pantalla"><span aria-hidden="true">🧩</span> Practicamos</h2>
+
+      <div class="tarjeta">
+        <h3><span class="num-circulo">A</span> Ordena los pasos: <em>Cómo lavarse las manos</em> <span aria-hidden="true">🧼</span></h3>
+        <p>Usa las flechas <span aria-hidden="true">⬆️⬇️</span> (o arrastra con el ratón) para poner los pasos en orden.
+          <br><span class="pista"><span aria-hidden="true">🔎</span> Pista: ¡fíjate en los conectores!</span></p>
+        <ol class="ordenar" id="listaOrdenar" aria-label="Pasos para ordenar"></ol>
+        <div class="acciones acciones--centro">
+          <button type="button" class="boton boton--secundario" id="btnComprobarOrden"><span aria-hidden="true">✅</span> Comprobar</button>
+        </div>
+        <p class="feedback" id="fbOrden" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="tarjeta">
+        <h3><span class="num-circulo">B</span> Caza los verbos que mandan <span aria-hidden="true">🗣️</span></h3>
+        <p>Toca <strong>solo</strong> las palabras que son verbos en imperativo (dan una orden, como <em>corta</em>).</p>
+        <div class="palabras" id="palabras" role="group" aria-label="Palabras para elegir"></div>
+        <div class="acciones acciones--centro">
+          <button type="button" class="boton boton--secundario" id="btnComprobarVerbos"><span aria-hidden="true">✅</span> Comprobar</button>
+        </div>
+        <p class="feedback" id="fbVerbos" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="acciones acciones--separadas">
+        <button type="button" class="boton boton--suave" data-ir="aprende"><span aria-hidden="true">⬅️</span> Atrás</button>
+        <button type="button" class="boton boton--principal" data-ir="escribe">¡A escribir! <span aria-hidden="true">✏️</span></button>
+      </div>
+    </section>
+
+    <!-- ============ 3. ESCRIBE ============ -->
+    <section class="pantalla" id="p-escribe" data-pantalla="escribe" aria-labelledby="t-escribe" hidden>
+      <h2 id="t-escribe" class="titulo-pantalla"><span aria-hidden="true">✏️</span> Escribo mi texto instructivo</h2>
+
+      <div class="tarjeta">
+        <fieldset>
+          <legend><span class="num-circulo">1</span> Elige un tema</legend>
+          <div class="temas" id="temas">
+            <label class="tema"><input type="radio" name="tema" value="Una receta"><span><span class="tema__emoji" aria-hidden="true">🍳</span>Una receta</span></label>
+            <label class="tema"><input type="radio" name="tema" value="Un juego del patio"><span><span class="tema__emoji" aria-hidden="true">⚽</span>Un juego del patio</span></label>
+            <label class="tema"><input type="radio" name="tema" value="Una manualidad"><span><span class="tema__emoji" aria-hidden="true">✂️</span>Una manualidad</span></label>
+            <label class="tema"><input type="radio" name="tema" value="Cómo plantar una semilla"><span><span class="tema__emoji" aria-hidden="true">🌱</span>Plantar una semilla</span></label>
+            <label class="tema"><input type="radio" name="tema" value="Tema libre"><span><span class="tema__emoji" aria-hidden="true">💡</span>Tema libre</span></label>
+          </div>
+          <div class="campo" id="campoTemaLibre" hidden>
+            <label for="temaLibre">¿Sobre qué vas a escribir?</label>
+            <input id="temaLibre" type="text" maxlength="60" class="input" placeholder="Por ejemplo: cómo cuidar a un hámster">
+          </div>
+          <p class="idea" id="ideaTema" aria-live="polite"></p>
+        </fieldset>
+      </div>
+
+      <div class="tarjeta tarjeta--objetivo">
+        <label for="titulo" class="etiqueta-seccion"><span aria-hidden="true">🎯</span> Título <small>(¿qué vamos a conseguir?)</small></label>
+        <input id="titulo" type="text" maxlength="100" class="input" placeholder="Cómo hacer…">
+      </div>
+
+      <div class="tarjeta tarjeta--materiales">
+        <h3 class="etiqueta-seccion" id="t-materiales"><span aria-hidden="true">🧺</span> Materiales o ingredientes</h3>
+        <ul class="lista-editable" id="listaMateriales" aria-labelledby="t-materiales"></ul>
+        <button type="button" class="boton boton--suave boton--peque" id="btnAddMaterial"><span aria-hidden="true">➕</span> Añadir material</button>
+      </div>
+
+      <div class="tarjeta tarjeta--pasos">
+        <div class="pasos-cabecera">
+          <h3 class="etiqueta-seccion" id="t-pasos"><span aria-hidden="true">🔢</span> Pasos</h3>
+          <span class="contador" id="contadorPasos" aria-live="polite">0 pasos</span>
+        </div>
+        <div class="ayudas" aria-label="Palabras de ayuda">
+          <p><span aria-hidden="true">🪄</span> Toca una palabra para añadirla al paso en el que estás escribiendo:</p>
+          <div class="ayudas__fila" id="ayudaConectores"></div>
+          <div class="ayudas__fila" id="ayudaVerbos"></div>
+        </div>
+        <ol class="lista-editable lista-editable--pasos" id="listaPasos" aria-labelledby="t-pasos"></ol>
+        <button type="button" class="boton boton--suave boton--peque" id="btnAddPaso"><span aria-hidden="true">➕</span> Añadir paso</button>
+      </div>
+
+      <div class="tarjeta tarjeta--consejo">
+        <label for="consejo" class="etiqueta-seccion"><span aria-hidden="true">💬</span> Consejo final</label>
+        <textarea id="consejo" rows="2" maxlength="300" class="input" placeholder="Un truco o una advertencia: ¡Ten cuidado con…!"></textarea>
+      </div>
+
+      <div class="acciones acciones--separadas">
+        <button type="button" class="boton boton--suave" data-ir="practica"><span aria-hidden="true">⬅️</span> Atrás</button>
+        <button type="button" class="boton boton--principal" data-ir="revisa">Revisar mi texto <span aria-hidden="true">🔍</span></button>
+      </div>
+    </section>
+
+    <!-- ============ 4. REVISA ============ -->
+    <section class="pantalla" id="p-revisa" data-pantalla="revisa" aria-labelledby="t-revisa" hidden>
+      <h2 id="t-revisa" class="titulo-pantalla"><span aria-hidden="true">🔍</span> Reviso mi texto</h2>
+
+      <div class="revisa-rejilla">
+        <div class="tarjeta">
+          <h3><span aria-hidden="true">📄</span> Así queda</h3>
+          <article class="vista-previa" id="vistaPrevia" aria-label="Vista previa del texto"></article>
+        </div>
+
+        <div class="tarjeta">
+          <h3><span aria-hidden="true">✅</span> Mi lista de comprobación</h3>
+          <p class="nota">La app te da una pista (<span aria-hidden="true">👍</span> o <span aria-hidden="true">🤔</span>), pero <strong>tú decides</strong>: marca la casilla cuando lo hayas comprobado.</p>
+          <ul class="checklist" id="checklist"></ul>
+        </div>
+      </div>
+
+      <p class="error" id="errorEnvio" role="alert" hidden></p>
+      <div class="aviso-caja" id="avisoNoConectada" role="status" hidden>
+        <p><span aria-hidden="true">🔌</span> <strong>La app aún no está conectada con tu maestro.</strong></p>
+        <p>No pasa nada: descarga tu texto y entrégalo en la tarea de Classroom.</p>
+        <button type="button" class="boton boton--secundario" data-accion="descargar"><span aria-hidden="true">💾</span> Descargar mi texto (.txt)</button>
+      </div>
+
+      <div class="acciones acciones--separadas">
+        <button type="button" class="boton boton--suave" data-ir="escribe"><span aria-hidden="true">⬅️</span> Corregir</button>
+        <button type="button" class="boton boton--principal boton--grande" id="btnEnviar"><span aria-hidden="true">📨</span> Enviar al maestro</button>
+      </div>
+    </section>
+
+    <!-- ============ 5. FIN ============ -->
+    <section class="pantalla" id="p-fin" data-pantalla="fin" aria-labelledby="t-fin" hidden>
+      <div class="confeti" id="confeti" aria-hidden="true"></div>
+      <div class="tarjeta tarjeta--hero tarjeta--fin">
+        <div class="trofeo" aria-hidden="true">🏆</div>
+        <h2 id="t-fin">¡Enhorabuena, <span id="finNombre">campeón</span>!</h2>
+        <p class="grande" id="finMensaje">Tu texto instructivo ha llegado a tu maestro.</p>
+        <ul class="medallas" id="finMedallas"></ul>
+        <div class="acciones acciones--centro">
+          <button type="button" class="boton boton--secundario" data-accion="descargar"><span aria-hidden="true">💾</span> Descargar mi texto</button>
+          <button type="button" class="boton boton--principal" id="btnOtroTexto"><span aria-hidden="true">✨</span> Escribir otro texto</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <button type="button" class="enlace-boton" id="btnReiniciar"><span aria-hidden="true">🗑️</span> Empezar de nuevo (borrar lo guardado)</button>
+    <p class="pie__guardado" id="estadoGuardado" aria-live="polite"></p>
+    <p>© 2026 Raül Torres Cobos · Código: <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="license">AGPL v3</a> · Contenidos: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="license">CC BY-SA 4.0</a></p>
+  </footer>
+
+  <div class="dialogo-fondo" id="dialogo" hidden>
+    <div class="dialogo" role="dialog" aria-modal="true" aria-labelledby="dialogoTitulo">
+      <h2 id="dialogoTitulo">¿Empezar de nuevo?</h2>
+      <p id="dialogoTexto">Se borrará todo lo que has escrito en este dispositivo.</p>
+      <div class="acciones acciones--centro">
+        <button type="button" class="boton boton--suave" id="dialogoNo">No, seguir</button>
+        <button type="button" class="boton boton--peligro" id="dialogoSi">Sí, borrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Raül Torres">
+  <meta name="description" content="Rúbrica ràpida: crea rúbriques, avalua amb un clic i calcula la nota. Tot es desa només al teu navegador.">
+  <title>Rúbrica ràpida</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23233a8b'/%3E%3Crect x='14' y='16' width='36' height='6' rx='3' fill='%23fff'/%3E%3Crect x='14' y='29' width='26' height='6' rx='3' fill='%2390e0c0'/%3E%3Crect x='14' y='42' width='31' height='6' rx='3' fill='%23ffd27a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estil.css">
+</head>
+<body>
+  <a class="salta" href="#principal">Vés al contingut</a>
+
+  <header class="cap">
+    <button class="marca" type="button" data-accio="inici" aria-label="Rúbrica ràpida: torna a l'inici">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="currentColor"/>
+        <rect x="14" y="16" width="36" height="6" rx="3" fill="#fff"/>
+        <rect x="14" y="29" width="26" height="6" rx="3" fill="#90e0c0"/>
+        <rect x="14" y="42" width="31" height="6" rx="3" fill="#ffd27a"/>
+      </svg>
+      <span class="marca-text">Rúbrica <strong>ràpida</strong></span>
+    </button>
+    <div class="cap-accions">
+      <button type="button" class="boto boto-fantasma" data-accio="inici">🏠 <span class="amaga-mobil">Les meves rúbriques</span></button>
+      <button type="button" class="boto boto-fantasma" data-accio="pantalla-gran" aria-pressed="false" id="boto-gran">🔍 <span class="amaga-mobil">Pantalla gran</span></button>
+    </div>
+  </header>
+
+  <main id="principal" tabindex="-1">
+
+    <!-- INICI -->
+    <section id="vista-inici" class="vista" aria-labelledby="titol-inici">
+      <div class="heroi">
+        <div>
+          <h1 id="titol-inici">Rúbriques clares en un moment</h1>
+          <p class="subtitol">Crea-les, adapta-les i avalua amb un clic. La nota es calcula sola i tot es queda <strong>només en aquest navegador</strong>.</p>
+          <div class="fila-botons">
+            <button type="button" class="boto boto-primari" data-accio="nova">➕ Nova rúbrica en blanc</button>
+            <button type="button" class="boto" data-accio="importar">📥 Importar JSON</button>
+            <button type="button" class="boto" data-accio="exportar-tot">📤 Exportar-les totes</button>
+          </div>
+        </div>
+        <svg class="heroi-dibuix" viewBox="0 0 220 160" aria-hidden="true">
+          <rect x="8" y="10" width="204" height="140" rx="16" fill="var(--superficie)" stroke="var(--vora)" stroke-width="2"/>
+          <rect x="22" y="26" width="90" height="10" rx="5" fill="var(--primari)"/>
+          <g>
+            <rect x="22" y="50" width="40" height="22" rx="6" fill="var(--n0-fons)"/>
+            <rect x="68" y="50" width="40" height="22" rx="6" fill="var(--n1-fons)"/>
+            <rect x="114" y="50" width="40" height="22" rx="6" fill="var(--n2-fons)"/>
+            <rect x="160" y="50" width="40" height="22" rx="6" fill="var(--n3-fons)"/>
+            <rect x="22" y="80" width="40" height="22" rx="6" fill="var(--n0-fons)"/>
+            <rect x="68" y="80" width="40" height="22" rx="6" fill="var(--n1)" />
+            <rect x="114" y="80" width="40" height="22" rx="6" fill="var(--n2-fons)"/>
+            <rect x="160" y="80" width="40" height="22" rx="6" fill="var(--n3-fons)"/>
+            <rect x="22" y="110" width="40" height="22" rx="6" fill="var(--n0)"/>
+            <rect x="68" y="110" width="40" height="22" rx="6" fill="var(--n1-fons)"/>
+            <rect x="114" y="110" width="40" height="22" rx="6" fill="var(--n2-fons)"/>
+            <rect x="160" y="110" width="40" height="22" rx="6" fill="var(--n3-fons)"/>
+          </g>
+          <circle cx="188" cy="30" r="16" fill="var(--accent)"/>
+          <path d="M180 30l6 6 10-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <h2 class="titol-seccio">Comença amb una plantilla</h2>
+      <div id="llista-plantilles" class="graella-targetes"></div>
+
+      <h2 class="titol-seccio">Les meves rúbriques</h2>
+      <div id="llista-rubriques" class="graella-targetes"></div>
+
+      <aside class="privadesa" aria-labelledby="titol-privadesa">
+        <h2 id="titol-privadesa">🔒 Privadesa</h2>
+        <p>Les rúbriques es desen només en aquest navegador (<code>localStorage</code>). No s'envia res a cap servidor i <strong>no es desa mai cap nom d'alumne</strong>. Per passar-les a un altre ordinador, fes servir «Exportar» i «Importar».</p>
+        <button type="button" class="boto boto-perill" data-accio="esborra-tot">🗑️ Esborra totes les dades d'aquest navegador</button>
+      </aside>
+    </section>
+
+    <!-- EDITOR -->
+    <section id="vista-editor" class="vista" hidden aria-label="Editor de la rúbrica">
+      <div class="barra">
+        <button type="button" class="boto boto-fantasma" data-accio="inici">← Tornar</button>
+        <div class="barra-accions">
+          <button type="button" class="boto boto-primari" data-accio="avaluar">✅ Avaluar</button>
+          <button type="button" class="boto" data-accio="imprimir">🖨️ <span class="amaga-mobil">Imprimir</span></button>
+          <button type="button" class="boto" data-accio="copiar">📋 <span class="amaga-mobil">Copiar taula</span></button>
+          <button type="button" class="boto" data-accio="exportar-una">💾 <span class="amaga-mobil">Exportar</span></button>
+        </div>
+      </div>
+
+      <div class="targeta editor-cap">
+        <label class="etiqueta" for="camp-titol">Títol de la rúbrica</label>
+        <input id="camp-titol" class="camp camp-titol" type="text" data-camp="titol" maxlength="160" placeholder="Per exemple: Conte d'aventures">
+        <label class="etiqueta" for="camp-descripcio">Descripció o context (opcional)</label>
+        <textarea id="camp-descripcio" class="camp" rows="2" data-camp="descripcio" maxlength="600" placeholder="Curs, àrea, tasca…"></textarea>
+        <div class="opcions-editor">
+          <label class="interruptor">
+            <input type="checkbox" data-camp="usaPesos" id="camp-pesos">
+            <span>Fer servir pesos per criteri</span>
+          </label>
+          <p class="ajuda">Cada nivell té un <strong>valor sobre 10</strong> (sota el nom). La nota és la mitjana dels valors marcats<span class="nomes-pesos">, ponderada pels pesos</span>.</p>
+        </div>
+      </div>
+
+      <div class="contenidor-graella">
+        <div id="graella-editor" class="graella" role="group" aria-label="Criteris i descriptors"></div>
+      </div>
+      <div class="fila-botons centre">
+        <button type="button" class="boto boto-primari" data-accio="afegir-criteri">➕ Afegir criteri</button>
+      </div>
+      <div class="fila-botons centre peu-editor">
+        <button type="button" class="boto boto-fantasma" data-accio="duplicar-actual">📑 Duplicar aquesta rúbrica</button>
+        <button type="button" class="boto boto-fantasma perill-text" data-accio="eliminar-actual">🗑️ Eliminar aquesta rúbrica</button>
+      </div>
+    </section>
+
+    <!-- AVALUACIÓ -->
+    <section id="vista-avaluar" class="vista" hidden aria-label="Avaluació">
+      <div class="barra">
+        <button type="button" class="boto boto-fantasma" data-accio="editar">← Editar</button>
+        <div class="barra-accions">
+          <button type="button" class="boto" data-accio="reinicia">↺ <span class="amaga-mobil">Reinicia</span></button>
+          <button type="button" class="boto" data-accio="imprimir">🖨️ <span class="amaga-mobil">Imprimir</span></button>
+          <button type="button" class="boto" data-accio="copiar">📋 <span class="amaga-mobil">Copiar taula</span></button>
+        </div>
+      </div>
+
+      <div class="avaluar-cap">
+        <div>
+          <p class="sobretitol">Mode avaluació</p>
+          <h1 id="titol-avaluar" class="titol-avaluar"></h1>
+          <p id="descripcio-avaluar" class="subtitol"></p>
+        </div>
+        <div class="camp-alumne">
+          <label class="etiqueta" for="camp-alumne">Alumne/a o grup <span class="suau">(opcional · no es desa mai)</span></label>
+          <input id="camp-alumne" class="camp" type="text" data-camp="alumne" autocomplete="off" maxlength="80" placeholder="Només es veu en aquesta pantalla">
+        </div>
+      </div>
+
+      <div class="avaluar-cos">
+        <div class="contenidor-graella">
+          <div id="graella-avaluar" class="graella graella-avaluar"></div>
+        </div>
+        <aside id="resultat" class="resultat" aria-live="polite" aria-atomic="true"></aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="peu">
+    <p>© 2026 Raül Torres Cobos · Codi: <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="license">AGPL v3</a> · Continguts: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca" rel="license">CC BY-SA 4.0</a></p>
+  </footer>
+
+  <div id="area-impressio" class="area-impressio"></div>
+  <div id="avis" class="avis" role="status" aria-live="polite"></div>
+  <input type="file" id="fitxer-importar" accept="application/json,.json" hidden>
+
+  <script src="app.js"></script>
+</body>
+</html>

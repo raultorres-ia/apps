@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Raül Torres">
+  <meta name="description" content="Detectiu de la IA: joc per a l'aula sobre pensament crític amb la intel·ligència artificial.">
+  <title>Detectiu de la IA</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%8D%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estil.css">
+</head>
+<body>
+  <a class="salta" href="#principal">Salta al contingut</a>
+
+  <header class="capcalera">
+    <button class="logo" type="button" data-anar="inici" aria-label="Detectiu de la IA: torna a l'inici">
+      <span aria-hidden="true">🔍</span> Detectiu de la IA
+    </button>
+    <div class="eines">
+      <div class="marcador" id="marcador" aria-live="polite" hidden></div>
+      <button type="button" class="boto-eina" id="btn-pantalla" aria-pressed="false" title="Lletra gran per a la pantalla digital">
+        <span aria-hidden="true">📺</span><span class="etiqueta-eina"> Pantalla digital</span>
+      </button>
+      <button type="button" class="boto-eina" id="btn-complet" title="Pantalla completa">
+        <span aria-hidden="true">⛶</span><span class="etiqueta-eina"> Pantalla completa</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="principal" tabindex="-1">
+
+    <!-- ===================== INICI ===================== -->
+    <section id="vista-inici" class="vista" aria-labelledby="titol-inici">
+      <div class="heroi">
+        <div class="heroi-detectiu" id="detectiu-inici"></div>
+        <div class="heroi-text">
+          <p class="bafarada">Hola! Sóc la <strong>Lupa</strong>. M'ajudes a investigar?</p>
+          <h1 id="titol-inici">Detectiu de la IA</h1>
+          <p class="subtitol">Mira cada targeta amb ulls de detectiu i decideix: <strong>l'ha feta una persona</strong> o té pistes de <strong>text o imatge generats per IA</strong>?</p>
+        </div>
+      </div>
+
+      <form class="config" id="form-config">
+        <fieldset>
+          <legend>1. Tria les rondes</legend>
+          <div class="rondes-tria" id="rondes-tria"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Com jugareu?</legend>
+          <div class="opcions-mode">
+            <label class="opcio-mode">
+              <input type="radio" name="mode" value="individual" checked>
+              <span class="opcio-caixa"><span class="opcio-emoji" aria-hidden="true">🧒</span><strong>Individual o en parella</strong><small>Toqueu «Persona» o «IA» i compteu encerts.</small></span>
+            </label>
+            <label class="opcio-mode">
+              <input type="radio" name="mode" value="equips">
+              <span class="opcio-caixa"><span class="opcio-emoji" aria-hidden="true">👥</span><strong>Per equips (gran grup)</strong><small>Cada equip vota i el docent apunta els punts.</small></span>
+            </label>
+          </div>
+
+          <div class="equips-config" id="equips-config" hidden>
+            <label class="camp-num">Nombre d'equips
+              <select id="num-equips">
+                <option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option>
+              </select>
+            </label>
+            <div class="noms-equips" id="noms-equips"></div>
+          </div>
+        </fieldset>
+
+        <div class="accions-inici">
+          <button type="submit" class="boto boto-gran boto-principal"><span aria-hidden="true">🔎</span> Comença la investigació</button>
+          <button type="button" class="boto boto-secundari" data-anar="guia"><span aria-hidden="true">📘</span> Guia per al docent</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===================== JOC ===================== -->
+    <section id="vista-joc" class="vista" aria-labelledby="titol-carta" hidden>
+      <div class="progres-cap">
+        <p class="progres-text" id="progres-text"></p>
+        <div class="barra" aria-hidden="true"><div class="barra-plena" id="barra-plena"></div></div>
+      </div>
+
+      <article class="carta" id="carta">
+        <div class="carta-cap">
+          <span class="etiqueta-tipus" id="carta-tipus"></span>
+          <h2 id="titol-carta"></h2>
+        </div>
+        <p class="carta-context" id="carta-context"></p>
+        <div class="carta-contingut" id="carta-contingut"></div>
+      </article>
+
+      <div class="decisio" id="decisio">
+        <p class="pregunta-gran">Qui ho ha fet?</p>
+        <div class="botons-decisio" id="botons-individual">
+          <button type="button" class="boto-decisio persona" data-resposta="persona">
+            <span class="emoji-gran" aria-hidden="true">🧒</span> Persona <kbd>P</kbd>
+          </button>
+          <button type="button" class="boto-decisio ia" data-resposta="ia">
+            <span class="emoji-gran" aria-hidden="true">🤖</span> IA <kbd>I</kbd>
+          </button>
+        </div>
+        <div class="botons-equips" id="botons-equips" hidden>
+          <p class="consigna">Cada equip es posa d'acord i ensenya la seva resposta: <strong>🧒 Persona</strong> o <strong>🤖 IA</strong>.</p>
+          <button type="button" class="boto boto-gran boto-principal" id="btn-revela"><span aria-hidden="true">🔦</span> Revela la solució <kbd>Enter</kbd></button>
+        </div>
+      </div>
+
+      <div class="resultat" id="resultat" hidden>
+        <div class="resultat-cap">
+          <div class="mini-detectiu" id="mini-detectiu"></div>
+          <div>
+            <p class="resultat-titol" id="resultat-titol" role="status"></p>
+            <p class="resultat-solucio" id="resultat-solucio"></p>
+          </div>
+        </div>
+        <h3 class="pistes-titol"><span aria-hidden="true">🔍</span> Pistes de detectiu</h3>
+        <ol class="pistes" id="pistes"></ol>
+        <p class="nota" id="nota" hidden></p>
+
+        <div class="punts-equips" id="punts-equips" hidden>
+          <p><strong>Quins equips ho han encertat?</strong> Toqueu-los per donar-los un punt.</p>
+          <div class="llista-punts" id="llista-punts"></div>
+        </div>
+
+        <button type="button" class="boto boto-gran boto-principal" id="btn-seguent"><span aria-hidden="true">➜</span> Següent</button>
+      </div>
+    </section>
+
+    <!-- ===================== DEBAT ===================== -->
+    <section id="vista-debat" class="vista" aria-labelledby="titol-debat" hidden>
+      <div class="debat">
+        <div class="debat-detectiu" id="detectiu-debat"></div>
+        <div>
+          <p class="sobretitol" id="debat-ronda"></p>
+          <h2 id="titol-debat"><span aria-hidden="true">💬</span> Moment de comentar</h2>
+          <p class="debat-punts" id="debat-punts"></p>
+        </div>
+      </div>
+      <ol class="preguntes-debat" id="preguntes-debat"></ol>
+      <button type="button" class="boto boto-gran boto-principal" id="btn-continua"></button>
+    </section>
+
+    <!-- ===================== FINAL ===================== -->
+    <section id="vista-final" class="vista" aria-labelledby="titol-final" hidden>
+      <div class="final-cap">
+        <div class="heroi-detectiu" id="detectiu-final"></div>
+        <div>
+          <h2 id="titol-final">Investigació completada! <span aria-hidden="true">🎉</span></h2>
+          <div id="final-punts"></div>
+        </div>
+      </div>
+
+      <div class="missatge-clau">
+        <h3><span aria-hidden="true">💡</span> El més important</h3>
+        <p class="missatge-gran">No sempre es pot saber si una cosa l'ha feta una persona o una IA. Les pistes ens ajuden, però <strong>no són proves</strong>.</p>
+        <p>El que compta de debò és <strong>contrastar les fonts</strong>:</p>
+        <ol class="passos">
+          <li><span class="pas-emoji" aria-hidden="true">✋</span><strong>Atura't</strong><small>No ho comparteixis de seguida, encara que sorprengui.</small></li>
+          <li><span class="pas-emoji" aria-hidden="true">🔍</span><strong>Busca pistes</strong><small>Hi ha detalls estranys? Té sentit el que diu?</small></li>
+          <li><span class="pas-emoji" aria-hidden="true">📚</span><strong>Contrasta</strong><small>Qui ho publica? Quan? Ho expliquen altres fonts fiables?</small></li>
+          <li><span class="pas-emoji" aria-hidden="true">🗣️</span><strong>Pregunta</strong><small>En dubte, demana-ho a un adult o al docent.</small></li>
+        </ol>
+        <p class="positiu">La IA és una eina que pot ser molt útil. Els bons detectius no tenen por: <strong>tenen curiositat i fan preguntes</strong>.</p>
+      </div>
+
+      <div class="accions-inici">
+        <button type="button" class="boto boto-gran boto-principal" id="btn-torna-jugar"><span aria-hidden="true">🔁</span> Torna a jugar</button>
+        <button type="button" class="boto boto-secundari" data-anar="inici"><span aria-hidden="true">🏠</span> Inici</button>
+      </div>
+    </section>
+
+    <!-- ===================== GUIA ===================== -->
+    <section id="vista-guia" class="vista guia" aria-labelledby="titol-guia" hidden>
+      <h2 id="titol-guia"><span aria-hidden="true">📘</span> Guia per al docent</h2>
+
+      <div class="guia-graella">
+        <div class="guia-bloc">
+          <h3><span aria-hidden="true">🎯</span> Objectius</h3>
+          <ul>
+            <li>Observar amb atenció textos i imatges i explicar per què ens fan sospitar.</li>
+            <li>Conèixer algunes pistes habituals del contingut generat per IA (frases genèriques, mans estranyes, lletres impossibles, ombres incoherents).</li>
+            <li>Entendre que les pistes no són proves: <strong>no sempre es pot saber</strong>.</li>
+            <li>Adquirir l'hàbit de <strong>contrastar fonts</strong> abans de creure o compartir.</li>
+          </ul>
+        </div>
+
+        <div class="guia-bloc">
+          <h3><span aria-hidden="true">⏱️</span> Durada i nivell</h3>
+          <ul>
+            <li><strong>4t a 6è de primària</strong> i formacions de docents.</li>
+            <li>Cada ronda: <strong>10–15 minuts</strong> (targetes + debat).</li>
+            <li>Partida completa (3 rondes): <strong>40–50 minuts</strong>.</li>
+            <li>Si teniu poc temps, trieu només una ronda a la pantalla d'inici.</li>
+          </ul>
+        </div>
+
+        <div class="guia-bloc">
+          <h3><span aria-hidden="true">🧑‍🏫</span> Com dinamitzar-ho</h3>
+          <ol>
+            <li>Projecteu el joc i activeu <strong>📺 Pantalla digital</strong> (lletra gran).</li>
+            <li>Feu equips de 3–5 i doneu a cada equip dues targetes de paper: <strong>🧒 Persona</strong> i <strong>🤖 IA</strong>.</li>
+            <li>Llegiu la targeta en veu alta. Deixeu 1 minut perquè cada equip ho parli i justifiqui la resposta.</li>
+            <li>Tots els equips ensenyen la targeta alhora. Demaneu a un equip de cada opció que expliqui el seu motiu.</li>
+            <li>Revelem la solució i comentem les pistes. Apunteu els punts tocant els equips que l'han encertat.</li>
+            <li>Al final de cada ronda, feu servir les preguntes de comentar.</li>
+          </ol>
+          <p>Dreceres de teclat: <kbd>P</kbd> Persona · <kbd>I</kbd> IA · <kbd>Enter</kbd> revela o passa a la següent.</p>
+        </div>
+
+        <div class="guia-bloc">
+          <h3><span aria-hidden="true">🌱</span> Idees clau per transmetre</h3>
+          <ul>
+            <li>La IA no és bona ni dolenta: és una eina. Cal saber quan i com fer-la servir.</li>
+            <li>Un text ben escrit <strong>no</strong> vol dir que sigui d'IA. Mai no acusem ningú només per l'estil.</li>
+            <li>Les IA milloren cada dia i algunes pistes desapareixeran. L'hàbit que dura és <strong>preguntar-se d'on surt la informació</strong>.</li>
+            <li>Si fem servir IA per fer una feina, ho diem amb honestedat.</li>
+          </ul>
+        </div>
+
+        <div class="guia-bloc">
+          <h3><span aria-hidden="true">🎓</span> En formacions de docents</h3>
+          <ul>
+            <li>Jugueu la ronda 3 («Casos difícils») i debateu: per què és arriscat fer servir «detectors d'IA» per avaluar l'alumnat?</li>
+            <li>Comenteu com dissenyar tasques en què el procés (esborranys, conversa, explicació oral) compti més que el producte final.</li>
+            <li>Transparència: <strong>tots els textos i dibuixos d'aquest joc s'han creat amb ajuda d'una IA</strong>, imitant l'estil d'una persona o els trets típics d'un text generat. «Persona» vol dir «té trets d'escriptura humana». Pot ser un bon tancament de la sessió!</li>
+          </ul>
+        </div>
+
+        <div class="guia-bloc">
+          <h3><span aria-hidden="true">✏️</span> Per ampliar</h3>
+          <ul>
+            <li>L'alumnat escriu un text breu sobre una experiència pròpia i el compara amb un de genèric: quines diferències hi veu?</li>
+            <li>Busqueu una notícia curiosa i practiqueu els quatre passos: atura't, busca pistes, contrasta, pregunta.</li>
+            <li>Dibuixeu una imatge «amb errors d'IA» perquè un altre equip les trobi.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="privadesa">
+        <h3><span aria-hidden="true">🔒</span> Privadesa</h3>
+        <p>El joc no envia res a internet. Només recorda en aquest navegador les preferències (pantalla digital, rondes i noms d'equip).</p>
+        <button type="button" class="boto boto-secundari" id="btn-esborra"><span aria-hidden="true">🗑️</span> Esborra les dades guardades</button>
+        <p class="avis-esborrat" id="avis-esborrat" role="status"></p>
+      </div>
+
+      <button type="button" class="boto boto-gran boto-principal" data-anar="inici"><span aria-hidden="true">🏠</span> Torna a l'inici</button>
+    </section>
+  </main>
+
+  <footer class="peu">
+    © 2026 Raül Torres Cobos · Codi: <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="license">AGPL v3</a> ·
+    Continguts: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca" rel="license">CC BY-SA 4.0</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

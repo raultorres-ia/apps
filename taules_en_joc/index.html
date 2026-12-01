@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Raül Torres">
+  <meta name="description" content="Taules en joc: practica les taules de multiplicar com en un videojoc retro. Per a alumnat de 4t de primària.">
+  <meta name="theme-color" content="#241a4a">
+  <title>Taules en joc</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%23241a4a'/%3E%3Crect x='1' y='2' width='6' height='4' fill='%23ffd23f'/%3E%3Crect x='2' y='3' width='1' height='1' fill='%231a1033'/%3E%3Crect x='5' y='3' width='1' height='1' fill='%231a1033'/%3E%3Crect x='3' y='5' width='2' height='1' fill='%23ff4f9a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estil.css">
+</head>
+<body>
+  <a class="salta-contingut" href="#principal">Ves al contingut</a>
+
+  <header class="barra">
+    <button id="btn-casa" class="btn-icona" type="button" aria-label="Torna a l'inici" title="Inici">🏠</button>
+    <p class="logo-petit" aria-hidden="true">Taules <span>en joc</span></p>
+    <button id="btn-so" class="btn-icona" type="button" aria-pressed="true" aria-label="So activat" title="So">🔊</button>
+  </header>
+
+  <main id="principal">
+    <!-- INICI -->
+    <section id="pant-inici" class="pantalla" aria-labelledby="tit-inici">
+      <div class="portada">
+        <h1 id="tit-inici" class="logo" tabindex="-1">Taules<span>en joc</span></h1>
+        <p class="subtitol">Viatja d'illa en illa i domina les taules de multiplicar!</p>
+        <div class="heroi">
+          <canvas class="personatge" width="12" height="12" aria-hidden="true"></canvas>
+          <p class="bafarada">Hola! Sóc en <strong>Píxel</strong>. Juguem?</p>
+        </div>
+        <nav class="menu" aria-label="Menú principal">
+          <button class="btn btn-gran" data-va="mapa" type="button">▶ Juga</button>
+          <button class="btn btn-rosa" id="btn-repas-inici" type="button">🔁 Repàs dels errors <span class="xapa" data-comptador-errors>0</span></button>
+          <button class="btn btn-cian" data-va="mestre" type="button">🖥️ Mode mestre</button>
+          <button class="btn btn-lila" data-va="opcions" type="button">⚙️ Opcions</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- MAPA -->
+    <section id="pant-mapa" class="pantalla" aria-labelledby="tit-mapa" hidden>
+      <div class="capcalera-pant">
+        <h2 id="tit-mapa" tabindex="-1">🗺️ Mapa de les illes</h2>
+        <p class="marcador"><span aria-hidden="true">⭐</span> <span id="total-estrelles">0</span> / 33 estrelles</p>
+      </div>
+      <div class="mar">
+        <ol id="illes" class="illes" aria-label="Nivells"></ol>
+      </div>
+      <div class="fila-botons">
+        <button class="btn btn-rosa" id="btn-repas-mapa" type="button">🔁 Repàs dels errors <span class="xapa" data-comptador-errors>0</span></button>
+      </div>
+      <p class="pista">Aconsegueix medalla a 5 illes per obrir l'illa final de les taules barrejades.</p>
+    </section>
+
+    <!-- JOC -->
+    <section id="pant-joc" class="pantalla" aria-labelledby="tit-joc" hidden>
+      <div class="hud">
+        <h2 id="tit-joc" tabindex="-1">Taula del 3</h2>
+        <p class="hud-dades"><span id="joc-num">1/10</span> · <span aria-hidden="true">✅</span> <span id="joc-encerts">0</span></p>
+      </div>
+      <ol id="joc-pips" class="pips" aria-hidden="true"></ol>
+      <div id="joc-rellotge" class="rellotge" hidden><div id="joc-temps-barra" class="rellotge-barra"></div></div>
+
+      <div class="escenari">
+        <div class="targeta">
+          <p id="joc-tipus" class="tipus">Calcula el resultat</p>
+          <p id="joc-enunciat" class="enunciat" aria-live="polite">3 × 4 = ?</p>
+          <div id="zona-teclat" class="teclat" role="group" aria-label="Teclat numèric">
+            <button type="button" data-tecla="7">7</button><button type="button" data-tecla="8">8</button><button type="button" data-tecla="9">9</button>
+            <button type="button" data-tecla="4">4</button><button type="button" data-tecla="5">5</button><button type="button" data-tecla="6">6</button>
+            <button type="button" data-tecla="1">1</button><button type="button" data-tecla="2">2</button><button type="button" data-tecla="3">3</button>
+            <button type="button" data-tecla="esborra" class="tecla-esborra" aria-label="Esborra">⌫</button><button type="button" data-tecla="0">0</button><button type="button" data-tecla="ok" class="tecla-ok" aria-label="Comprova">OK</button>
+          </div>
+          <div id="zona-opcions" class="opcions" role="group" aria-label="Opcions de resposta" hidden></div>
+          <div id="zona-vf" class="vf" role="group" aria-label="Veritat o mentida" hidden>
+            <button type="button" class="btn btn-verd" data-vf="1">👍 Veritat <kbd>V</kbd></button>
+            <button type="button" class="btn btn-vermell" data-vf="0">👎 Mentida <kbd>M</kbd></button>
+          </div>
+        </div>
+        <div class="company">
+          <canvas class="personatge" width="12" height="12" aria-hidden="true"></canvas>
+          <p id="joc-feedback" class="bafarada" role="status" aria-live="assertive">Som-hi!</p>
+        </div>
+      </div>
+      <p class="pista pista-teclat">Pots fer servir el teclat: números, <kbd>Retrocés</kbd> i <kbd>Intro</kbd>.</p>
+    </section>
+
+    <!-- RESULTAT -->
+    <section id="pant-resultat" class="pantalla" aria-labelledby="tit-resultat" hidden>
+      <div class="panell resultat">
+        <h2 id="tit-resultat" tabindex="-1">Nivell superat!</h2>
+        <div id="res-medalla" class="medalla" aria-hidden="true">🥇</div>
+        <p id="res-estrelles" class="estrelles-grans" aria-label="3 estrelles">★★★</p>
+        <p id="res-text" class="res-text"></p>
+        <dl class="res-dades">
+          <div><dt>Encerts</dt><dd id="res-encerts">10/10</dd></div>
+          <div><dt>Temps mitjà</dt><dd id="res-temps">4,2 s</dd></div>
+        </dl>
+        <p id="res-record" class="record" hidden>🏆 Nou rècord!</p>
+        <canvas class="personatge" width="12" height="12" aria-hidden="true"></canvas>
+        <div class="fila-botons">
+          <button class="btn btn-gran" id="btn-repeteix" type="button">↻ Torna a jugar</button>
+          <button class="btn btn-rosa" id="btn-repas-res" type="button">🔁 Repassa els errors</button>
+          <button class="btn btn-cian" data-va="mapa" type="button">🗺️ Mapa</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPCIONS -->
+    <section id="pant-opcions" class="pantalla" aria-labelledby="tit-opcions" hidden>
+      <div class="panell">
+        <h2 id="tit-opcions" tabindex="-1">⚙️ Opcions</h2>
+        <fieldset class="grup">
+          <legend>So</legend>
+          <div class="segment" role="group" aria-label="So">
+            <button type="button" class="seg" data-opcio="so" data-valor="1">🔊 Activat</button>
+            <button type="button" class="seg" data-opcio="so" data-valor="0">🔇 Desactivat</button>
+          </div>
+        </fieldset>
+        <fieldset class="grup">
+          <legend>Temps per pregunta</legend>
+          <div class="segment" role="group" aria-label="Temps per pregunta">
+            <button type="button" class="seg" data-opcio="temps" data-valor="0">♾️ Sense temps</button>
+            <button type="button" class="seg" data-opcio="temps" data-valor="20">🐢 20 s</button>
+            <button type="button" class="seg" data-opcio="temps" data-valor="12">🐇 12 s</button>
+            <button type="button" class="seg" data-opcio="temps" data-valor="8">⚡ 8 s</button>
+          </div>
+        </fieldset>
+        <fieldset class="grup">
+          <legend>Progrés</legend>
+          <p class="nota">El progrés (medalles, estrelles i errors) només es desa en aquest navegador. No es guarda cap nom.</p>
+          <button type="button" class="btn btn-vermell" id="btn-esborra">🗑️ Esborra el progrés</button>
+          <p id="msg-esborra" class="nota" role="status"></p>
+        </fieldset>
+        <div class="fila-botons"><button class="btn" data-va="inici" type="button">← Torna</button></div>
+      </div>
+    </section>
+
+    <!-- MESTRE: PREPARACIÓ -->
+    <section id="pant-mestre" class="pantalla" aria-labelledby="tit-mestre" hidden>
+      <div class="panell">
+        <h2 id="tit-mestre" tabindex="-1">🖥️ Mode mestre: repte de classe</h2>
+        <p class="nota">Una pregunta gegant per a la pantalla digital, amb compte enrere. Tota la classe respon (en veu alta, a la pissarreta o amb els dits) i després es mostra la solució.</p>
+        <fieldset class="grup">
+          <legend>Taules</legend>
+          <div id="mestre-taules" class="segment segment-taules" role="group" aria-label="Taules del repte"></div>
+          <div class="fila-mini">
+            <button type="button" class="btn-text" id="mestre-totes">Totes</button>
+            <button type="button" class="btn-text" id="mestre-cap">Cap</button>
+          </div>
+        </fieldset>
+        <fieldset class="grup">
+          <legend>Segons per pregunta</legend>
+          <div class="segment" role="group" aria-label="Segons per pregunta" data-grup="segons">
+            <button type="button" class="seg" data-valor="5">5 s</button>
+            <button type="button" class="seg" data-valor="10">10 s</button>
+            <button type="button" class="seg" data-valor="15">15 s</button>
+            <button type="button" class="seg" data-valor="20">20 s</button>
+          </div>
+        </fieldset>
+        <fieldset class="grup">
+          <legend>Nombre de preguntes</legend>
+          <div class="segment" role="group" aria-label="Nombre de preguntes" data-grup="total">
+            <button type="button" class="seg" data-valor="5">5</button>
+            <button type="button" class="seg" data-valor="10">10</button>
+            <button type="button" class="seg" data-valor="15">15</button>
+            <button type="button" class="seg" data-valor="20">20</button>
+          </div>
+        </fieldset>
+        <p id="mestre-avis" class="avis" role="alert" hidden>Tria almenys una taula.</p>
+        <div class="fila-botons">
+          <button class="btn btn-gran" id="mestre-comenca" type="button">🚀 Comença el repte</button>
+          <button class="btn" data-va="inici" type="button">← Torna</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MESTRE: JOC -->
+    <section id="pant-mestre-joc" class="pantalla pantalla-mestre" aria-labelledby="tit-mestre-joc" hidden>
+      <div class="hud">
+        <h2 id="tit-mestre-joc" tabindex="-1">Repte de classe</h2>
+        <p id="mestre-num" class="hud-dades">Pregunta 1 de 10</p>
+      </div>
+      <div class="mestre-escena">
+        <p id="mestre-enunciat" class="mestre-enunciat" aria-live="polite">7 × 8 = ?</p>
+        <div class="anella" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <circle class="anella-fons" cx="60" cy="60" r="52"></circle>
+            <circle id="mestre-anella" class="anella-temps" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <span id="mestre-segons" class="anella-num">10</span>
+        </div>
+      </div>
+      <div class="fila-botons">
+        <button class="btn btn-gran" id="mestre-accio" type="button">👀 Mostra la resposta</button>
+        <button class="btn btn-lila" id="mestre-pausa" type="button">⏸ Pausa</button>
+        <button class="btn btn-cian" id="mestre-pantalla" type="button">⛶ Pantalla completa</button>
+        <button class="btn" id="mestre-surt" type="button">✕ Surt</button>
+      </div>
+      <p class="pista">Tecles: <kbd>Espai</kbd> mostra la resposta o passa a la següent · <kbd>P</kbd> pausa · <kbd>Esc</kbd> surt</p>
+    </section>
+  </main>
+
+  <div id="confeti" class="confeti" aria-hidden="true"></div>
+
+  <footer class="peu">
+    © 2026 Raül Torres Cobos · Codi: <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="license">AGPL v3</a> · Continguts: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca" rel="license">CC BY-SA 4.0</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
