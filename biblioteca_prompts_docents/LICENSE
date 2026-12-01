@@ -1,0 +1,15 @@
+Biblioteca de prompts per a docents
+© 2026 Raül Torres Cobos
+
+Aquest projecte té dues llicències:
+
+1. Codi (index.html, estil.css, app.js i l'estructura de dades.js):
+   GNU Affero General Public License v3.0 (AGPL v3)
+   https://www.gnu.org/licenses/agpl-3.0.html
+
+2. Continguts (els textos de les fitxes de prompts, els consells i la guia):
+   Creative Commons Reconeixement-CompartirIgual 4.0 Internacional (CC BY-SA 4.0)
+   https://creativecommons.org/licenses/by-sa/4.0/deed.ca
+
+Pots fer servir, copiar, modificar i compartir aquest material sempre que en reconeguis
+l'autoria i comparteixis les obres derivades amb la mateixa llicència.
