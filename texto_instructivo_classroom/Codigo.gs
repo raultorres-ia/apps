@@ -140,6 +140,10 @@ function asegurarResumen_() {
     .setFontWeight('bold').setBackground('#ece6ff');
   r.setFrozenRows(1);
 
+  // Las fórmulas se escriben con los separadores del idioma de la hoja: en español (y en los idiomas con coma
+  // decimal) los argumentos van con «;» y las columnas de una matriz con «\». Con «,» darían «#ERROR!».
+  var coma = /^(en|ja|zh|ko|th|he|iw|hi|ms|fil|tl|ga|cy|sw)/.test(libro.getSpreadsheetLocale() || 'es');
+  var s = coma ? ',' : ';', col = coma ? ',' : '\\';
   var filas = [];
   GRUPOS.forEach(function (g) {
     var q = "'" + g + "'!";
@@ -148,9 +152,10 @@ function asegurarResumen_() {
       filas.push([
         g,
         n,
-        '=COUNTIF(' + q + 'D2:D,B' + fila + ')',
-        '=IF(C' + fila + '=0,"",MAXIFS(' + q + 'A2:A,' + q + 'D2:D,B' + fila + '))',
-        '=IFERROR(INDEX(SORT(FILTER({' + q + 'A2:A,' + q + 'F2:F},' + q + 'D2:D=B' + fila + '),1,FALSE),1,2),"")'
+        '=COUNTIF(' + q + 'D2:D' + s + 'B' + fila + ')',
+        '=IF(C' + fila + '=0' + s + '""' + s + 'MAXIFS(' + q + 'A2:A' + s + q + 'D2:D' + s + 'B' + fila + '))',
+        '=IFERROR(INDEX(SORT(FILTER({' + q + 'A2:A' + col + q + 'F2:F}' + s + q + 'D2:D=B' + fila + ')' + s + '1' + s + '0)' +
+          s + '1' + s + '2)' + s + '"")'
       ]);
     }
   });

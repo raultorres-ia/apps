@@ -5,7 +5,7 @@
 
   // ⚙️ Pega aquí la URL /exec de tu aplicación web de Apps Script (mira INSTRUCCIONES-RAUL.md).
   // Si se queda vacía, la app funciona igual y el alumnado puede descargar su texto en .txt.
-  const URL_API = '';
+  const URL_API = 'https://script.google.com/macros/s/AKfycbyLxKCRRLa81bFrJfGdp_EzLXJ3x8sBWR-mxxfWqGouEpEdUmX9DeqfoWaBbdf5pcys/exec';
 
   const CLAVE = 'texto-instructivo-4t-v1';
   const PANTALLAS = ['inicio', 'aprende', 'practica', 'escribe', 'revisa', 'fin'];
