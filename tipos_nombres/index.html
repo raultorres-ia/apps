@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Raül Torres Cobos">
+  <meta name="description" content="Aprende los tipos de nombres (sustantivos) con Nomi: comunes y propios, individuales y colectivos, concretos y abstractos. Lecciones y juegos para 4.º de primaria.">
+  <meta name="theme-color" content="#6c4cf1">
+  <title>Los tipos de nombres · Aprende y juega con Nomi</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%B7%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <a class="salta" href="#principal" id="salta">Saltar al contenido principal</a>
+
+  <div class="fondo" aria-hidden="true">
+    <span class="mancha m1"></span><span class="mancha m2"></span><span class="mancha m3"></span>
+  </div>
+
+  <header class="cabecera">
+    <div class="cabecera-dentro">
+      <a class="marca" href="#inicio" aria-label="Los tipos de nombres: ir al inicio">
+        <span class="marca-nomi" id="marca-nomi" aria-hidden="true"></span>
+        <span class="marca-texto"><strong>Los tipos de nombres</strong><small>Aprende y juega con Nomi</small></span>
+      </a>
+      <nav class="menu" aria-label="Secciones">
+        <a href="#inicio" data-seccion="inicio"><span aria-hidden="true">🏠</span> Inicio</a>
+        <a href="#aprende" data-seccion="aprende"><span aria-hidden="true">📚</span> Aprende</a>
+        <a href="#juegos" data-seccion="juegos"><span aria-hidden="true">🎮</span> Juega</a>
+        <a href="#juego/reto" data-seccion="reto"><span aria-hidden="true">🏆</span> Reto</a>
+      </nav>
+      <a class="marcador" href="#juegos" id="marcador" aria-label="Estrellas conseguidas">
+        <span class="marcador-estrella" aria-hidden="true">★</span> <span id="marcador-num">0</span><small>/15</small>
+      </a>
+    </div>
+  </header>
+
+  <main id="principal" tabindex="-1">
+    <noscript>
+      <p class="aviso-js">Esta página necesita JavaScript para funcionar. Actívalo en tu navegador, por favor.</p>
+    </noscript>
+  </main>
+
+  <footer class="pie">
+    <button type="button" class="btn-reinicio" id="btn-reinicio">↺ Empezar de cero</button>
+    <p>
+      © 2026 Raül Torres Cobos · Código: <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="license">AGPL v3</a> ·
+      Contenidos: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="license">CC BY-SA 4.0</a>
+    </p>
+    <p class="pie-nota">El progreso solo se guarda en este navegador. No se pide ningún dato personal.</p>
+  </footer>
+
+  <dialog id="dlg-reinicio" aria-labelledby="dlg-titulo" aria-describedby="dlg-texto">
+    <form method="dialog" class="dlg-caja">
+      <p class="dlg-icono" aria-hidden="true">↺</p>
+      <h2 id="dlg-titulo">¿Empezamos de cero?</h2>
+      <p id="dlg-texto">Se borrarán las estrellas y las lecciones completadas en este navegador.</p>
+      <div class="botones centrados">
+        <button value="no" class="btn suave">Cancelar</button>
+        <button value="si" class="btn peligro">Sí, borrar el progreso</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="anuncio" class="solo-lector" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
