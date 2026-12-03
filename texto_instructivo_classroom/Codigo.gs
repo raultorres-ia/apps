@@ -773,7 +773,10 @@ function rellenarInforme_(doc, grupo, d, zona) {
   body.setAttributes(base);
 
   // --- Página de resumen ---
-  body.getParagraphs()[0].setText('Texto instructivo · Informe de ' + grupo).setHeading(H.TITLE);
+  // Paragraph.setText() no devuelve el párrafo: no se puede encadenar (por eso daba «null … setHeading»).
+  var portada = body.getParagraphs()[0];
+  portada.setText('Texto instructivo · Informe de ' + grupo);
+  portada.setHeading(H.TITLE);
   body.appendParagraph('Generado el ' + Utilities.formatDate(new Date(), zona, 'dd/MM/yyyy HH:mm') +
     '. El alumnado se identifica solo con el número de lista. Las medias cuentan el último envío de cada alumno.')
     .editAsText().setItalic(true).setFontSize(9);
