@@ -3,7 +3,7 @@
 App web para alumnado de 4.º de primaria (grupos **4t A** y **4t B**) pensada para Google Classroom.
 
 ## Qué hace
-1. **Inicio:** el alumno elige su grupo, escribe su número de lista (1-30) y solo su nombre (sin apellidos).
+1. **Inicio:** el alumno elige su grupo, escribe su número de lista (1-30). No se pide ningún nombre.
 2. **Aprende:** qué es un texto instructivo (objetivo, materiales, pasos numerados, verbos en imperativo o infinitivo y conectores de orden), con una receta animada y etiquetas que resaltan cada parte.
 3. **Practica:** ordenar los pasos de «Cómo lavarse las manos» (con flechas o arrastrando) y cazar verbos en imperativo, con corrección inmediata. Se guarda la nota del primer intento.
 4. **Escribe:** elige tema (receta, juego del patio, manualidad, plantar una semilla o tema libre) y rellena título, materiales, pasos (añadir, quitar y mover) y consejo final. Botones de ayuda para insertar conectores y verbos.

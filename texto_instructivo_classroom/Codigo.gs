@@ -5,20 +5,21 @@
  * Pega este archivo en Extensiones > Apps Script de una hoja de cálculo de Google.
  * No hace falta poner ningún ID: trabaja con la hoja a la que está vinculado.
  * Cada envío se guarda en la pestaña de su grupo («4t A» o «4t B»).
- * La pestaña «Resumen» cuenta los envíos de cada alumno y muestra el último.
+ * La pestaña «Resumen» cuenta los envíos de cada número de lista y muestra el último.
+ * No se recoge ningún nombre: el alumnado se identifica solo con el grupo y el número de lista.
  */
 
 var GRUPOS = ['4t A', '4t B'];
 var PESTANA_RESUMEN = 'Resumen';
 var CABECERAS = [
-  'Recibido', 'Fecha del alumno', 'Grupo', 'Número', 'Nombre', 'Tema', 'Título',
+  'Recibido', 'Fecha del alumno', 'Grupo', 'Número', 'Tema', 'Título',
   'Materiales', 'Pasos', 'Consejo', 'Nº de pasos', 'Autoevaluación',
   'Ordenar (1.er intento, /5)', 'Verbos (1.er intento, /5)', 'Total actividades (/10)', 'Id de envío'
 ];
 
 // Longitud máxima de cada campo (los textos más largos se recortan).
 var LIMITES = {
-  fecha: 40, nombre: 30, tema: 80, titulo: 120, materiales: 1500,
+  fecha: 40, tema: 80, titulo: 120, materiales: 1500,
   pasos: 4000, consejo: 400, autoevaluacion: 600, id_envio: 40
 };
 
@@ -32,9 +33,6 @@ function doPost(e) {
   var numero = parseInt(p.numero, 10);
   if (!(numero >= 1 && numero <= 30)) return respuesta_({ ok: false, error: 'número de lista no válido' });
 
-  var nombre = texto_(p.nombre, LIMITES.nombre);
-  if (!nombre) return respuesta_({ ok: false, error: 'falta el nombre' });
-
   var titulo = texto_(p.titulo, LIMITES.titulo);
   var pasos = texto_(p.pasos, LIMITES.pasos);
   if (!titulo || !pasos) return respuesta_({ ok: false, error: 'faltan el título o los pasos' });
@@ -46,7 +44,6 @@ function doPost(e) {
     texto_(p.fecha, LIMITES.fecha),
     grupo,
     numero,
-    nombre,
     texto_(p.tema, LIMITES.tema),
     titulo,
     texto_(p.materiales, LIMITES.materiales),
@@ -126,20 +123,20 @@ function pestanaGrupo_(grupo) {
       .setFontWeight('bold').setBackground(grupo === '4t A' ? '#ffe5e1' : '#d9f5f2');
     hoja.setFrozenRows(1);
     hoja.getRange('A:A').setNumberFormat('dd/mm/yyyy hh:mm');
-    hoja.getRange('F:L').setWrap(true).setVerticalAlignment('top');
-    hoja.setColumnWidths(6, 5, 260);
-    hoja.setColumnWidth(12, 320);
+    hoja.getRange('E:K').setWrap(true).setVerticalAlignment('top');
+    hoja.setColumnWidths(5, 5, 260);
+    hoja.setColumnWidth(11, 320);
   }
   return hoja;
 }
 
-// Crea la pestaña «Resumen» (si no existe) con fórmulas: envíos por alumno y último envío.
+// Crea la pestaña «Resumen» (si no existe) con fórmulas: envíos por número de lista y último envío.
 function asegurarResumen_() {
   var libro = SpreadsheetApp.getActiveSpreadsheet();
   if (libro.getSheetByName(PESTANA_RESUMEN)) return;
   GRUPOS.forEach(function (g) { pestanaGrupo_(g); });
   var r = libro.insertSheet(PESTANA_RESUMEN, 0);
-  r.getRange(1, 1, 1, 6).setValues([['Grupo', 'Número', 'Nombre (último envío)', 'Envíos', 'Último envío', 'Título del último envío']])
+  r.getRange(1, 1, 1, 5).setValues([['Grupo', 'Número', 'Envíos', 'Último envío', 'Título del último envío']])
     .setFontWeight('bold').setBackground('#ece6ff');
   r.setFrozenRows(1);
 
@@ -151,16 +148,14 @@ function asegurarResumen_() {
       filas.push([
         g,
         n,
-        '=IFERROR(INDEX(SORT(FILTER({' + q + 'A2:A,' + q + 'E2:E},' + q + 'D2:D=B' + fila + '),1,FALSE),1,2),"")',
         '=COUNTIF(' + q + 'D2:D,B' + fila + ')',
-        '=IF(D' + fila + '=0,"",MAXIFS(' + q + 'A2:A,' + q + 'D2:D,B' + fila + '))',
-        '=IFERROR(INDEX(SORT(FILTER({' + q + 'A2:A,' + q + 'G2:G},' + q + 'D2:D=B' + fila + '),1,FALSE),1,2),"")'
+        '=IF(C' + fila + '=0,"",MAXIFS(' + q + 'A2:A,' + q + 'D2:D,B' + fila + '))',
+        '=IFERROR(INDEX(SORT(FILTER({' + q + 'A2:A,' + q + 'F2:F},' + q + 'D2:D=B' + fila + '),1,FALSE),1,2),"")'
       ]);
     }
   });
-  r.getRange(2, 1, filas.length, 6).setValues(filas);
-  r.getRange(2, 5, filas.length, 1).setNumberFormat('dd/mm/yyyy hh:mm');
-  r.setColumnWidth(3, 180);
-  r.setColumnWidth(5, 150);
-  r.setColumnWidth(6, 300);
+  r.getRange(2, 1, filas.length, 5).setValues(filas);
+  r.getRange(2, 4, filas.length, 1).setNumberFormat('dd/mm/yyyy hh:mm');
+  r.setColumnWidth(4, 150);
+  r.setColumnWidth(5, 300);
 }

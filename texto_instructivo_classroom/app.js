@@ -73,7 +73,7 @@
   }
   function estadoNuevo() {
     return {
-      v: 1, pantalla: 'inicio', grupo: '', numero: '', nombre: '',
+      v: 1, pantalla: 'inicio', grupo: '', numero: '',
       orden: ordenInicial(), ordenPrimer: null, ordenComprobado: false,
       verbosSel: [], verbosPrimer: null, verbosComprobado: false,
       tema: '', temaLibre: '', titulo: '', materiales: [''], pasos: ['', '', ''], consejo: '',
@@ -82,6 +82,7 @@
   }
 
   let E = cargar();
+  delete E.nombre; // versiones anteriores guardaban el nombre: ya no se usa
 
   function cargar() {
     try {
@@ -160,14 +161,14 @@
 
   function datosInicioValidos() {
     const n = parseInt(E.numero, 10);
-    return (E.grupo === '4t A' || E.grupo === '4t B') && n >= 1 && n <= 30 && limpio(E.nombre).length > 0;
+    return (E.grupo === '4t A' || E.grupo === '4t B') && n >= 1 && n <= 30;
   }
 
   function pintarEtiqueta() {
     const et = $('#etiquetaAlumno');
     if (datosInicioValidos()) {
       et.hidden = false;
-      et.textContent = (E.grupo === '4t A' ? '🦊 ' : '🐼 ') + E.grupo + ' · nº ' + E.numero + ' · ' + limpio(E.nombre);
+      et.textContent = (E.grupo === '4t A' ? '🦊 ' : '🐼 ') + E.grupo + ' · nº ' + E.numero;
     } else et.hidden = true;
   }
 
@@ -178,24 +179,20 @@
       r.checked = r.value === E.grupo;
       r.addEventListener('change', () => { E.grupo = r.value; guardar(); });
     });
-    const num = $('#numero'), nom = $('#nombre');
-    num.value = E.numero; nom.value = E.nombre;
+    const num = $('#numero');
+    num.value = E.numero;
     num.addEventListener('input', () => { E.numero = num.value; guardar(); });
-    nom.addEventListener('input', () => { E.nombre = nom.value; guardar(); });
     f.addEventListener('submit', ev => {
       ev.preventDefault();
       const err = $('#errorInicio');
       const n = parseInt(num.value, 10);
-      const nombre = limpio(nom.value).replace(/\s+/g, ' ');
       let msg = '';
       if (!E.grupo) msg = '👆 Elige tu grupo: 4t A o 4t B.';
       else if (!(n >= 1 && n <= 30)) msg = '🔢 Escribe tu número de lista (del 1 al 30).';
-      else if (!nombre) msg = '✏️ Escribe tu nombre.';
-      else if (nombre.split(' ').length > 2) msg = '✋ Escribe solo tu nombre, sin apellidos.';
       if (msg) { err.textContent = msg; err.hidden = false; return; }
       err.hidden = true;
-      E.numero = String(n); E.nombre = nombre.charAt(0).toUpperCase() + nombre.slice(1);
-      nom.value = E.nombre; num.value = E.numero;
+      E.numero = String(n); num.value = E.numero;
+      guardar();
       irA('aprende');
     });
   }
@@ -501,7 +498,7 @@
     const pasos = pasosLlenos();
     vp.append(pasos.length ? el('ol', null, pasos.map(p => el('li', { text: p }))) : vacio('(Faltan los pasos)'));
     if (limpio(E.consejo)) vp.append(el('h5', { text: '💬 Consejo' }), el('p', { text: limpio(E.consejo) }));
-    vp.append(el('p', { class: 'meta', text: limpio(E.nombre) + ' · ' + E.grupo + ' · nº ' + E.numero + (E.tema ? ' · ' + temaTexto() : '') }));
+    vp.append(el('p', { class: 'meta', text: E.grupo + ' · nº ' + E.numero + (E.tema ? ' · ' + temaTexto() : '') }));
 
     const auto = autoChecks();
     const ul = $('#checklist');
@@ -528,13 +525,12 @@
     L.push('', 'Pasos:');
     pasosLlenos().forEach((p, i) => L.push((i + 1) + '. ' + p));
     if (limpio(E.consejo)) L.push('', 'Consejo: ' + limpio(E.consejo));
-    L.push('', '—', limpio(E.nombre) + ' · ' + E.grupo + ' · nº ' + E.numero + (E.tema ? ' · ' + temaTexto() : ''),
+    L.push('', '—', E.grupo + ' · nº ' + E.numero + (E.tema ? ' · ' + temaTexto() : ''),
       new Date().toLocaleString('es-ES'));
     return L.join('\r\n');
   }
   function descargar() {
-    const nombreArchivo = ('texto-instructivo-' + E.grupo.replace(/\s/g, '') + '-' + String(E.numero).padStart(2, '0') + '-' +
-      normaliza(limpio(E.nombre)).replace(/[^a-z0-9]+/g, '-')).replace(/-+$/, '') + '.txt';
+    const nombreArchivo = ('texto-instructivo-' + E.grupo.replace(/\s/g, '') + '-' + String(E.numero).padStart(2, '0') + '.txt');
     const blob = new Blob(['﻿' + textoPlano()], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = el('a', { href: url, download: nombreArchivo });
@@ -551,7 +547,7 @@
     const o = E.ordenPrimer, v = E.verbosPrimer;
     return {
       fecha: new Date().toLocaleString('es-ES'),
-      grupo: E.grupo, numero: String(E.numero), nombre: limpio(E.nombre),
+      grupo: E.grupo, numero: String(E.numero),
       tema: temaTexto() || '(sin elegir)', titulo: limpio(E.titulo),
       materiales: materialesLlenos().map(m => '- ' + m).join('\n'),
       pasos: pasosLlenos().map((p, i) => (i + 1) + '. ' + p).join('\n'),
@@ -608,7 +604,7 @@
 
   // ---------- Fin ----------
   function pintarFin() {
-    $('#t-fin').textContent = '¡Enhorabuena, ' + limpio(E.nombre) + '!';
+    $('#t-fin').textContent = '¡Enhorabuena!';
     $('#finMensaje').textContent = E.sinConfirmar
       ? '📬 Tu texto se ha enviado. Si tu maestro te dice que no le ha llegado, descárgalo y entrégalo en Classroom.'
       : '📬 Tu texto instructivo ha llegado a tu maestro. ¡Buen trabajo!';
@@ -665,7 +661,7 @@
   }
   function reiniciarVista() {
     $$('input[name="grupo"]').forEach(r => { r.checked = r.value === E.grupo; });
-    $('#numero').value = E.numero; $('#nombre').value = E.nombre;
+    $('#numero').value = E.numero;
     $('#errorInicio').hidden = true;
     $$('.leyenda .chip').forEach(ch => ch.setAttribute('aria-pressed', 'false'));
     $('#receta').className = 'receta';
