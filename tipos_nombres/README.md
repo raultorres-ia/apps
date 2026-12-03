@@ -24,4 +24,4 @@ No pide ningún dato. Las estrellas y las lecciones completadas solo se guardan 
 
 ## Licencia
 
-© 2026 Raül Torres Cobos · Código: AGPL v3 · Contenidos: CC BY-SA 4.0 (ver `LICENSE`).
+© 2026 Raül Torres · Código: AGPL v3 · Contenidos: CC BY-SA 4.0 (ver `LICENSE`).

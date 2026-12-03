@@ -23,4 +23,4 @@ Aplicació web per a mestres de primària que crea fitxes d'operacions a punt pe
 L'aplicació no envia res enlloc. Només si marques «Recorda les opcions en aquest navegador» es desen les opcions al navegador (`localStorage`); el botó «Esborra les dades desades» les elimina.
 
 ## Llicència
-© 2026 Raül Torres Cobos. Codi: [AGPL v3](https://www.gnu.org/licenses/agpl-3.0.html) · Continguts: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ca). Vegeu `LICENSE`.
+© 2026 Raül Torres. Codi: [AGPL v3](https://www.gnu.org/licenses/agpl-3.0.html) · Continguts: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ca). Vegeu `LICENSE`.

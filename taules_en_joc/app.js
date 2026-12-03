@@ -1,4 +1,4 @@
-/* Taules en joc — © 2026 Raül Torres Cobos — Codi AGPL v3 */
+/* Taules en joc — © 2026 Raül Torres — Codi AGPL v3 */
 (function () {
   'use strict';
 

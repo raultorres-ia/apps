@@ -1,6 +1,6 @@
 /**
  * Escribimos un texto instructivo — receptor de envíos (Google Apps Script)
- * © 2026 Raül Torres Cobos · Código AGPL v3
+ * © 2026 Raül Torres · Código AGPL v3
  *
  * Pega este archivo en Extensiones > Apps Script de una hoja de cálculo de Google.
  * No hace falta poner ningún ID: trabaja con la hoja a la que está vinculado.

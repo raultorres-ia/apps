@@ -1,5 +1,5 @@
 /* Escribimos un texto instructivo — lógica de la app
-   © 2026 Raül Torres Cobos · Código AGPL v3 · Contenidos CC BY-SA 4.0 */
+   © 2026 Raül Torres · Código AGPL v3 · Contenidos CC BY-SA 4.0 */
 (function () {
   'use strict';
 

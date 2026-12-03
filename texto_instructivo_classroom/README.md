@@ -22,4 +22,4 @@ El borrador se guarda en el navegador (localStorage) para no perder el trabajo. 
 - `INSTRUCCIONES-RAUL.md` — cómo conectar la hoja y ponerlo en Classroom.
 
 ## Licencia
-© 2026 Raül Torres Cobos · Código: AGPL v3 · Contenidos: CC BY-SA 4.0 (ver `LICENSE`).
+© 2026 Raül Torres · Código: AGPL v3 · Contenidos: CC BY-SA 4.0 (ver `LICENSE`).

@@ -23,4 +23,4 @@ Els noms no surten mai del dispositiu. Només es desen al navegador (localStorag
 
 ## Llicència
 
-© 2026 Raül Torres Cobos · Codi: AGPL v3 · Continguts: CC BY-SA 4.0 (vegeu `LICENSE`).
+© 2026 Raül Torres · Codi: AGPL v3 · Continguts: CC BY-SA 4.0 (vegeu `LICENSE`).

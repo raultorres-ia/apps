@@ -1,4 +1,4 @@
-/* Ruleta i equips — © 2026 Raül Torres Cobos — Codi AGPL v3 */
+/* Ruleta i equips — © 2026 Raül Torres — Codi AGPL v3 */
 'use strict';
 (function () {
   const $ = (s) => document.querySelector(s);

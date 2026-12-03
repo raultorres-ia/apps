@@ -1,6 +1,6 @@
 /*
  * Generador de fitxes de càlcul
- * © 2026 Raül Torres Cobos · Codi: AGPL v3 · Continguts: CC BY-SA 4.0
+ * © 2026 Raül Torres · Codi: AGPL v3 · Continguts: CC BY-SA 4.0
  * Sense dependències externes. Funciona obrint index.html amb doble clic.
  */
 'use strict';
