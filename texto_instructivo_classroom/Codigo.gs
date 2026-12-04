@@ -5,16 +5,23 @@
  * Pega este archivo en Extensiones > Apps Script de una hoja de cálculo de Google.
  * No hace falta poner ningún ID: trabaja con la hoja a la que está vinculado.
  * Cada envío se guarda en la pestaña de su grupo («4t A» o «4t B»).
- * La pestaña «Resumen» cuenta los envíos de cada número de lista y muestra el último.
+ * La pestaña «Resumen» cuenta los envíos de cada alumno (por nombre) y muestra el último.
  * La pestaña «Panel» (la primera) resume los resultados con tarjetas, tablas y gráficos; se actualiza sola
  * después de cada envío y desde el menú «📊 Texto instructivo», que también genera el PDF de cada grupo.
- * No se recoge ningún nombre: el alumnado se identifica solo con el grupo y el número de lista.
+ *
+ * Identificación del alumnado (decisión de Raül, 2026-12-04): la app pide el grupo y el NOMBRE, y la columna
+ * «Nombre» de esta hoja privada lo guarda. La app publicada no muestra nunca nombres de nadie.
+ * Los envíos de la versión anterior de la app (parámetro «numero», 1-30) se siguen aceptando y se guardan
+ * como «nº N» en la columna «Nombre», para que no se pierda nada mientras se cambia el script.
+ * Los nombres se comparan sin distinguir mayúsculas, acentos ni espacios sobrantes («Ana  López» = «ana lopez»).
  */
 
 var GRUPOS = ['4t A', '4t B'];
 var PESTANA_RESUMEN = 'Resumen';
+var MAX_NOMBRE = 40;
+var COL_NOMBRE = 4; // columna D de «4t A» y «4t B» (antes «Número»)
 var CABECERAS = [
-  'Recibido', 'Fecha del alumno', 'Grupo', 'Número', 'Tema', 'Título',
+  'Recibido', 'Fecha del alumno', 'Grupo', 'Nombre', 'Tema', 'Título',
   'Materiales', 'Pasos', 'Consejo', 'Nº de pasos', 'Autoevaluación',
   'Ordenar (1.er intento, /5)', 'Verbos (1.er intento, /5)', 'Total actividades (/10)', 'Id de envío'
 ];
@@ -32,8 +39,13 @@ function doPost(e) {
   var grupo = String(p.grupo || '').trim();
   if (GRUPOS.indexOf(grupo) === -1) return respuesta_({ ok: false, error: 'grupo no válido' });
 
-  var numero = parseInt(p.numero, 10);
-  if (!(numero >= 1 && numero <= 30)) return respuesta_({ ok: false, error: 'número de lista no válido' });
+  // Nombre (app nueva) o, si no viene, número de lista (app antigua) guardado como «nº N».
+  var nombre = nombreLimpio_(p.nombre);
+  if (!nombre && p.nombre == null && p.numero != null) {
+    var numero = parseInt(p.numero, 10);
+    if (numero >= 1 && numero <= 30) nombre = 'nº ' + numero;
+  }
+  if (!nombre) return respuesta_({ ok: false, error: 'falta el nombre' });
 
   var titulo = texto_(p.titulo, LIMITES.titulo);
   var pasos = texto_(p.pasos, LIMITES.pasos);
@@ -45,7 +57,7 @@ function doPost(e) {
     new Date(),
     texto_(p.fecha, LIMITES.fecha),
     grupo,
-    numero,
+    nombre,
     texto_(p.tema, LIMITES.tema),
     titulo,
     texto_(p.materiales, LIMITES.materiales),
@@ -73,12 +85,11 @@ function doPost(e) {
     }
     var hoja = pestanaGrupo_(grupo);
     hoja.appendRow(fila);
-    asegurarResumen_();
-    // El panel se actualiza aquí, pero si falla el envío ya está guardado y no se pierde.
+    // El resumen y el panel se actualizan aquí, pero si fallan el envío ya está guardado y no se pierde.
     try {
       actualizarPanel_(false);
     } catch (errPanel) {
-      console.error('No se ha podido actualizar el panel: ' + errPanel);
+      console.error('No se ha podido actualizar el resumen o el panel: ' + errPanel);
     }
     SpreadsheetApp.flush();
     if (idEnvio) cache.put('envio_' + idEnvio, '1', 21600); // 6 horas
@@ -93,17 +104,17 @@ function doGet() {
   return respuesta_({ ok: true, mensaje: 'La aplicación web de «Escribimos un texto instructivo» está funcionando.' });
 }
 
-// Puedes ejecutar esta función una vez desde el editor para crear las pestañas antes del primer envío.
-// Crea (o rehace) también la pestaña «Panel» y la pone la primera.
+// Ejecuta esta función desde el editor: crea las pestañas que falten, cambia la cabecera «Número» por «Nombre»
+// en las pestañas que ya existen (sin borrar ni mover ninguna fila de datos), rehace «Resumen» y «Panel»
+// y pone el panel el primero.
 function prepararHoja() {
   GRUPOS.forEach(function (g) { pestanaGrupo_(g); });
-  asegurarResumen_();
   var libro = SpreadsheetApp.getActiveSpreadsheet();
   actualizarPanel_(true);
   var panel = libro.getSheetByName(PESTANA_PANEL);
   libro.setActiveSheet(panel);
   libro.moveActiveSheet(1);
-  Logger.log('Hoja preparada: pestañas «4t A», «4t B», «Resumen» y «Panel».');
+  Logger.log('Hoja preparada: pestañas «4t A», «4t B» (columna «Nombre»), «Resumen» y «Panel».');
 }
 
 // ---------- Auxiliares ----------
@@ -123,6 +134,25 @@ function texto_(valor, max) {
   return s;
 }
 
+// Nombre del alumno: sin caracteres de control, cifras ni símbolos; espacios de más fuera; 1-40 caracteres.
+// Solo letras (con acentos), espacios, apóstrofo, guion, punto y punto volado (l·l). Nunca empieza como fórmula.
+function nombreLimpio_(valor) {
+  var s = String(valor == null ? '' : valor)
+    .replace(/[^A-Za-zÀ-ÖØ-öø-ɏ\u0300-\u036f '’·.\-]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/^[\-.'’·]+/, '')
+    .slice(0, MAX_NOMBRE)
+    .trim();
+  return /[A-Za-zÀ-ÖØ-öø-ɏ]/.test(s) ? s : '';
+}
+
+// Clave para comparar nombres: minúsculas, sin acentos y con un solo espacio («  Ána López » → «ana lopez»).
+function claveNombre_(nombre) {
+  return String(nombre == null ? '' : nombre).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
 function entero_(valor, min, max) {
   var n = parseInt(valor, 10);
   if (isNaN(n)) return '';
@@ -139,43 +169,41 @@ function pestanaGrupo_(grupo) {
     hoja.setFrozenRows(1);
     hoja.getRange('A:A').setNumberFormat('dd/mm/yyyy hh:mm');
     hoja.getRange('E:K').setWrap(true).setVerticalAlignment('top');
+    hoja.setColumnWidth(COL_NOMBRE, 170);
     hoja.setColumnWidths(5, 5, 260);
     hoja.setColumnWidth(11, 320);
+  } else {
+    // Pestañas creadas con la versión anterior: solo cambia el texto de la cabecera; los datos no se tocan.
+    var cab = hoja.getRange(1, COL_NOMBRE);
+    if (String(cab.getValue()).trim() === 'Número') {
+      cab.setValue('Nombre');
+      hoja.setColumnWidth(COL_NOMBRE, 170);
+    }
   }
   return hoja;
 }
 
-// Crea la pestaña «Resumen» (si no existe) con fórmulas: envíos por número de lista y último envío.
-function asegurarResumen_() {
-  var libro = SpreadsheetApp.getActiveSpreadsheet();
-  if (libro.getSheetByName(PESTANA_RESUMEN)) return;
-  GRUPOS.forEach(function (g) { pestanaGrupo_(g); });
-  var r = libro.insertSheet(PESTANA_RESUMEN, libro.getSheetByName(PESTANA_PANEL) ? 1 : 0);
-  r.getRange(1, 1, 1, 5).setValues([['Grupo', 'Número', 'Envíos', 'Último envío', 'Título del último envío']])
-    .setFontWeight('bold').setBackground('#ece6ff');
-  r.setFrozenRows(1);
-
-  // Las fórmulas se escriben con los separadores del idioma de la hoja: en español (y en los idiomas con coma
-  // decimal) los argumentos van con «;» y las columnas de una matriz con «\». Con «,» darían «#ERROR!».
-  var coma = /^(en|ja|zh|ko|th|he|iw|hi|ms|fil|tl|ga|cy|sw)/.test(libro.getSpreadsheetLocale() || 'es');
-  var s = coma ? ',' : ';', col = coma ? ',' : '\\';
-  var filas = [];
+// Pestaña «Resumen»: una fila por alumno y grupo (envíos, último envío y el título de ese envío), escrita como
+// VALORES. Se rehace entera cada vez (es una pestaña calculada: no guarda datos propios). Sustituye a las
+// fórmulas por número de lista de la versión anterior.
+function escribirResumen_(libro, datos) {
+  var r = libro.getSheetByName(PESTANA_RESUMEN);
+  if (!r) r = libro.insertSheet(PESTANA_RESUMEN, libro.getSheetByName(PESTANA_PANEL) ? 1 : 0);
+  var filas = [['Grupo', 'Nombre', 'Envíos', 'Último envío', 'Título del último envío']];
   GRUPOS.forEach(function (g) {
-    var q = "'" + g + "'!";
-    for (var n = 1; n <= 30; n++) {
-      var fila = filas.length + 2;
-      filas.push([
-        g,
-        n,
-        '=COUNTIF(' + q + 'D2:D' + s + 'B' + fila + ')',
-        '=IF(C' + fila + '=0' + s + '""' + s + 'MAXIFS(' + q + 'A2:A' + s + q + 'D2:D' + s + 'B' + fila + '))',
-        '=IFERROR(INDEX(SORT(FILTER({' + q + 'A2:A' + col + q + 'F2:F}' + s + q + 'D2:D=B' + fila + ')' + s + '1' + s + '0)' +
-          s + '1' + s + '2)' + s + '"")'
-      ]);
-    }
+    datos[g].lista.forEach(function (e) {
+      filas.push([g, celda_(e.nombre), datos[g].cuantos[e.clave],
+        esFecha_(e.recibido) ? e.recibido : celda_(cadena_(e.recibido)), celda_(e.titulo)]);
+    });
   });
-  r.getRange(2, 1, filas.length, 5).setValues(filas);
-  r.getRange(2, 4, filas.length, 1).setNumberFormat('dd/mm/yyyy hh:mm');
+  var alto = Math.max(r.getMaxRows(), filas.length, 2);
+  if (r.getMaxRows() < alto) r.insertRowsAfter(r.getMaxRows(), alto - r.getMaxRows());
+  r.getRange(1, 1, alto, 5).clearContent();
+  r.getRange(1, 1, filas.length, 5).setValues(filas);
+  r.getRange(1, 1, 1, 5).setFontWeight('bold').setBackground('#ece6ff');
+  r.setFrozenRows(1);
+  r.getRange(2, 4, alto - 1, 1).setNumberFormat('dd/mm/yyyy hh:mm');
+  r.setColumnWidth(2, 180);
   r.setColumnWidth(4, 150);
   r.setColumnWidth(5, 300);
 }
@@ -187,7 +215,7 @@ function asegurarResumen_() {
 // =====================================================================================================
 
 var PESTANA_PANEL = 'Panel';
-var VERSION_PANEL = '1'; // si cambia el diseño del panel, sube este número y se reconstruye solo
+var VERSION_PANEL = '2'; // si cambia el diseño del panel, sube este número y se reconstruye solo
 var CRITERIOS = ['Título', 'Materiales', 'Pasos numerados', 'Verbos', 'Conectores', 'Mayúsculas y puntos'];
 var TEMAS = ['Una receta', 'Un juego del patio', 'Una manualidad', 'Cómo plantar una semilla', 'Tema libre', 'Sin elegir'];
 var COLOR = {
@@ -201,12 +229,12 @@ var PANEL = {
   columnas: 13, filas: 96,
   titulo: 1, sub: 2,
   secGrupos: 4, tarjetas: { '4t A': 5, '4t B': 8 },
-  secFalta: 11, falta: { '4t A': 12, '4t B': 13 },
+  secQuien: 11, quien: { '4t A': 12, '4t B': 13 },
   secUltimos: 15, ultimosCab: 16, ultimos: 17, nUltimos: 10,
   secGraficos: 28, bloques: [29, 46, 63, 80]
 };
 var TARJETAS = [
-  { titulo: 'Han enviado', clave: 'alumnos', formato: '0" de 30"' },
+  { titulo: 'Alumnos que han enviado', clave: 'alumnos', formato: '0' },
   { titulo: 'Envíos recibidos', clave: 'envios', formato: '0' },
   { titulo: 'Nota media de las actividades', clave: 'notaMedia', formato: '0.0" / 10"' },
   { titulo: 'Pasos por texto (media)', clave: 'pasosMedia', formato: '0.0' },
@@ -235,7 +263,6 @@ function actualizarPanel() {
   }
   try {
     GRUPOS.forEach(function (g) { pestanaGrupo_(g); });
-    asegurarResumen_();
     actualizarPanel_(true);
   } finally {
     lock.releaseLock();
@@ -252,8 +279,12 @@ function mostrarAyuda() {
   ui.alert('Ayuda del panel',
     '• «Panel» se actualiza solo con cada envío. Si has cambiado algo a mano en «4t A» o «4t B», usa ' +
     '«📊 Texto instructivo › 🔄 Actualizar panel».\n\n' +
-    '• Las medias, los gráficos y los temas cuentan el ÚLTIMO envío de cada número de lista ' +
+    '• Las medias, los gráficos y los temas cuentan el ÚLTIMO envío de cada alumno ' +
     '(si un alumno envía dos veces, cuenta el más reciente). «Envíos recibidos» los cuenta todos.\n\n' +
+    '• Los nombres se comparan sin distinguir mayúsculas, acentos ni espacios de más: «Ana López» y ' +
+    '«ana lopez» son la misma persona. Si alguien escribe el nombre de otra forma (p. ej. con un apellido), ' +
+    'cuenta como otra persona: puedes corregirlo a mano en «4t A» o «4t B» y usar «🔄 Actualizar panel».\n\n' +
+    '• «nº N» en la columna «Nombre» son envíos de la versión anterior de la app (con número de lista).\n\n' +
     '• «📄 PDF de 4t A / 4t B» crea un informe del grupo: una página de resumen y una ficha por alumno ' +
     '(con el último envío de cada uno). Se guarda en la misma carpeta de Drive que esta hoja.\n\n' +
     '• No escribas en la pestaña «Panel»: se borra y se vuelve a llenar cada vez.',
@@ -276,15 +307,16 @@ function leerEnvios_(libro, grupo) {
 function convertirFilas_(filas, grupo) {
   var envios = [];
   filas.forEach(function (r, i) {
-    var numero = parseInt(r[3], 10);
-    if (!(numero >= 1 && numero <= 30)) return; // filas vacías o tocadas a mano
+    var nombre = nombreFila_(r[COL_NOMBRE - 1]);
+    if (!nombre) return; // filas vacías o tocadas a mano
     var autoTexto = cadena_(r[10]);
     envios.push({
       fila: i + 2,
       grupo: grupo,
       recibido: r[0],
-      tiempo: (r[0] instanceof Date) ? r[0].getTime() : 0,
-      numero: numero,
+      tiempo: esFecha_(r[0]) ? r[0].getTime() : 0,
+      nombre: nombre,
+      clave: claveNombre_(nombre),
       tema: textoCelda_(r[4]),
       titulo: textoCelda_(r[5]),
       materiales: textoCelda_(r[6]),
@@ -302,6 +334,26 @@ function convertirFilas_(filas, grupo) {
 }
 
 function cadena_(v) { return v == null ? '' : String(v).trim(); }
+
+function esFecha_(v) { return Object.prototype.toString.call(v) === '[object Date]' && !isNaN(v.getTime()); }
+
+// Columna «Nombre»: un nombre, o un número de lista de la versión anterior (número 1-30 → «nº N»).
+function nombreFila_(v) {
+  if (typeof v === 'number') return (v >= 1 && v <= 30 && v === Math.floor(v)) ? 'nº ' + v : '';
+  var s = textoCelda_(v).replace(/\s+/g, ' ');
+  if (/^\d+$/.test(s)) { var n = parseInt(s, 10); return n >= 1 && n <= 30 ? 'nº ' + n : ''; }
+  return s;
+}
+
+// Orden alfabético de nombres (sin distinguir mayúsculas ni acentos); los «nº N» antiguos, al final y por número.
+function compararNombres_(a, b) {
+  var na = /^nº (\d+)$/.exec(a.nombre), nb = /^nº (\d+)$/.exec(b.nombre);
+  if (na || nb) {
+    if (na && nb) return parseInt(na[1], 10) - parseInt(nb[1], 10);
+    return na ? 1 : -1;
+  }
+  return a.clave < b.clave ? -1 : a.clave > b.clave ? 1 : 0;
+}
 
 // Los textos que empiezan por = + - @ se guardan con «'» delante; si la hoja lo devuelve, se quita.
 function textoCelda_(v) { return cadena_(v).replace(/^'/, ''); }
@@ -338,18 +390,27 @@ function porcentaje_(si, total) {
   return total ? Math.round(si / total * 100) : null;
 }
 
-// Cifras de un grupo. Las medias, la distribución, la autoevaluación y los temas usan el último envío de cada alumno.
+// Cifras de un grupo. Las medias, la distribución, la autoevaluación y los temas usan el último envío de cada alumno
+// (se agrupa por nombre sin distinguir mayúsculas, acentos ni espacios sobrantes).
 function analizarGrupo_(envios) {
   var ultimos = {}, cuantos = {};
   envios.forEach(function (e) {
-    cuantos[e.numero] = (cuantos[e.numero] || 0) + 1;
-    var u = ultimos[e.numero];
-    if (!u || e.tiempo > u.tiempo || (e.tiempo === u.tiempo && e.fila > u.fila)) ultimos[e.numero] = e;
+    cuantos[e.clave] = (cuantos[e.clave] || 0) + 1;
+    var u = ultimos[e.clave];
+    if (!u || e.tiempo > u.tiempo || (e.tiempo === u.tiempo && e.fila > u.fila)) ultimos[e.clave] = e;
   });
-  var lista = [], faltan = [];
-  for (var n = 1; n <= 30; n++) {
-    if (ultimos[n]) lista.push(ultimos[n]); else faltan.push(n);
-  }
+  // Nombre que se muestra: la primera forma que se escribió con mayúscula inicial («Ana López» mejor que
+  // «ana lopez»); si no hay ninguna, la del último envío.
+  var visible = {};
+  envios.slice().sort(function (a, b) { return (a.tiempo - b.tiempo) || (a.fila - b.fila); }).forEach(function (e) {
+    if (!visible[e.clave] && /^[A-ZÀ-ÖØ-Þ]/.test(e.nombre)) visible[e.clave] = e.nombre;
+  });
+  Object.keys(ultimos).forEach(function (k) {
+    if (visible[k] && visible[k] !== ultimos[k].nombre) {
+      ultimos[k] = Object.assign({}, ultimos[k], { nombre: visible[k] });
+    }
+  });
+  var lista = Object.keys(ultimos).map(function (k) { return ultimos[k]; }).sort(compararNombres_);
   var notas = lista.map(function (e) { return e.total; }).filter(function (x) { return x !== null; });
   var pasos = lista.map(function (e) { return e.nPasos; }).filter(function (x) { return x !== null; });
   var autos = lista.map(function (e) { return e.auto; }).filter(function (a) { return a.total !== null; });
@@ -378,7 +439,7 @@ function analizarGrupo_(envios) {
     ultimos: ultimos,
     cuantos: cuantos,
     lista: lista,
-    faltan: faltan,
+    repetidos: lista.filter(function (e) { return cuantos[e.clave] > 1; }).length,
     notaMedia: media_(notas),
     pasosMedia: media_(pasos),
     autoMedia: media_(autos.map(function (a) { return a.total; })),
@@ -398,14 +459,17 @@ function temasOrdenados_(datos) {
   });
 }
 
-function textoFaltan_(d) {
-  if (d.alumnos === 0) return 'Todavía no ha enviado nadie (faltan los 30).';
-  if (!d.faltan.length) return '¡Han enviado todos! 🎉';
-  return 'Faltan ' + d.faltan.length + ': nº ' + d.faltan.join(', ');
+// Lista de quién ha enviado (por orden alfabético), con «(×2)» si ha enviado más de una vez.
+function textoQuien_(d) {
+  if (d.alumnos === 0) return 'Todavía no ha enviado nadie.';
+  return d.alumnos + ': ' + d.lista.map(function (e) {
+    var veces = d.cuantos[e.clave];
+    return e.nombre + (veces > 1 ? ' (×' + veces + ')' : '');
+  }).join(', ');
 }
 
 function fechaCorta_(v, zona) {
-  return (v instanceof Date) ? Utilities.formatDate(v, zona, 'dd/MM/yyyy HH:mm') : cadena_(v);
+  return esFecha_(v) ? Utilities.formatDate(v, zona, 'dd/MM/yyyy HH:mm') : cadena_(v);
 }
 
 function colorNota_(n) {
@@ -432,6 +496,7 @@ function actualizarPanel_(completo) {
   }
   var datos = {};
   GRUPOS.forEach(function (g) { datos[g] = analizarGrupo_(leerEnvios_(libro, g)); });
+  escribirResumen_(libro, datos);
   if (completo) construirPanel_(hoja);
   escribirPanel_(hoja, datos, libro.getSpreadsheetTimeZone());
   if (completo) props.setProperty('versionPanel', VERSION_PANEL);
@@ -484,7 +549,7 @@ function construirPanel_(hoja) {
   hoja.getRange(PANEL.sub, 2, 1, PANEL.columnas - 1).merge().setFontStyle('italic').setFontColor('#666666');
   [3, 7, 10].forEach(function (f) { hoja.setRowHeight(f, 10); });
 
-  [PANEL.secGrupos, PANEL.secFalta, PANEL.secUltimos, PANEL.secGraficos].forEach(function (f) { seccion_(hoja, f); });
+  [PANEL.secGrupos, PANEL.secQuien, PANEL.secUltimos, PANEL.secGraficos].forEach(function (f) { seccion_(hoja, f); });
 
   // Tarjetas: el grupo en la columna B y cinco tarjetas de dos columnas (C a L)
   GRUPOS.forEach(function (g) {
@@ -505,26 +570,28 @@ function construirPanel_(hoja) {
     hoja.setRowHeight(f + 1, 42);
   });
 
-  // Quién falta
+  // Quién ha enviado
   GRUPOS.forEach(function (g) {
-    var f = PANEL.falta[g];
+    var f = PANEL.quien[g];
     hoja.getRange(f, 2).setFontWeight('bold').setFontColor('#ffffff').setBackground(COLOR[g].fuerte)
       .setHorizontalAlignment('center');
-    hoja.getRange(f, 3, 1, PANEL.columnas - 2).merge().setWrap(true).setBackground(COLOR[g].suave);
+    hoja.getRange(f, 3, 1, PANEL.columnas - 2).merge().setWrap(true).setBackground(COLOR[g].suave)
+      .setFontSize(10);
     hoja.getRange(f, 2, 1, PANEL.columnas - 1).setBorder(true, true, true, true, null, null, '#ffffff',
       SpreadsheetApp.BorderStyle.SOLID_THICK);
-    hoja.setRowHeight(f, 40);
+    hoja.setRowHeight(f, 78);
   });
 
-  // Últimos envíos: Recibido (B) | Grupo (C) | Nº (D) | Título (E:J) | Nota (K) | Autoevaluación (L:M)
+  // Últimos envíos: Recibido (B) | Grupo (C) | Nombre (D:E) | Título (F:J) | Nota (K) | Autoevaluación (L:M)
   for (var i = 0; i <= PANEL.nUltimos; i++) {
     var f = PANEL.ultimosCab + i;
-    hoja.getRange(f, 5, 1, 6).merge();
+    hoja.getRange(f, 4, 1, 2).merge();
+    hoja.getRange(f, 6, 1, 5).merge();
     hoja.getRange(f, 12, 1, 2).merge();
     if (i > 0) hoja.getRange(f, 2, 1, PANEL.columnas - 1).setBackground(i % 2 ? '#ffffff' : '#faf9ff');
   }
   tablaFormato_(hoja, PANEL.ultimosCab, 2, PANEL.nUltimos + 1, PANEL.columnas - 1);
-  hoja.getRange(PANEL.ultimosCab, 5, PANEL.nUltimos + 1, 1).setHorizontalAlignment('left');
+  hoja.getRange(PANEL.ultimosCab, 4, PANEL.nUltimos + 1, 3).setHorizontalAlignment('left');
   hoja.getRange(PANEL.ultimos, 11, PANEL.nUltimos, 1).setFontWeight('bold').setNumberFormat('0');
 
   // Tablas de los gráficos (columnas B a D) y gráficos (desde la columna F)
@@ -573,7 +640,7 @@ function construirPanel_(hoja) {
 // Celda de texto: con «'» delante para que la hoja no la convierta en fecha, número ni fórmula.
 function celda_(x) {
   if (x === null || x === undefined) return '';
-  if (typeof x === 'number' || x instanceof Date) return x;
+  if (typeof x === 'number' || esFecha_(x)) return x;
   var s = String(x);
   return s === '' ? '' : "'" + s;
 }
@@ -598,9 +665,9 @@ function matrizPanel_(datos, zona, ahora) {
 
   pon(PANEL.titulo, 2, '📊 Panel del texto instructivo · 4t A y 4t B');
   pon(PANEL.sub, 2, 'Actualizado: ' + fechaCorta_(ahora, zona) +
-    ' · Las medias, los gráficos y los temas cuentan el último envío de cada número de lista.');
+    ' · Las medias, los gráficos y los temas cuentan el último envío de cada alumno.');
   pon(PANEL.secGrupos, 2, '👥 Resumen por grupo');
-  pon(PANEL.secFalta, 2, '🙋 Quién falta por enviar');
+  pon(PANEL.secQuien, 2, '🙋 Quién ha enviado (por orden alfabético; ×2 = ha enviado dos veces)');
   pon(PANEL.secUltimos, 2, '🕒 Últimos envíos (los ' + PANEL.nUltimos + ' más recientes)');
   pon(PANEL.secGraficos, 2, '📈 Gráficos');
 
@@ -611,13 +678,13 @@ function matrizPanel_(datos, zona, ahora) {
       pon(f, 3 + 2 * i, t.titulo);
       pon(f + 1, 3 + 2 * i, o_(d[t.clave]));
     });
-    pon(PANEL.falta[g], 2, COLOR[g].emoji + ' ' + g);
-    pon(PANEL.falta[g], 3, textoFaltan_(d));
+    pon(PANEL.quien[g], 2, COLOR[g].emoji + ' ' + g);
+    pon(PANEL.quien[g], 3, textoQuien_(d));
   });
 
   // Últimos envíos de los dos grupos juntos
   var cab = PANEL.ultimosCab;
-  pon(cab, 2, 'Recibido'); pon(cab, 3, 'Grupo'); pon(cab, 4, 'Nº'); pon(cab, 5, 'Título');
+  pon(cab, 2, 'Recibido'); pon(cab, 3, 'Grupo'); pon(cab, 4, 'Nombre'); pon(cab, 6, 'Título');
   pon(cab, 11, 'Nota /10'); pon(cab, 12, 'Autoevaluación');
   var todos = [];
   GRUPOS.forEach(function (g) { todos = todos.concat(datos[g].todos); });
@@ -627,14 +694,14 @@ function matrizPanel_(datos, zona, ahora) {
     var e = todos[i], f2 = PANEL.ultimos + i;
     var base = (i + 1) % 2 ? '#ffffff' : '#faf9ff';
     if (!e) {
-      if (i === 0) pon(f2, 5, 'Todavía no hay envíos.');
+      if (i === 0) pon(f2, 6, 'Todavía no hay envíos.');
       fondosNota.push([base]);
       continue;
     }
     pon(f2, 2, fechaCorta_(e.recibido, zona));
     pon(f2, 3, e.grupo);
-    pon(f2, 4, e.numero);
-    pon(f2, 5, e.titulo || '(sin título)');
+    pon(f2, 4, e.nombre);
+    pon(f2, 6, e.titulo || '(sin título)');
     pon(f2, 11, e.total);
     pon(f2, 12, e.auto.total === null ? '' : e.auto.total + '/6');
     fondosNota.push([colorNota_(e.total) || base]);
@@ -778,23 +845,26 @@ function rellenarInforme_(doc, grupo, d, zona) {
   portada.setText('Texto instructivo · Informe de ' + grupo);
   portada.setHeading(H.TITLE);
   body.appendParagraph('Generado el ' + Utilities.formatDate(new Date(), zona, 'dd/MM/yyyy HH:mm') +
-    '. El alumnado se identifica solo con el número de lista. Las medias cuentan el último envío de cada alumno.')
+    '. Documento privado: contiene los nombres del alumnado. Las medias cuentan el último envío de cada alumno.')
     .editAsText().setItalic(true).setFontSize(9);
 
   titulo_(body, 'Resumen del grupo');
   tablaDoc_(body, [
-    ['Han enviado', d.alumnos + ' de 30'],
+    ['Alumnos que han enviado', String(d.alumnos)],
     ['Envíos recibidos', String(d.envios)],
     ['Nota media de las actividades', valorOGuion_(d.notaMedia, ' / 10')],
     ['Pasos por texto (media)', valorOGuion_(d.pasosMedia)],
     ['Autoevaluación (media)', valorOGuion_(d.autoMedia, ' / 6')],
-    ['Faltan por enviar', d.faltan.length ? 'nº ' + d.faltan.join(', ') : 'Nadie']
+    ['Han enviado más de una vez', String(d.repetidos)]
   ], { cabecera: false, primeraColumna: true, anchoPrimera: 190 });
 
   if (!d.alumnos) {
     body.appendParagraph('Todavía no hay envíos de este grupo.');
     return;
   }
+
+  titulo_(body, 'Quién ha enviado');
+  body.appendParagraph(textoQuien_(d));
 
   titulo_(body, 'Autoevaluación (% de alumnos)');
   var filasAuto = [['Punto', 'Lo marca el alumno', 'Lo detecta la app']];
@@ -817,8 +887,8 @@ function rellenarInforme_(doc, grupo, d, zona) {
   // --- Una ficha por alumno, cada una en una página ---
   d.lista.forEach(function (e) {
     body.appendPageBreak();
-    titulo_(body, grupo + ' · Número de lista ' + e.numero, H.HEADING1);
-    var veces = d.cuantos[e.numero];
+    titulo_(body, grupo + ' · ' + e.nombre, H.HEADING1);
+    var veces = d.cuantos[e.clave];
     body.appendParagraph('Último envío: ' + fechaCorta_(e.recibido, zona) +
       (veces > 1 ? ' · Ha enviado ' + veces + ' veces; se muestra el último.' : ''))
       .editAsText().setItalic(true).setFontSize(9);

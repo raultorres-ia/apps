@@ -58,8 +58,9 @@
         </fieldset>
 
         <div class="campo">
-          <label for="numero"><span class="num-circulo">2</span> Tu número de lista</label>
-          <input id="numero" name="numero" type="number" inputmode="numeric" min="1" max="30" placeholder="1 - 30" class="input input--corto" required>
+          <label for="nombre"><span class="num-circulo">2</span> Tu nombre</label>
+          <input id="nombre" name="nombre" type="text" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Escribe tu nombre" class="input input--nombre" required>
+          <p class="ayuda-campo">✍️ Escribe tu nombre para que tu maestro sepa que el texto es tuyo.</p>
         </div>
 
         <p class="error" id="errorInicio" role="alert" hidden></p>

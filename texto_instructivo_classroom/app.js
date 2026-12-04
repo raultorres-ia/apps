@@ -8,6 +8,7 @@
   const URL_API = 'https://script.google.com/macros/s/AKfycbyLxKCRRLa81bFrJfGdp_EzLXJ3x8sBWR-mxxfWqGouEpEdUmX9DeqfoWaBbdf5pcys/exec';
 
   const CLAVE = 'texto-instructivo-4t-v1';
+  const MAX_NOMBRE = 40;
   const PANTALLAS = ['inicio', 'aprende', 'practica', 'escribe', 'revisa', 'fin'];
 
   // ---------- Contenidos ----------
@@ -73,7 +74,7 @@
   }
   function estadoNuevo() {
     return {
-      v: 1, pantalla: 'inicio', grupo: '', numero: '',
+      v: 1, pantalla: 'inicio', grupo: '', nombre: '',
       orden: ordenInicial(), ordenPrimer: null, ordenComprobado: false,
       verbosSel: [], verbosPrimer: null, verbosComprobado: false,
       tema: '', temaLibre: '', titulo: '', materiales: [''], pasos: ['', '', ''], consejo: '',
@@ -82,7 +83,10 @@
   }
 
   let E = cargar();
-  delete E.nombre; // versiones anteriores guardaban el nombre: ya no se usa
+  // Los borradores de la versión anterior guardaban el número de lista: ya no se usa.
+  // Si no traen nombre, la app vuelve al inicio y lo pide sin perder el resto del trabajo.
+  delete E.numero;
+  E.nombre = limpiaNombre(E.nombre);
 
   function cargar() {
     try {
@@ -130,6 +134,15 @@
     return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   }
   const limpio = s => String(s || '').trim();
+  // Nombre: espacios de más fuera, sin cifras ni símbolos raros, como máximo 40 caracteres.
+  function limpiaNombre(s) {
+    return String(s || '').replace(/[^\p{L}\p{M}\s'’·.-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, MAX_NOMBRE);
+  }
+  // Para el nombre del archivo: sin acentos, sin espacios y solo letras.
+  function nombreParaArchivo(s) {
+    return normaliza(s).replace(/[^a-z]+/g, '-').replace(/^-+|-+$/g, '') || 'alumno';
+  }
+  const etiquetaAlumno = () => E.grupo + ' · ' + E.nombre;
   const pasosLlenos = () => E.pasos.map(limpio).filter(Boolean);
   const materialesLlenos = () => E.materiales.map(limpio).filter(Boolean);
   const temaTexto = () => E.tema === 'Tema libre' ? ('Tema libre' + (limpio(E.temaLibre) ? ': ' + limpio(E.temaLibre) : '')) : E.tema;
@@ -160,15 +173,14 @@
   }
 
   function datosInicioValidos() {
-    const n = parseInt(E.numero, 10);
-    return (E.grupo === '4t A' || E.grupo === '4t B') && n >= 1 && n <= 30;
+    return (E.grupo === '4t A' || E.grupo === '4t B') && limpiaNombre(E.nombre).length >= 1;
   }
 
   function pintarEtiqueta() {
     const et = $('#etiquetaAlumno');
     if (datosInicioValidos()) {
       et.hidden = false;
-      et.textContent = (E.grupo === '4t A' ? '🦊 ' : '🐼 ') + E.grupo + ' · nº ' + E.numero;
+      et.textContent = (E.grupo === '4t A' ? '🦊 ' : '🐼 ') + etiquetaAlumno();
     } else et.hidden = true;
   }
 
@@ -179,19 +191,19 @@
       r.checked = r.value === E.grupo;
       r.addEventListener('change', () => { E.grupo = r.value; guardar(); });
     });
-    const num = $('#numero');
-    num.value = E.numero;
-    num.addEventListener('input', () => { E.numero = num.value; guardar(); });
+    const nom = $('#nombre');
+    nom.value = E.nombre;
+    nom.addEventListener('input', () => { E.nombre = nom.value.slice(0, MAX_NOMBRE); guardar(); });
     f.addEventListener('submit', ev => {
       ev.preventDefault();
       const err = $('#errorInicio');
-      const n = parseInt(num.value, 10);
-      let msg = '';
-      if (!E.grupo) msg = '👆 Elige tu grupo: 4t A o 4t B.';
-      else if (!(n >= 1 && n <= 30)) msg = '🔢 Escribe tu número de lista (del 1 al 30).';
-      if (msg) { err.textContent = msg; err.hidden = false; return; }
+      const n = limpiaNombre(nom.value);
+      let msg = '', foco = null;
+      if (!E.grupo) { msg = '👆 Elige tu grupo: 4t A o 4t B.'; foco = $('input[name="grupo"]', f); }
+      else if (!n) { msg = '✍️ Escribe tu nombre (con letras).'; foco = nom; }
+      if (msg) { err.textContent = msg; err.hidden = false; if (foco) foco.focus(); return; }
       err.hidden = true;
-      E.numero = String(n); num.value = E.numero;
+      E.nombre = n; nom.value = E.nombre;
       guardar();
       irA('aprende');
     });
@@ -498,7 +510,7 @@
     const pasos = pasosLlenos();
     vp.append(pasos.length ? el('ol', null, pasos.map(p => el('li', { text: p }))) : vacio('(Faltan los pasos)'));
     if (limpio(E.consejo)) vp.append(el('h5', { text: '💬 Consejo' }), el('p', { text: limpio(E.consejo) }));
-    vp.append(el('p', { class: 'meta', text: E.grupo + ' · nº ' + E.numero + (E.tema ? ' · ' + temaTexto() : '') }));
+    vp.append(el('p', { class: 'meta', text: etiquetaAlumno() + (E.tema ? ' · ' + temaTexto() : '') }));
 
     const auto = autoChecks();
     const ul = $('#checklist');
@@ -525,12 +537,12 @@
     L.push('', 'Pasos:');
     pasosLlenos().forEach((p, i) => L.push((i + 1) + '. ' + p));
     if (limpio(E.consejo)) L.push('', 'Consejo: ' + limpio(E.consejo));
-    L.push('', '—', E.grupo + ' · nº ' + E.numero + (E.tema ? ' · ' + temaTexto() : ''),
+    L.push('', '—', etiquetaAlumno() + (E.tema ? ' · ' + temaTexto() : ''),
       new Date().toLocaleString('es-ES'));
     return L.join('\r\n');
   }
   function descargar() {
-    const nombreArchivo = ('texto-instructivo-' + E.grupo.replace(/\s/g, '') + '-' + String(E.numero).padStart(2, '0') + '.txt');
+    const nombreArchivo = ('texto-instructivo-' + E.grupo.replace(/\s/g, '') + '-' + nombreParaArchivo(E.nombre) + '.txt');
     const blob = new Blob(['﻿' + textoPlano()], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = el('a', { href: url, download: nombreArchivo });
@@ -547,7 +559,7 @@
     const o = E.ordenPrimer, v = E.verbosPrimer;
     return {
       fecha: new Date().toLocaleString('es-ES'),
-      grupo: E.grupo, numero: String(E.numero),
+      grupo: E.grupo, nombre: limpiaNombre(E.nombre),
       tema: temaTexto() || '(sin elegir)', titulo: limpio(E.titulo),
       materiales: materialesLlenos().map(m => '- ' + m).join('\n'),
       pasos: pasosLlenos().map((p, i) => (i + 1) + '. ' + p).join('\n'),
@@ -661,7 +673,7 @@
   }
   function reiniciarVista() {
     $$('input[name="grupo"]').forEach(r => { r.checked = r.value === E.grupo; });
-    $('#numero').value = E.numero;
+    $('#nombre').value = E.nombre;
     $('#errorInicio').hidden = true;
     $$('.leyenda .chip').forEach(ch => ch.setAttribute('aria-pressed', 'false'));
     $('#receta').className = 'receta';

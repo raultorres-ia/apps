@@ -180,6 +180,8 @@ legend, .campo > label, .etiqueta-seccion { font-weight: 800; font-size: 1.15rem
 }
 .input:focus { border-color: var(--violeta); box-shadow: 0 0 0 4px rgba(91, 60, 196, .18); outline: none; }
 .input--corto { max-width: 10rem; font-size: 1.5rem; font-weight: 800; text-align: center; }
+.input--nombre { max-width: 22rem; font-size: 1.35rem; font-weight: 700; }
+.ayuda-campo { margin: .4rem 0 0; font-size: .95rem; color: var(--tinta-suave); }
 textarea.input { resize: vertical; min-height: 3.2rem; }
 .aviso { margin: .5rem 0 0; background: var(--amarillo-claro); border-radius: 12px; padding: .5rem .8rem; font-size: .95rem; }
 .error { background: var(--coral-claro); color: #8f231b; border-radius: 12px; padding: .7rem 1rem; font-weight: 700; }
