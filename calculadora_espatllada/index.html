@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Raül Torres">
+  <title>La calculadora espatllada</title>
+  <link rel="stylesheet" href="estil.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="cap">
+    <p class="marca">Matemàtiques · 4t de primària</p>
+    <div class="opcions" aria-label="Opcions de la pantalla" role="group">
+      <label><input id="gran" type="checkbox"> Lletra gran</label>
+      <label><input id="contrast" type="checkbox"> Alt contrast</label>
+      <label><input id="silenci" type="checkbox"> Silencia el so</label>
+    </div>
+  </header>
+  <main>
+    <h1>La calculadora <em>espatllada</em></h1>
+    <section id="inici">
+      <p class="intro">Algunes tecles s’han espatllat. Quins càlculs pots fer per arribar al nombre del repte?</p>
+      <div class="inici-grid">
+        <form id="prepara" class="panell">
+          <fieldset>
+            <legend>Tria un nivell</legend>
+            <div id="nivells"></div>
+          </fieldset>
+          <fieldset class="modes">
+            <legend>Com vols jugar?</legend>
+            <label><input type="radio" name="mode" value="lliure" checked> Sense temps</label>
+            <label><input type="radio" name="mode" value="temps"> Contrarellotge (60 s per repte)</label>
+          </fieldset>
+          <button type="submit" class="principal">Comença la partida →</button>
+        </form>
+        <section class="panell guia">
+          <h2>Com es juga?</h2>
+          <ol>
+            <li>Mira quin nombre has d’aconseguir. Per exemple, <strong>72</strong>.</li>
+            <li>Fixa’t en les tecles espatllades. Si el <strong>7</strong> no funciona, busca un altre camí.</li>
+            <li>Prova un càlcul i prem <strong>=</strong>. Si fas <strong>80 − 8</strong>, ja tens el 72!</li>
+          </ol>
+          <p class="exemple" aria-hidden="true">80 − 8 = 72</p>
+        </section>
+      </div>
+    </section>
+    <section id="joc" hidden aria-labelledby="enunciat">
+      <div class="repte">
+        <div class="seguiment">
+          <span id="progres"></span>
+          <span id="rellotge" role="timer" hidden></span>
+        </div>
+        <h2 id="enunciat" tabindex="-1">Aconsegueix el <strong id="objectiu"></strong></h2>
+        <p id="avaria"></p>
+        <button id="escolta" type="button" hidden>♪ Escolta</button>
+      </div>
+      <div class="joc-grid">
+        <section class="calculadora" aria-label="Calculadora">
+          <div class="placa"><span>CALCULADORA</span><span aria-hidden="true">● ● ●</span></div>
+          <div class="pantalla">
+            <div id="expressio" aria-hidden="true">&nbsp;</div>
+            <output id="resultat" aria-label="Pantalla de la calculadora" aria-live="polite">0</output>
+          </div>
+          <div id="tecles" class="tecles" role="group" aria-label="Tecles de la calculadora"></div>
+          <p class="dreceres">Teclat · Intro per calcular, Retrocés per esborrar una xifra i Esc per netejar.</p>
+        </section>
+        <aside class="panell quadern" aria-labelledby="quadern">
+          <h2 id="quadern">Quadern de càlcul</h2>
+          <p id="missatge" role="status"></p>
+          <div class="ajudes">
+            <button type="button" id="pista1">Pista 1</button>
+            <button type="button" id="pista2" disabled>Pista 2</button>
+            <button type="button" id="solucio" disabled>Mostra una solució</button>
+          </div>
+          <p id="ajuda" role="status"></p>
+          <h3>Els teus passos</h3>
+          <p id="buit">Aquí hi apareixeran els teus càlculs.</p>
+          <ol id="historial" aria-label="Historial d’operacions"></ol>
+          <button type="button" id="continua" class="principal" hidden>Repte següent →</button>
+          <button type="button" id="abandona" class="secundari">Torna a l’inici</button>
+        </aside>
+      </div>
+    </section>
+    <section id="final" class="panell resum" hidden aria-labelledby="fi">
+      <h2 id="fi" tabindex="-1">Partida acabada!</h2>
+      <p>Has provat maneres diferents d’arribar als nombres. Quin càlcul explicaries a la classe?</p>
+      <dl id="resum"></dl>
+      <div class="accions">
+        <button type="button" id="repetir">Repeteix el nivell</button>
+        <button type="button" id="pujar" class="principal">Prova el nivell següent →</button>
+        <button type="button" id="inici-final">Tria un nivell</button>
+      </div>
+    </section>
+  </main>
+  <footer>© 2026 Raül Torres</footer>
+</body>
+</html>
