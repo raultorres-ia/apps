@@ -31,7 +31,7 @@ body {
   background: radial-gradient(circle at 1px 1px, #7d856322 1px, transparent 1.5px) 0 0 / 20px 20px, var(--fons);
   color: var(--tinta);
 }
-.cap, main, footer { width: min(66rem, calc(100% - 2rem)); margin-inline: auto; }
+.cap, main, .peu { width: min(66rem, calc(100% - 2rem)); margin-inline: auto; }
 .cap {
   display: flex;
   flex-wrap: wrap;
@@ -179,7 +179,14 @@ button:disabled { border-style: dashed; }
 .resum { max-width: 44rem; }
 #resum { display: grid; grid-template-columns: 1fr auto; gap: .4rem .8rem; }
 #resum dd { margin: 0; font-weight: 850; }
-footer { padding-block: 1.5rem; font-size: .9rem; }
+.peu {
+  padding-block: 1.5rem;
+  font-size: .9rem;
+  text-align: center;
+  color: #52605e;
+}
+.contrast .peu { color: var(--tinta); }
+.peu a { color: var(--verd); text-decoration: underline; }
 @media (max-width: 49rem) {
   .inici-grid { grid-template-columns: minmax(0, 32rem); justify-content: center; }
 }

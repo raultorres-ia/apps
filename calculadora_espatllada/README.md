@@ -47,3 +47,7 @@ El joc funciona sense connexió i no demana dades personals. Les preferències
 de lletra gran, contrast i so es recorden al navegador si permet l’emmagatzematge
 local. El so es pot silenciar i la interfície respecta la preferència de moviment
 reduït del dispositiu.
+
+## Llicència
+
+© 2026 Raül Torres · Codi: AGPL v3 · Continguts: CC BY-SA 4.0 (vegeu `LICENSE`).
