@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raül Torres Cobos - Perfil Professional</title>
+    <meta name="author" content="Raül Torres">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 2.5rem;
+            padding-bottom: 2rem;
+            border-left: 2px solid #e2e8f0;
+        }
+        .timeline-item:last-child {
+            border-left: 2px solid transparent;
+            padding-bottom: 0;
+        }
+        .timeline-icon {
+            position: absolute;
+            left: -0.6rem;
+            top: 0.1rem;
+            width: 1.2rem;
+            height: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            background-color: #fff;
+            border: 2px solid #3b82f6;
+        }
+        .timeline-icon i {
+            color: #3b82f6;
+            font-size: 0.6rem;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Main Container -->
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-5xl">
+        
+        <main class="fade-in bg-white rounded-2xl shadow-xl p-6 sm:p-10 md:p-12">
+
+            <!-- Header Section -->
+            <header class="flex flex-col sm:flex-row items-center mb-12">
+                <img src="https://raultorres-ia.github.io/apps/perfil_raul_torres/images.jpeg" alt="Foto de perfil de Raül Torres Cobos" class="w-36 h-36 rounded-full mb-6 sm:mb-0 sm:mr-8 shadow-lg object-cover ring-4 ring-blue-100" onerror="this.onerror=null;this.src='https://placehold.co/144x144/EBF4FF/333333?text=RTC';">
+                <div class="text-center sm:text-left">
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900">Raül Torres Cobos</h1>
+                    <p class="text-xl text-blue-600 mt-2 font-medium">Formador d'ABJ i gamificació, i intel·ligencia artificial i educació</p>
+                </div>
+            </header>
+            <!-- Professional Profile Section -->
+            <section id="profile" class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4 flex items-center"><i class="fas fa-user-tie mr-3 text-blue-500"></i>Perfil professional</h2>
+                <p class="text-lg leading-relaxed text-gray-700">
+                    Sóc mestre de primària a Girona amb més de vint anys d’experiència i una trajectòria consolidada en innovació educativa. Compagino la docència amb la formació de professorat en gamificació, aprenentatge basat en jocs, tecnologia educativa i intel·ligència artificial.
+                </p>
+                <p class="text-lg leading-relaxed text-gray-700 mt-4">
+                    He exercit funcions de coordinació TIC i d’aprenentatge lúdic, i he impartit formacions, tallers i conferències arreu de Catalunya i en projectes internacionals. La meva pràctica destaca per un enfocament pràctic, innovador i orientat al desenvolupament de la competència digital.
+                </p>
+                <p class="text-lg leading-relaxed text-gray-700 mt-4">
+                    Amb una clara vocació multimèdia, he integrat la narrativa audiovisual i la IA generativa en la meva pràctica docent. He cursat formació especialitzada en IA aplicada a l’audiovisual i el meu curtmetratge POWER OFF ha rebut reconeixement internacional.
+                </p>
+                <p class="text-lg leading-relaxed text-gray-700 mt-4">
+                    Actualment curso un màster en Educació i TIC (e-learning), amb focus en la recerca en IA i educació. Disposo del nivell C1 de competència digital docent, el curs HAZ — intel·ligència artificial en l’audiovisual, subvencionat per la Unió Europea i participo activament en iniciatives que promouen un ús pedagògic, crític i transformador de la tecnologia.
+                </p>
+            </section>
+
+            <!-- Formations Given Section -->
+            <section id="experience" class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6 flex items-center"><i class="fas fa-chalkboard-teacher mr-3 text-blue-500"></i>Formació impartida dins del programa de formació permanent del Departament d'Educació</h2>
+                <div id="formador-list" class="relative">
+                    <!-- Content will be injected by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Altres formacions impartides i col·laboracions Section -->
+            <section id="altres" class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6 flex items-center"><i class="fas fa-hands-helping mr-3 text-blue-500"></i>Altres formacions impartides i col·laboracions</h2>
+                <div id="altres-list" class="relative">
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fas fa-circle"></i></div>
+                        <p class="font-semibold text-lg text-gray-800">Píndoles d'intel·ligència artificial</p>
+                        <div class="flex items-center mt-1">
+                            <p class="text-sm font-medium text-indigo-500">Escola Pericot</p>
+                            <span class="mx-2 text-gray-400">&bull;</span>
+                            <p class="text-sm text-gray-500">2025-2026</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fas fa-circle"></i></div>
+                        <p class="font-semibold text-lg text-gray-800"> Diplomado Global E-learning. Educación, Economía Social Solidaria e Inteligencia Artificial. Versió 2</p>
+                        <div class="flex items-center mt-1">
+                            <p class="text-sm font-medium text-indigo-500">Universidad del buen vivir</p>
+                            <span class="mx-2 text-gray-400">&bull;</span>
+                            <p class="text-sm text-gray-500">2025-2026</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fas fa-circle"></i></div>
+                        <p class="font-semibold text-lg text-gray-800">Diplomado Global E-learning. Educación, Economía Social Solidaria e Inteligencia Artificial</p>
+                        <div class="flex items-center mt-1">
+                            <p class="text-sm font-medium text-indigo-500">Universidad del buen vivir</p>
+                            <span class="mx-2 text-gray-400">&bull;</span>
+                            <p class="text-sm text-gray-500">2025-2026</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fas fa-circle"></i></div>
+                        <p class="font-semibold text-lg text-gray-800">Presentació sobre intel·ligència artificial i educació.</p>
+                        <div class="flex items-center mt-1">
+                            <p class="text-sm font-medium text-indigo-500">Grup Perímetre.</p>
+                            <span class="mx-2 text-gray-400">&bull;</span>
+                            <p class="text-sm text-gray-500">2024-2025</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fas fa-circle"></i></div>
+                        <p class="font-semibold text-lg text-gray-800">Pindoles d'aprenentatge basat en jocs</p>
+                        <div class="flex items-center mt-1">
+                            <p class="text-sm font-medium text-indigo-500">Escola Verd de Girona.</p>
+                            <span class="mx-2 text-gray-400">&bull;</span>
+                            <p class="text-sm text-gray-500">2024-2025</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fas fa-circle"></i></div>
+                        <p class="font-semibold text-lg text-gray-800"> Taller: Torneig realitat virtual i realitat augmentada</p>
+                        <div class="flex items-center mt-1">
+                            <p class="text-sm font-medium text-indigo-500">FANJAC (alumnat amb altes capacitats).</p>
+                            <span class="mx-2 text-gray-400">&bull;</span>
+                            <p class="text-sm text-gray-500">2023-2024</p>
+                        </div>
+                  </div>
+                </div>
+            </section>
+            
+            <!-- Formations Attended Section -->
+            <section id="attended" class="mb-12">
+                 <h2 class="text-3xl font-bold text-gray-900 mb-6 flex items-center"><i class="fas fa-graduation-cap mr-3 text-blue-500"></i>Formació permanent rebuda del Departament d'Educació</h2>
+                 <div id="assistent-list" class="grid md:grid-cols-2 gap-x-8 gap-y-4">
+                    <!-- Content will be injected by JavaScript -->
+                 </div>
+            </section>
+            <!-- Altres formacions Section -->
+            <section id="altres-formacions" class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6 flex items-center"><i class="fas fa-graduation-cap mr-3 text-blue-500"></i>Altres formacions rebudes</h2>
+                <div id="altres-rebudes-list" class="grid md:grid-cols-2 gap-x-8 gap-y-4">
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check-circle text-green-500 mt-1.5"></i>
+                        <div>
+                            <p class="font-medium text-gray-800">Intel·ligència artificial (IA) en l'audiovisual - HAZ - RTVE Institut.</p>
+                            <p class="text-sm text-gray-500">2026</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check-circle text-green-500 mt-1.5"></i>
+                        <div>
+                            <p class="font-medium text-gray-800">Aprenentatge automàtic com a servei - Mercè Martín.</p>
+                            <p class="text-sm text-gray-500">2024-2025</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check-circle text-green-500 mt-1.5"></i>
+                        <div>
+                            <p class="font-medium text-gray-800">Club eduquem jugant - Casa de la Cultura.</p>
+                            <p class="text-sm text-gray-500">2024-2025</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check-circle text-green-500 mt-1.5"></i>
+                        <div>
+                            <p class="font-medium text-gray-800">La resiliència - Casa de la Cultura de Girona</p>
+                            <p class="text-sm text-gray-500">2024</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check-circle text-green-500 mt-1.5"></i>
+                        <div>
+                            <p class="font-medium text-gray-800">Aprendre a ritme de joc: ABJ i gamificació educativa.</p>
+                            <p class="text-sm text-gray-500">2021-2022</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check-circle text-green-500 mt-1.5"></i>
+                        <div>
+                            <p class="font-medium text-gray-800">Narratives i jocs de rol: eines per a la imaginació i la creativitat (Pepe Pedraz).</p>
+                            <p class="text-sm text-gray-500">2019-2020</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check-circle text-green-500 mt-1.5"></i>
+                        <div>
+                            <p class="font-medium text-gray-800">La comunicació interpersonal - Casa de la Cultura de Girona</p>
+                            <p class="text-sm text-gray-500">2012</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check-circle text-green-500 mt-1.5"></i>
+                        <div>
+                            <p class="font-medium text-gray-800">Intel·ligència emocional - les emocions que ens fan patir - Casa de la Cultura de Girona</p>
+                            <p class="text-sm text-gray-500">2011</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check-circle text-green-500 mt-1.5"></i>
+                        <div>
+                            <p class="font-medium text-gray-800">Autoestima i relacions personals - La construcció del jo i les relacions personals - Casa de la Cultura de Girona</p>
+                            <p class="text-sm text-gray-500">2011</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check-circle text-green-500 mt-1.5"></i>
+                        <div>
+                            <p class="font-medium text-gray-800">Autoestima i relacions personals - relacions destructives i assetjament psicològic - Casa de la Cultura de Girona</p>
+                            <p class="text-sm text-gray-500">2011</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check-circle text-green-500 mt-1.5"></i>
+                        <div>
+                            <p class="font-medium text-gray-800">PNL, automotivació i congruència - Casa de la Cultura de Girona</p>
+                            <p class="text-sm text-gray-500">2011</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check-circle text-green-500 mt-1.5"></i>
+                        <div>
+                            <p class="font-medium text-gray-800">PNL i creixement personal - Casa de la Cultura de Girona</p>
+                            <p class="text-sm text-gray-500">2010</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check-circle text-green-500 mt-1.5"></i>
+                        <div>
+                            <p class="font-medium text-gray-800">Introducció a la intel·litència emocional - Casa de la Cultura de Girona</p>
+                            <p class="text-sm text-gray-500">2010</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check-circle text-green-500 mt-1.5"></i>
+                        <div>
+                            <p class="font-medium text-gray-800">Introducció a la programació neurolingüística - Casa de la Cultura de Girona</p>
+                            <p class="text-sm text-gray-500">2009</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i class="fas fa-check-circle text-green-500 mt-1.5"></i>
+                        <div>
+                            <p class="font-medium text-gray-800">Anglès inicial 1A</p>
+                            <p class="text-sm text-gray-500">2009</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Positions Held Section -->
+            <section id="positions" class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6 flex items-center"><i class="fas fa-briefcase mr-3 text-blue-500"></i>Càrrecs ocupats</h2>
+                <div id="cargos-list" class="grid md:grid-cols-2 gap-6">
+                     <!-- Content will be injected by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Grups de treball Section -->
+            <section id="grups-treball" class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6 flex items-center"><i class="fas fa-users mr-3 text-blue-500"></i>Grups de treball</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="p-5 bg-gray-50 rounded-lg border border-gray-200">
+                        <p class="font-semibold text-lg text-blue-700">Perímetre</p>
+                        <p class="text-sm font-medium text-indigo-500">Girona</p>
+                        <p class="text-sm text-gray-600 mt-1">2024-2025 &bull; 2025-2026</p>
+                    </div>
+                    <div class="p-5 bg-gray-50 rounded-lg border border-gray-200">
+                        <p class="font-semibold text-lg text-blue-700">LEIA (Laboratori educatiu d'intel·ligència artificial) - Cofundador</p>
+                        <p class="text-sm font-medium text-indigo-500">Girona</p>
+                        <p class="text-sm text-gray-600 mt-1">2025-2026</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Perfils professionals Section -->
+            <section id="perfils-professionals" class="mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6 flex items-center"><i class="fas fa-id-card mr-3 text-blue-500"></i>Perfils professionals</h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="p-5 bg-gray-50 rounded-lg border border-gray-200">
+                        <p class="font-semibold text-lg text-blue-700">Competència digital</p>
+                    </div>
+                    <div class="p-5 bg-gray-50 rounded-lg border border-gray-200">
+                        <p class="font-semibold text-lg text-blue-700">Innovació</p>
+                    </div>
+                    <div class="p-5 bg-gray-50 rounded-lg border border-gray-200">
+                        <p class="font-semibold text-lg text-blue-700">Diversitat</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6 flex items-center"><i class="fas fa-envelope mr-3 text-blue-500"></i>Contacte</h2>
+                <div class="text-lg text-center text-gray-700 bg-blue-50 p-8 rounded-xl border border-blue-100">
+                    <p>Per a consultes professionals o propostes de col·laboració, podeu contactar a través de correu electrònic.</p>
+                    <a href="mailto:rtorre23@xtec.cat" class="text-blue-600 hover:text-blue-800 font-semibold mt-3 inline-block text-xl">rtorre23@xtec.cat</a>
+                </div>
+            </section>
+
+        </main>
+        
+        <!-- Footer -->
+        <footer class="text-center mt-10 text-gray-500 text-sm">
+            <p>&copy; 2026 Raül Torres Cobos.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const csvData = `Tipus de Participació: formador
+Curs,Tipus d’activitat
+2025-2026,Curs: La IA com a copilot en l'ensenyament i l'aprenentatge||Cicles Formatius - ICE
+2025-2026,Conferència: Possibilitats de la IA a l'educació: recursos i eines||CRP de Celrà
+2025-2026,Curs: La creació d'imatge i vídeo||Govern de les Illes Balears
+2025-2026,Conferència: Possibilitats de Ia IA a l'educació: recursos i eines||Institut Vallvera
+2025-2026,Conferència: Possibilitats de Ia IA a l'educació: recursos i eines||CRP del Gironès
+2025-2026,Taller: Multimèdia i IAG al servei de l’aprenentatge||Col·la~Clic VI / ICE
+2025-2026,Taller: Educar el pensament matemàtic en temps d'intel·ligència artificial||Ademgi-Perímetre
+2025-2026,Ponència inaugural: El valor d'educar en temps d'IA" a la Jornada Connectem per crear (tallers de robòtica, IA i pensament computacional)|| Àrea de Tecnologia Educativa i Digitalització Responsable
+2025-2026,Curs: La IA com a copilot en l'ensenyament i l'aprenentatge||CRP Baix Llobregat III
+2025-2026,Curs: Aprenentatge amb IA per a docents de primària||CRP de l'Alt Empordà
+2025-2026,Curs: Aprenentatge amb IA per a docents de secundària||CRP de l'Alt Empordà
+2025-2026,Taller: Avaluar les matemàtiques amb IA: noves oportunitats per al docent||ABEAM
+2025-2026,Curs: De la calculadora a ChatGPT: un nou paradigma educatiu||ICE Girona
+2025-2026,Curs: La intel·ligència artificial generativa (IAG) a l'educació: oportunitats i riscos||CRP Baix Llobregat IV
+2025-2026,Ponència: IA ra què? Intel·ligència Artificial Generativa per a docents de primària||ICE Girona
+2025-2026,Xerrada: Personalització d'aprenentatges amb IA||CRP de l'Alt Empordà
+2025-2026,Taller: La IAG com a aliada per la inclusió educativa||ComparTeam / ICE
+2024-2025,Taller: De la calculadora a ChatGPT: un nou paradigma educatiu||Congrés català d'educació matemàtica a Lleida
+2024-2025,Curs: IAG aplicada a l'educació primària||CRP del Gironès
+2024-2025,Formació interna: IA i educació||Escola Pericot (Girona)
+2024-2025,Taller: Pedagog-IA: Escriure i pensar amb IAG||Col·la~Clic V / ICE
+2024-2025,Taller: Pedagog-IA: Crear i expressar amb IAG (imatge, vídeo i àudio)||Col·la~Clic V / ICE
+2024-2025,Taller: De la calculadora a ChatGPT: un nou paradigma educatiu||Ademgi-Perímetre
+2024-2025,Taller: Intel·ligència artificial i educació||ComparTeam / ICE Girona
+2024-2025,Taller: ABJ i gamificació a l'aula||ComparTeam / ICE Girona
+2023-2024,Comunicació: Hackegem Classdojo||Ademgi-Perímetre
+2019-2020,Curs: Gamificació a l'aula||CRP De la Selva II
+2019-2020,Ponència: Gamificació i ABJ com a col·laboració al curs Treball cooperatiu||CRP De la Selva II
+2009-2010,Curs: Dinamització en Tecnologies de l'Aprenentatge i el Coneixement||CRP De la Selva II
+2009-2010,Curs: Iniciació a la coordinació de l'aula d'informàtica||CRP De la Selva II
+2008-2009,Curs: Aplicació de les TIC a l'aula||CRP De la Selva II
+2007-2008,Curs: Introducció a la coordinació informàtica dels centres||CRP De la Selva II
+Tipus de Participació: assistent
+Curs,Tipus d’activitat
+2025-2026,Formació FAIG
+2025-2026,26a Jornada Ademgi Perímetre. Matemàtiques més enllà de l'aula 
+2025-2026,Connectem per crear: robòtica, IA i pensament computacional 
+2025-2026,Jornada FaigLab Celrà
+2025-2026,ComparTeam25
+2025-2026,XXVI Jornada Didàctica Matemàtica d'ABEAM
+2024-2025,Congrés Català d'Educació Matemàtica.
+2024-2025,Creació de materials didàctics ludificats - ABJL.
+2024-2025,25a Jornada Ademgi Perímetre. Parlem i compartim sobre emocions i matemàtiques. Facultat de Ciències de la UdG.
+2024-2025,Reptes i possibilitats de la IA a l'educació amb Miquel Àngel Prats. INS Jaume Vicens Vives.
+2024-2025,Ús de la IAG a l'educació amb recomanacions pràctiques per a docents.
+2024-2025,Cocreació de situacions d'aprenentatge amb IAG i que explorin la IAG.
+2024-2025,Intel·ligència artificial a l'aula.
+2024-2025,ComparTeam24 
+2024-2025,Desinformació i Fake News.
+2023-2024,Oportunitats del nou currículum (Centres educatius).
+2023-2024,KUDI de metodologia ABP amb tecnologia digital.
+2023-2024,La intel·ligència artificial i l'educació: un binomi de futur.
+2023-2024,"La intel·ligència artificial a l'aula: millora del procés d'ensenyament-aprenentatge."
+2022-2023,FantasyClass: converteix les teves classes en una aventura.
+2021-2022,Itinerari de Radio escolar.
+2021-2022,Itinerari de Vídeo i dispositius mòbils.
+2021-2022,Itinerari de Seguretat a Internet i Protecció de Dades.
+2021-2022,Itinerari de realitat augmentada i virtual.
+2021-2022,Itinerari de mini reptes amb Scratch.
+2021-2022,Itinerari de creació d'un joc d'escapament digital.
+2021-2022,Itinerari de modelatge 3D.
+2021-2022,Itinerari d'activitats de pensament computacional a l'aula.
+2020-2021,Resolució de Problemes Matemàtics: Creativitat i Raonament
+2020-2021,MicroFormació digital: Classroom i eines Google.
+2019-2020,Kudi de Blended Learning o Educació Híbrida.
+2019-2020,Kudi de Competència Digital Inicial.
+2019-2020,Kudi de Creació de Continguts.
+2019-2020,Kudi de Cerca i Organització de Continguts Digitals.
+2019-2020,Kudi de Representació gràfica.
+2019-2020,Kudi de Narrativa Digital.
+2019-2020,Kudi de Classroom.
+2019-2020,Gamificació a l'aula.
+2018-2019,Gamificació a l'aula amb Classcraft.
+2018-2019,Comencem amb l'App Inventor.
+2017-2018,Ús de dispositius mòbils a l'aula.
+2016-2017,Scratch: creativitat i enginy a l'aula.
+2016-2017,Georeferenciació i imatge aèria.
+2014-2015,Resolució de problemes a l'educació infantil i primària 
+2012-2013,Alteracions Greus de la Conducta en Entorns Educatius 
+2009-2010,Jornada tècnica sobre la Linkat
+2008-2009, Jornada tècnica: Recursos web a la XTEC: la intranet
+2007-2008, Creació d'aplicacions a Internet: WebQuest
+2006-2007, Disseny i creació de pàgines web
+2005-2006, Fem vídeo amb l'ordinador 
+Càrrecs ocupats informats
+Càrrec,Curs
+"Membre del grup impulsor FAIG","2025-2026"
+"Coordinació de la comissió d'aprenentatge lúdic","2019-2020, 2020-2021, 2021-2022, 2022-2023, 2023-2024, 2024-2025"
+"Coordinador Informàtica","2006-2007, 2007-2008, 2008-2009, 2009-2010, 2010-2011"`;
+
+        function parseRow(row) {
+            const result = [];
+            let current = '';
+            let inQuotes = false;
+            for (let i = 0; i < row.length; i++) {
+                const char = row[i];
+                if (char === '"' && (i === 0 || row[i-1] !== '\\')) {
+                    inQuotes = !inQuotes;
+                } else if (char === ',' && !inQuotes) {
+                    result.push(current.trim().replace(/^"|"$/g, ''));
+                    current = '';
+                } else {
+                    current += char;
+                }
+            }
+            result.push(current.trim().replace(/^"|"$/g, ''));
+            return result;
+        }
+
+        function extractLocation(activity) {
+            // Special delimiter for manually formatted entries
+            if (activity.includes('||')) {
+                const parts = activity.split('||');
+                return { title: parts[0], location: parts[1] };
+            }
+            
+            const delimiters = ['. ', ' - '];
+            let title = activity;
+            let location = '';
+            
+            for(const delimiter of delimiters) {
+                if (activity.includes(delimiter)) {
+                    const parts = activity.split(delimiter);
+                    const lastPart = parts.pop();
+                    // Basic check to see if it looks like a location
+                    if (lastPart.length < 50 && lastPart.match(/[A-Z]/)) {
+                         title = parts.join(delimiter);
+                         location = lastPart;
+                         return { title, location };
+                    }
+                }
+            }
+            // If no clear delimiter, return the full activity as title
+            return { title: activity, location: '' };
+        }
+
+        const lines = csvData.split('\n');
+        let currentSection = '';
+        const data = { formador: [], assistent: [], cargos: [] };
+
+        lines.forEach(line => {
+            if (line.includes('Tipus de Participació: formador')) currentSection = 'formador';
+            else if (line.includes('Tipus de Participació: assistent')) currentSection = 'assistent';
+            else if (line.includes('Càrrecs ocupats informats')) currentSection = 'cargos';
+            else if (line.startsWith('Curs,') || line.startsWith('Càrrec,')) return;
+            else if (line.trim()) {
+                const parts = parseRow(line);
+                if (currentSection === 'formador' && parts.length === 2) data.formador.push({ curs: parts[0], activitat: parts[1] });
+                else if (currentSection === 'assistent' && parts.length === 2) data.assistent.push({ curs: parts[0], activitat: parts[1] });
+                else if (currentSection === 'cargos' && parts.length === 2) data.cargos.push({ carrec: parts[0], curs: parts[1] });
+            }
+        });
+
+        // ===== Formacions: es llegeixen del full de càlcul de Google =====
+        // Full: https://docs.google.com/spreadsheets/d/1ntKuQzcQz3PBN1DQxBKsl6h8nXumzNBUqheCIZXCZ1k/edit
+        // Si el full no es pot llegir, la pàgina mostra les dades d'aquest fitxer.
+        const SHEET_ID = '1ntKuQzcQz3PBN1DQxBKsl6h8nXumzNBUqheCIZXCZ1k';
+        const SHEET_TABS = {
+            formador: 'Impartida Departament',
+            altres: 'Impartida altres',
+            assistent: 'Rebuda Departament',
+            altresRebudes: 'Rebuda altres'
+        };
+
+        function esc(text) {
+            return String(text ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        function timelineItem(title, location, curs) {
+            return `
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-circle"></i></div>
+                    <p class="font-semibold text-lg text-gray-800">${esc(title)}</p>
+                    <div class="flex items-center mt-1">
+                        <p class="text-sm font-medium text-indigo-500">${esc(location)}</p>
+                        ${location ? '<span class="mx-2 text-gray-400">&bull;</span>' : ''}
+                        <p class="text-sm text-gray-500">${esc(curs)}</p>
+                    </div>
+                </div>`;
+        }
+
+        function checkItem(title, curs) {
+            return `
+                <div class="flex items-start space-x-3">
+                    <i class="fas fa-check-circle text-green-500 mt-1.5"></i>
+                    <div>
+                        <p class="font-medium text-gray-800">${esc(title)}</p>
+                        <p class="text-sm text-gray-500">${esc(curs)}</p>
+                    </div>
+                </div>`;
+        }
+
+        // Dades inicials (còpia dins d'aquest fitxer)
+        document.getElementById('formador-list').innerHTML = data.formador.map(item => {
+            const { title, location } = extractLocation(item.activitat);
+            return timelineItem(title, location, item.curs);
+        }).join('');
+        document.getElementById('assistent-list').innerHTML = data.assistent.map(item => checkItem(item.activitat, item.curs)).join('');
+
+        // Lector de CSV (accepta cometes, comes i salts de línia dins les cel·les)
+        function parseCSV(text) {
+            const rows = [];
+            let row = [], field = '', inQuotes = false;
+            for (let i = 0; i < text.length; i++) {
+                const c = text[i];
+                if (inQuotes) {
+                    if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+                    else if (c === '"') inQuotes = false;
+                    else field += c;
+                } else if (c === '"') inQuotes = true;
+                else if (c === ',') { row.push(field); field = ''; }
+                else if (c === '\n' || c === '\r') {
+                    if (c === '\r' && text[i + 1] === '\n') i++;
+                    row.push(field); rows.push(row); row = []; field = '';
+                } else field += c;
+            }
+            if (field !== '' || row.length) { row.push(field); rows.push(row); }
+            return rows;
+        }
+
+        // Ordena de més recent a més antic; dins del mateix curs, respecta l'ordre del full
+        function lastYear(curs) {
+            const years = String(curs).match(/\d{4}/g);
+            return years ? Math.max(...years.map(Number)) : 0;
+        }
+
+        // Es llegeix amb una etiqueta <script> (no amb fetch) perquè també funcioni
+        // obrint l'index.html directament des de l'ordinador (file://).
+        let tabCounter = 0;
+        function readTabRows(tabName) {
+            return new Promise((resolve, reject) => {
+                const callback = `__formacions${tabCounter++}`;
+                const script = document.createElement('script');
+                const cleanUp = () => { delete window[callback]; script.remove(); };
+                const timer = setTimeout(() => { cleanUp(); reject(new Error(`Temps esgotat: ${tabName}`)); }, 10000);
+                window[callback] = response => {
+                    clearTimeout(timer); cleanUp();
+                    if (response.status === 'error') return reject(new Error(`No s'ha pogut llegir la pestanya ${tabName}`));
+                    resolve(response.table.rows.map(row => (row.c || []).map(cell => cell ? String(cell.f ?? cell.v ?? '') : '')));
+                };
+                script.onerror = () => { clearTimeout(timer); cleanUp(); reject(new Error('El full no és públic o no hi ha connexió')); };
+                script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?headers=1&sheet=${encodeURIComponent(tabName)}&tqx=responseHandler:${callback}&t=${Date.now()}`;
+                document.head.appendChild(script);
+            });
+        }
+
+        async function readTab(tabName) {
+            const rows = await readTabRows(tabName);
+            return rows
+                .map(cells => cells.map(c => c.trim()))
+                .filter(cells => cells[1])
+                .map((cells, index) => ({ curs: cells[0] || '', activitat: cells[1], lloc: cells[2] || '', index }))
+                .sort((a, b) => lastYear(b.curs) - lastYear(a.curs) || a.index - b.index);
+        }
+
+        async function loadFromSheet() {
+            try {
+                const [formador, altres, assistent, altresRebudes] = await Promise.all([
+                    readTab(SHEET_TABS.formador), readTab(SHEET_TABS.altres),
+                    readTab(SHEET_TABS.assistent), readTab(SHEET_TABS.altresRebudes)
+                ]);
+                document.getElementById('formador-list').innerHTML = formador.map(r => timelineItem(r.activitat, r.lloc, r.curs)).join('');
+                document.getElementById('altres-list').innerHTML = altres.map(r => timelineItem(r.activitat, r.lloc, r.curs)).join('');
+                document.getElementById('assistent-list').innerHTML = assistent.map(r => checkItem(r.activitat, r.curs)).join('');
+                document.getElementById('altres-rebudes-list').innerHTML = altresRebudes.map(r => checkItem(r.activitat, r.curs)).join('');
+            } catch (error) {
+                console.warn('Formacions: es mostren les dades del fitxer.', error);
+            }
+        }
+        loadFromSheet();
+
+        // Populate Cargos section
+        const cargosList = document.getElementById('cargos-list');
+        data.cargos.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'p-5 bg-gray-50 rounded-lg border border-gray-200';
+            div.innerHTML = `
+                <p class="font-semibold text-lg text-blue-700">${item.carrec}</p>
+                <p class="text-sm text-gray-600 mt-1">${item.curs.replace(/, /g, ' &bull; ')}</p>`;
+            cargosList.appendChild(div);
+        });
+
+    </script>
+</body>
+</html>
