@@ -1,22 +1,27 @@
 "use strict";
 
 const nivells = [
-  { nom: "1 · Primers passos", descripcio: "Fins a 100. Suma i resta amb una xifra espatllada.", maxim: 100, ops: "+-", xifres: [1], avaries: [0] },
-  { nom: "2 · Més camins", descripcio: "Fins a 1.000. També pots multiplicar. Dues xifres espatllades.", maxim: 1000, ops: "+-*", xifres: [2], avaries: [0] },
-  { nom: "3 · Canvi de plans", descripcio: "Fins a 1.000. Divisions exactes, 2 o 3 xifres espatllades i una operació que falla.", maxim: 1000, ops: "+-*/", xifres: [2, 3], avaries: [1] },
-  { nom: "4 · Gran repte", descripcio: "Fins a 10.000. Fallen 3 o 4 tecles. Pots guanyar una estrella extra amb pocs passos.", maxim: 10000, ops: "+-*/", xifres: [2, 3], avaries: [1] }
+  { maxim: 100, ops: "+-", xifres: [1], avaries: [0] },
+  { maxim: 1000, ops: "+-*", xifres: [2], avaries: [0] },
+  { maxim: 1000, ops: "+-*/", xifres: [2, 3], avaries: [1] },
+  { maxim: 10000, ops: "+-*/", xifres: [2, 3], avaries: [1] }
 ];
 const operacions = {
-  "+": { signe: "+", nom: "suma", idea: "Pensa en dos nombres que, junts, facin el nombre del repte." },
-  "-": { signe: "−", nom: "resta", idea: "Prova de començar amb un nombre més gran. Què li pots treure?" },
-  "*": { signe: "×", nom: "multiplicació", idea: "Pensa en grups iguals. Quants grups necessites i què hi poses a cada grup?" },
-  "/": { signe: "÷", nom: "divisió", idea: "Pensa en un nombre més gran que puguis repartir en parts iguals. Què hauria de sortir a cada part?" }
+  "+": { signe: "+" },
+  "-": { signe: "−" },
+  "*": { signe: "×" },
+  "/": { signe: "÷" }
 };
 const xifres = "0123456789";
 const totalReptes = 10;
 const limitEntrada = 7;
-const nombre = new Intl.NumberFormat("ca-ES", { minimumIntegerDigits: 1 });
-const anima = ["Bona feina! Has trobat un camí.", "Ho has aconseguit!", "Quin bon càlcul!", "Ja tens el nombre del repte!", "Molt bé! Ho has fet amb les tecles que funcionen."];
+const idiomes = { ca: "ca-ES", es: "es-ES" };
+let idioma = "ca";
+let nombre = new Intl.NumberFormat("ca-ES");
+const t = (clau, ...dades) => {
+  const text = textos[idioma][clau];
+  return typeof text === "function" ? text(...dades) : text;
+};
 const tria = llista => llista[Math.floor(Math.random() * llista.length)];
 const mostraNombre = valor => nombre.format(valor);
 
@@ -36,14 +41,14 @@ function calcula(a, op, b) {
     case "-": valor = a - b; break;
     case "*": valor = a * b; break;
     case "/":
-      if (b === 0) return { error: "No es pot dividir per zero." };
-      if (a % b !== 0) return { error: "Prova una divisió exacta, que no deixi residu." };
+      if (b === 0) return { error: "divZero" };
+      if (a % b !== 0) return { error: "noExacta" };
       valor = a / b;
       break;
-    default: return { error: "Tria una operació." };
+    default: return { error: "triaOp" };
   }
   if (!Number.isSafeInteger(valor) || Math.abs(valor) >= 10 ** limitEntrada) {
-    return { error: "El resultat és massa gran. Prova amb nombres més petits." };
+    return { error: "massaGran" };
   }
   return { valor };
 }
@@ -99,7 +104,7 @@ function generaRepte(nivell, usats = new Set()) {
       if (validaRepte(repte, nivell)) return repte;
     }
   }
-  throw new Error("No s’ha pogut preparar el repte.");
+  throw new Error(t("senseRepte"));
 }
 
 function generaRonda(nivell) {
@@ -117,8 +122,7 @@ function novaEntrada() {
 
 const ui = Object.fromEntries([...document.querySelectorAll("[id]")].map(element => [element.id, element]));
 const tecles = new Map();
-const nomsTecles = { ...Object.fromEntries(Object.entries(operacions).map(([op, info]) => [op, info.nom])),
-  "=": "Calcula", C: "Neteja", "⌫": "Esborra l’última xifra" };
+const nomTecla = clau => operacions[clau] ? t("ops")[clau][0] : t("tecla")[clau] || clau;
 let partida;
 let entrada;
 let repte;
@@ -129,6 +133,9 @@ let interval;
 let termini;
 let contextSo;
 let veu;
+let missatge = ["pregunta"];
+let ajuda = null;
+let historial = [];
 
 function guardaOpcio(id, classe) {
   const aplica = () => {
@@ -165,13 +172,13 @@ function sona(tipus) {
 
 function actualitzaVeu() {
   const veus = window.speechSynthesis?.getVoices() || [];
-  const catalanes = veus.filter(item => item.localService && /^ca(?:[-_]|$)/i.test(item.lang));
-  veu = catalanes.find(item => /^ca[-_]es$/i.test(item.lang)) || catalanes[0];
+  const locals = veus.filter(item => item.localService && new RegExp("^" + idioma + "(?:[-_]|$)", "i").test(item.lang));
+  veu = locals.find(item => new RegExp("^" + idioma + "[-_]es$", "i").test(item.lang)) || locals[0];
   ui.escolta.hidden = !veu;
 }
 
 function textAvaria() {
-  return "Tecles espatllades: " + repte.rotas.map(clau => operacions[clau]?.signe || clau).join(", ") + ".";
+  return t("avaria", repte.rotas.map(clau => operacions[clau]?.signe || clau).join(", "));
 }
 
 function pintaTecles() {
@@ -181,7 +188,7 @@ function pintaTecles() {
     boto.hidden = Boolean(desactivada);
     boto.classList.toggle("trencada", trencada);
     boto.querySelector(".icona").hidden = !trencada;
-    boto.setAttribute("aria-label", (nomsTecles[clau] || clau) + (trencada ? " (tecla espatllada)" : ""));
+    boto.setAttribute("aria-label", nomTecla(clau) + (trencada ? t("teclaEspatllada") : ""));
     boto.setAttribute("aria-disabled", String(trencada || tancat));
   }
   const ops = [...nivells[partida.nivell].ops];
@@ -196,13 +203,31 @@ function pintaTecles() {
 function pintaPantalla() {
   ui.expressio.textContent = entrada.op === null ? "" : mostraNombre(entrada.esquerra) + " " + operacions[entrada.op].signe;
   ui.resultat.textContent = entrada.escrit || mostraNombre(entrada.op === null ? entrada.valor : entrada.esquerra);
-  ui.resultat.setAttribute("aria-label", entrada.op === null ? "Pantalla de la calculadora"
-    : "Pantalla de la calculadora. " + mostraNombre(entrada.esquerra) + ", " + operacions[entrada.op].nom);
+  ui.resultat.setAttribute("aria-label", entrada.op === null ? t("pantalla")
+    : t("pantalla") + ". " + mostraNombre(entrada.esquerra) + ", " + nomTecla(entrada.op));
 }
 
+// Els missatges es desen com a [clau, ...dades] per poder-los tornar a escriure en l’altre idioma.
 function avisa(text, tipus) {
-  ui.missatge.textContent = text;
+  missatge = text;
+  pintaMissatges();
   if (tipus) sona(tipus);
+}
+
+function posaAjuda(text) {
+  ajuda = text;
+  pintaMissatges();
+}
+
+function pintaMissatges() {
+  const escriu = ([clau, ...dades]) => clau === "anima"
+    ? t("anima")[dades[0] % t("anima").length] + (dades[1] ? t("extra") : "")
+    : t(clau, ...dades.map(dada => typeof dada === "number" ? mostraNombre(dada) : dada));
+  ui.missatge.textContent = escriu(missatge);
+  ui.ajuda.textContent = !ajuda ? ""
+    : ajuda[0] === "solucio" ? t("solucio", textCalcul(...ajuda.slice(1)))
+    : ajuda[0] === "idea" ? t("ops")[ajuda[1]][1]
+    : t("pistaPas", mostraNombre(ajuda[1]), operacions[ajuda[2]].signe);
 }
 
 function tancaRepte(estat) {
@@ -213,15 +238,15 @@ function tancaRepte(estat) {
   ui.pista2.disabled = true;
   ui.solucio.disabled = true;
   ui.continua.hidden = false;
-  ui.continua.textContent = partida.index === totalReptes - 1 ? "Mostra el resum →" : "Repte següent →";
+  ui.continua.textContent = t(partida.index === totalReptes - 1 ? "resum" : "seguent");
   if (estat === "be") {
     partida.encerts++;
     const extra = partida.nivell === 3 && passos === 1 && pistes === 0;
     partida.estrelles += 1 + Number(extra);
-    avisa(anima[partida.index % anima.length] + (extra ? " Una estrella extra per fer-ho en un pas i sense pistes!" : ""), "be");
+    avisa(["anima", partida.index, extra], "be");
   } else {
-    avisa(estat === "temps" ? "S’ha acabat el temps. Pots mirar un camí possible i continuar." : "Ara pots mirar com es fa i provar-ho al repte següent.");
-    ui.ajuda.textContent = "Una solució possible: " + textCalcul(repte.solucio.a, repte.solucio.op, repte.solucio.b, repte.objectiu) + ".";
+    avisa([estat === "temps" ? "acabaTemps" : "acabaSolucio"]);
+    posaAjuda(["solucio", repte.solucio.a, repte.solucio.op, repte.solucio.b, repte.objectiu]);
   }
   ui.continua.focus();
 }
@@ -230,43 +255,50 @@ function textCalcul(a, op, b, valor) {
   return mostraNombre(a) + " " + operacions[op].signe + " " + mostraNombre(b) + " = " + mostraNombre(valor);
 }
 
+function pintaHistorial() {
+  ui.historial.replaceChildren(...historial.map(pas => {
+    const element = document.createElement("li");
+    element.textContent = textCalcul(...pas);
+    return element;
+  }));
+  ui.historial.scrollTop = ui.historial.scrollHeight;
+  ui.buit.hidden = historial.length > 0;
+}
+
 function resol() {
   const { esquerra, op, escrit } = entrada;
   const valor = escrit === "" ? entrada.valor : Number(escrit);
   if (!op) {
-    avisa("Tria dos nombres i una operació per fer el càlcul.");
+    avisa(["faltenNombres"]);
     return false;
   }
   if (escrit === "") {
-    avisa("Escriu el segon nombre del càlcul.");
+    avisa(["segonNombre"]);
     return false;
   }
   const resultat = calcula(esquerra, op, valor);
   if (resultat.error) {
-    avisa(resultat.error, "error");
+    avisa([resultat.error], "error");
     return false;
   }
-  const pas = document.createElement("li");
-  pas.textContent = textCalcul(esquerra, op, valor, resultat.valor);
-  ui.historial.append(pas);
-  ui.historial.scrollTop = ui.historial.scrollHeight;
-  ui.buit.hidden = true;
+  historial.push([esquerra, op, valor, resultat.valor]);
+  pintaHistorial();
   passos++;
   entrada = { ...novaEntrada(), valor: resultat.valor, complet: true };
   pintaPantalla();
   if (resultat.valor === repte.objectiu) tancaRepte("be");
-  else avisa("Aquest càlcul et dona " + mostraNombre(resultat.valor) + ". Pots continuar a partir d’aquí o provar un altre camí.", "tecla");
+  else avisa(["resultatParcial", resultat.valor], "tecla");
   return true;
 }
 
 function prem(clau) {
   if (tancat) return;
   if (operacions[clau] && !nivells[partida.nivell].ops.includes(clau)) {
-    avisa("Aquesta operació encara no es fa servir en aquest nivell.");
+    avisa(["opNoNivell"]);
     return;
   }
   if (repte.rotas.includes(clau)) {
-    avisa("Aquesta tecla està espatllada. Busca un altre camí.", "error");
+    avisa(["teclaTrencada"], "error");
     return;
   }
   if (clau === "=") {
@@ -280,7 +312,7 @@ function prem(clau) {
   } else if (operacions[clau]) {
     if (entrada.op && entrada.escrit !== "" && (!resol() || tancat)) return;
     if (entrada.escrit === "" && entrada.esquerra === null && !entrada.complet) {
-      avisa("Escriu el primer nombre del càlcul.");
+      avisa(["primerNombre"]);
       return;
     }
     entrada.esquerra = entrada.escrit !== "" ? Number(entrada.escrit) : (entrada.esquerra ?? entrada.valor);
@@ -289,7 +321,7 @@ function prem(clau) {
   } else {
     if (entrada.complet && !entrada.op) entrada = novaEntrada();
     if (entrada.escrit.length >= limitEntrada) {
-      avisa("Ja hi ha " + limitEntrada + " xifres. Esborra’n una per continuar.");
+      avisa(["massaXifres", limitEntrada]);
       return;
     }
     entrada.escrit = (entrada.escrit === "0" ? "" : entrada.escrit) + clau;
@@ -305,15 +337,14 @@ function donaPista(numero) {
     partida.pistes++;
   }
   const { a, op } = repte.solucio;
-  ui.ajuda.textContent = numero === 1 ? operacions[op].idea
-    : "Comença amb " + mostraNombre(a) + " i prem " + operacions[op].signe + ". Quin nombre hi falta?";
+  posaAjuda(numero === 1 ? ["idea", op] : ["pas", a, op]);
   ui.pista2.disabled = pistes < 1;
   ui.solucio.disabled = pistes < 2;
 }
 
 function actualitzaTemps() {
   const segons = Math.max(0, Math.ceil((termini - Date.now()) / 1000));
-  ui.rellotge.textContent = "Temps: " + segons + " s";
+  ui.rellotge.textContent = t("temps", segons);
   if (segons === 0) tancaRepte("temps");
 }
 
@@ -323,18 +354,18 @@ function obreRepte() {
   passos = 0;
   tancat = false;
   entrada = novaEntrada();
-  ui.progres.textContent = "Repte " + (partida.index + 1) + " de " + totalReptes;
+  ui.progres.textContent = t("progres", partida.index + 1, totalReptes);
   ui.objectiu.textContent = mostraNombre(repte.objectiu);
   ui.avaria.textContent = textAvaria();
-  ui.ajuda.textContent = "";
-  ui.historial.replaceChildren();
-  ui.buit.hidden = false;
+  historial = [];
+  pintaHistorial();
   ui.continua.hidden = true;
   ui.pista1.disabled = false;
   ui.pista2.disabled = true;
   ui.solucio.disabled = true;
   ui.rellotge.hidden = !partida.temps;
-  ui.missatge.textContent = "Quin càlcul vols provar?";
+  ajuda = null;
+  avisa(["pregunta"]);
   pintaTecles();
   pintaPantalla();
   if (partida.temps) {
@@ -372,11 +403,17 @@ function continua() {
   }
   ui.joc.hidden = true;
   ui.final.hidden = false;
+  pintaResum();
+  ui.pujar.hidden = partida.nivell + 1 >= nivells.length;
+  ui.fi.focus();
+}
+
+function pintaResum() {
   ui.resum.replaceChildren();
   for (const [etiqueta, resultat] of [
-    ["Reptes aconseguits", partida.encerts + " de " + totalReptes],
-    ["Pistes fetes servir", partida.pistes],
-    ["Estrelles", partida.estrelles]
+    [t("encerts"), t("deTotal", partida.encerts, totalReptes)],
+    [t("pistesUsades"), partida.pistes],
+    [t("estrelles"), partida.estrelles]
   ]) {
     const terme = document.createElement("dt");
     const dada = document.createElement("dd");
@@ -384,19 +421,56 @@ function continua() {
     dada.textContent = resultat;
     ui.resum.append(terme, dada);
   }
-  ui.pujar.hidden = partida.nivell + 1 >= nivells.length;
-  ui.fi.focus();
 }
 
-nivells.forEach((nivell, index) => {
+// Canvia l’idioma sense recarregar: textos fixos, nivells i l’estat de la partida en curs.
+function posaIdioma(nou, desa) {
+  idioma = textos[nou] ? nou : "ca";
+  nombre = new Intl.NumberFormat(idiomes[idioma]);
+  document.documentElement.lang = idioma;
+  document.title = t("titol");
+  for (const element of document.querySelectorAll("[data-t]")) element.textContent = t(element.dataset.t);
+  for (const element of document.querySelectorAll("[data-th]")) element.innerHTML = t(element.dataset.th);
+  for (const element of document.querySelectorAll("[data-ta]")) element.setAttribute("aria-label", t(element.dataset.ta));
+  ui.nivells.querySelectorAll(".nivell").forEach((label, index) => {
+    label.querySelector("strong").textContent = t("nivells")[index][0];
+    label.querySelector("small").textContent = t("nivells")[index][1];
+  });
+  for (const boto of document.querySelectorAll("[data-idioma]")) boto.setAttribute("aria-pressed", String(boto.dataset.idioma === idioma));
+  if (desa) try { localStorage.setItem("calculadora-idioma", idioma); } catch {}
+  window.speechSynthesis?.cancel();
+  actualitzaVeu();
+  if (!partida) return;
+  pintaTecles();
+  if (!ui.joc.hidden) {
+    ui.progres.textContent = t("progres", partida.index + 1, totalReptes);
+    ui.objectiu.textContent = mostraNombre(repte.objectiu);
+    ui.avaria.textContent = textAvaria();
+    if (partida.temps && !tancat) ui.rellotge.textContent = t("temps", Math.max(0, Math.ceil((termini - Date.now()) / 1000)));
+    else if (partida.temps) ui.rellotge.textContent = t("temps", ui.rellotge.textContent.match(/\d+/)?.[0] ?? 0);
+    ui.continua.textContent = t(partida.index === totalReptes - 1 ? "resum" : "seguent");
+    pintaPantalla();
+    pintaHistorial();
+    pintaMissatges();
+  }
+  if (!ui.final.hidden) pintaResum();
+}
+
+function idiomaInicial() {
+  try {
+    const desat = localStorage.getItem("calculadora-idioma");
+    if (textos[desat]) return desat;
+  } catch {}
+  return /^es(?:-|$)/i.test(navigator.language || "") ? "es" : "ca";
+}
+
+nivells.forEach((_, index) => {
   const label = document.createElement("label");
   label.className = "nivell";
   label.innerHTML = '<input name="nivell" type="radio"><span><strong></strong><small></small></span>';
   const radio = label.querySelector("input");
   radio.value = index;
   radio.checked = index === 0;
-  label.querySelector("strong").textContent = nivell.nom;
-  label.querySelector("small").textContent = nivell.descripcio;
   ui.nivells.append(label);
 });
 for (const clau of ["7", "8", "9", "+", "4", "5", "6", "-", "1", "2", "3", "*", "C", "0", "⌫", "/", "="]) {
@@ -418,6 +492,11 @@ for (const clau of ["7", "8", "9", "+", "4", "5", "6", "-", "1", "2", "3", "*", 
   tecles.set(clau, boto);
   ui.tecles.append(boto);
 }
+posaIdioma(idiomaInicial(), false);
+document.querySelector(".idioma").addEventListener("click", event => {
+  const boto = event.target.closest("[data-idioma]");
+  if (boto && boto.dataset.idioma !== idioma) posaIdioma(boto.dataset.idioma, true);
+});
 guardaOpcio("gran", "gran");
 guardaOpcio("contrast", "contrast");
 guardaOpcio("silenci");
@@ -425,7 +504,7 @@ actualitzaVeu();
 window.speechSynthesis?.addEventListener("voiceschanged", actualitzaVeu);
 ui.escolta.addEventListener("click", () => {
   if (!veu) return;
-  const text = new SpeechSynthesisUtterance("Aconsegueix el nombre " + repte.objectiu + ".");
+  const text = new SpeechSynthesisUtterance(t("veu", repte.objectiu));
   text.voice = veu;
   text.lang = veu.lang;
   text.rate = .9;

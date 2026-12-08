@@ -6,40 +6,45 @@
   <meta name="author" content="Raül Torres">
   <title>La calculadora espatllada</title>
   <link rel="stylesheet" href="estil.css">
+  <script src="textos.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <header class="cap">
-    <p class="marca">Matemàtiques · 4t de primària</p>
-    <div class="opcions" aria-label="Opcions de la pantalla" role="group">
-      <label><input id="gran" type="checkbox"> Lletra gran</label>
-      <label><input id="contrast" type="checkbox"> Alt contrast</label>
-      <label><input id="silenci" type="checkbox"> Silencia el so</label>
+    <p class="marca" data-t="marca">Matemàtiques · 4t de primària</p>
+    <div class="opcions" aria-label="Opcions de la pantalla" data-ta="opcions" role="group">
+      <div class="idioma" role="group" aria-label="Idioma">
+        <button type="button" data-idioma="ca" lang="ca" aria-label="Català (CA)" aria-pressed="true">CA</button>
+        <button type="button" data-idioma="es" lang="es" aria-label="Castellano (ES)" aria-pressed="false">ES</button>
+      </div>
+      <label><input id="gran" type="checkbox"> <span data-t="gran">Lletra gran</span></label>
+      <label><input id="contrast" type="checkbox"> <span data-t="contrast">Alt contrast</span></label>
+      <label><input id="silenci" type="checkbox"> <span data-t="silenci">Silencia el so</span></label>
     </div>
   </header>
   <main>
-    <h1>La calculadora <em>espatllada</em></h1>
+    <h1 data-th="h1">La calculadora <em>espatllada</em></h1>
     <section id="inici">
-      <p class="intro">Algunes tecles s’han espatllat. Quins càlculs pots fer per arribar al nombre del repte?</p>
+      <p class="intro" data-t="intro">Algunes tecles s’han espatllat. Quins càlculs pots fer per arribar al nombre del repte?</p>
       <div class="inici-grid">
         <form id="prepara" class="panell">
           <fieldset>
-            <legend>Tria un nivell</legend>
+            <legend data-t="triaNivell">Tria un nivell</legend>
             <div id="nivells"></div>
           </fieldset>
           <fieldset class="modes">
-            <legend>Com vols jugar?</legend>
-            <label><input type="radio" name="mode" value="lliure" checked> Sense temps</label>
-            <label><input type="radio" name="mode" value="temps"> Contrarellotge (60 s per repte)</label>
+            <legend data-t="comJugar">Com vols jugar?</legend>
+            <label><input type="radio" name="mode" value="lliure" checked> <span data-t="senseTemps">Sense temps</span></label>
+            <label><input type="radio" name="mode" value="temps"> <span data-t="contrarellotge">Contrarellotge (60 s per repte)</span></label>
           </fieldset>
-          <button type="submit" class="principal">Comença la partida →</button>
+          <button type="submit" class="principal" data-t="comenca">Comença la partida →</button>
         </form>
         <section class="panell guia">
-          <h2>Com es juga?</h2>
+          <h2 data-t="comEsJuga">Com es juga?</h2>
           <ol>
-            <li>Mira quin nombre has d’aconseguir. Per exemple, <strong>72</strong>.</li>
-            <li>Fixa’t en les tecles espatllades. Si el <strong>7</strong> no funciona, busca un altre camí.</li>
-            <li>Prova un càlcul i prem <strong>=</strong>. Si fas <strong>80 − 8</strong>, ja tens el 72!</li>
+            <li data-th="pas1">Mira quin nombre has d’aconseguir. Per exemple, <strong>72</strong>.</li>
+            <li data-th="pas2">Fixa’t en les tecles espatllades. Si el <strong>7</strong> no funciona, busca un altre camí.</li>
+            <li data-th="pas3">Prova un càlcul i prem <strong>=</strong>. Si fas <strong>80 − 8</strong>, ja tens el 72!</li>
           </ol>
           <p class="exemple" aria-hidden="true">80 − 8 = 72</p>
         </section>
@@ -51,49 +56,49 @@
           <span id="progres"></span>
           <span id="rellotge" role="timer" hidden></span>
         </div>
-        <h2 id="enunciat" tabindex="-1">Aconsegueix el <strong id="objectiu"></strong></h2>
+        <h2 id="enunciat" tabindex="-1"><span data-t="aconsegueix">Aconsegueix el</span> <strong id="objectiu"></strong></h2>
         <p id="avaria"></p>
-        <button id="escolta" type="button" hidden>♪ Escolta</button>
+        <button id="escolta" type="button" hidden data-t="escolta">♪ Escolta</button>
       </div>
       <div class="joc-grid">
-        <section class="calculadora" aria-label="Calculadora">
+        <section class="calculadora" aria-label="Calculadora" data-ta="calculadora">
           <div class="placa"><span>CALCULADORA</span><span aria-hidden="true">● ● ●</span></div>
           <div class="pantalla">
             <div id="expressio" aria-hidden="true">&nbsp;</div>
             <output id="resultat" aria-label="Pantalla de la calculadora" aria-live="polite">0</output>
           </div>
-          <div id="tecles" class="tecles" role="group" aria-label="Tecles de la calculadora"></div>
-          <p class="dreceres">Teclat · Intro per calcular, Retrocés per esborrar una xifra i Esc per netejar.</p>
+          <div id="tecles" class="tecles" role="group" aria-label="Tecles de la calculadora" data-ta="teclesGrup"></div>
+          <p class="dreceres" data-t="dreceres">Teclat · Intro per calcular, Retrocés per esborrar una xifra i Esc per netejar.</p>
         </section>
         <aside class="panell quadern" aria-labelledby="quadern">
-          <h2 id="quadern">Quadern de càlcul</h2>
+          <h2 id="quadern" data-t="quadern">Quadern de càlcul</h2>
           <p id="missatge" role="status"></p>
           <div class="ajudes">
-            <button type="button" id="pista1">Pista 1</button>
-            <button type="button" id="pista2" disabled>Pista 2</button>
-            <button type="button" id="solucio" disabled>Mostra una solució</button>
+            <button type="button" id="pista1" data-t="pista1">Pista 1</button>
+            <button type="button" id="pista2" disabled data-t="pista2">Pista 2</button>
+            <button type="button" id="solucio" disabled data-t="mostraSolucio">Mostra una solució</button>
           </div>
           <p id="ajuda" role="status"></p>
-          <h3>Els teus passos</h3>
-          <p id="buit">Aquí hi apareixeran els teus càlculs.</p>
-          <ol id="historial" aria-label="Historial d’operacions"></ol>
+          <h3 data-t="passos">Els teus passos</h3>
+          <p id="buit" data-t="buit">Aquí hi apareixeran els teus càlculs.</p>
+          <ol id="historial" aria-label="Historial d’operacions" data-ta="historial"></ol>
           <button type="button" id="continua" class="principal" hidden>Repte següent →</button>
-          <button type="button" id="abandona" class="secundari">Torna a l’inici</button>
+          <button type="button" id="abandona" class="secundari" data-t="torna">Torna a l’inici</button>
         </aside>
       </div>
     </section>
     <section id="final" class="panell resum" hidden aria-labelledby="fi">
-      <h2 id="fi" tabindex="-1">Partida acabada!</h2>
-      <p>Has provat maneres diferents d’arribar als nombres. Quin càlcul explicaries a la classe?</p>
+      <h2 id="fi" tabindex="-1" data-t="fi">Partida acabada!</h2>
+      <p data-t="fiText">Has provat maneres diferents d’arribar als nombres. Quin càlcul explicaries a la classe?</p>
       <dl id="resum"></dl>
       <div class="accions">
-        <button type="button" id="repetir">Repeteix el nivell</button>
-        <button type="button" id="pujar" class="principal">Prova el nivell següent →</button>
-        <button type="button" id="inici-final">Tria un nivell</button>
+        <button type="button" id="repetir" data-t="repetir">Repeteix el nivell</button>
+        <button type="button" id="pujar" class="principal" data-t="pujar">Prova el nivell següent →</button>
+        <button type="button" id="inici-final" data-t="triaNivell">Tria un nivell</button>
       </div>
     </section>
   </main>
-  <footer class="peu">
+  <footer class="peu" data-th="peu">
     © 2026 Raül Torres · Codi: <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="license">AGPL v3</a> ·
     Continguts: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca" rel="license">CC BY-SA 4.0</a>
   </footer>

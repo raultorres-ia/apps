@@ -4,6 +4,9 @@ Joc de càlcul mental i estratègia per a 4t de primària. Cada repte proposa
 un nombre que té almenys una xifra espatllada. Es pot arribar al resultat
 amb una operació, i també es poden encadenar càlculs per explorar altres camins.
 
+L’aplicació està en català i en castellà: l’idioma es canvia amb els botons
+**CA** i **ES** de la capçalera, sense tornar a carregar la pàgina.
+
 ## Com es juga?
 
 1. Obre `index.html` al navegador i tria un dels quatre nivells.
@@ -32,8 +35,8 @@ les tecles disponibles.
 
 - **Representació.** El nombre del repte destaca i s’ofereixen opcions de lletra
   gran i alt contrast. Les tecles espatllades estan ratllades, tenen un símbol
-  d’avís i s’identifiquen també amb text. Si el navegador té una veu catalana
-  local, apareix el botó **Escolta**.
+  d’avís i s’identifiquen també amb text. Si el navegador té una veu local de
+  l’idioma triat (català o castellà), apareix el botó **Escolta**.
 - **Acció i expressió.** Es pot jugar amb el ratolí, amb el dit i amb el teclat
   físic. Es poden escriure xifres i fer servir `+`, `-`, `*` i `/`. Intro o
   `=` calcula, Retrocés esborra i Esc neteja la pantalla. Amb Tab i les fletxes
@@ -44,7 +47,7 @@ les tecles disponibles.
   permeten obtenir l’estrella del repte. Al final es pot repetir o pujar de nivell.
 
 El joc funciona sense connexió i no demana dades personals. Les preferències
-de lletra gran, contrast i so es recorden al navegador si permet l’emmagatzematge
+d’idioma, lletra gran, contrast i so es recorden al navegador si permet l’emmagatzematge
 local. El so es pot silenciar i la interfície respecta la preferència de moviment
 reduït del dispositiu.
 

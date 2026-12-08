@@ -53,6 +53,9 @@ label { cursor: pointer; }
 }
 input { accent-color: var(--verd); width: 1.05rem; height: 1.05rem; flex: none; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.idioma { display: inline-flex; border: 1px solid var(--vora); border-radius: 2rem; background: var(--paper); padding: .1rem; gap: .1rem; }
+.idioma button { border: 0; border-radius: 2rem; min-width: 48px; min-height: 48px; padding: .2rem .7rem; letter-spacing: .04em; }
+.idioma button[aria-pressed="true"], .idioma button[aria-pressed="true"]:hover { background: var(--verd); color: #fff; }
 .opcions label:has(input:focus-visible), .nivell:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
 h1, h2, h3, p { margin-block: 0 .75rem; }
 h1 {
