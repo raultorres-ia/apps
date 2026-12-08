@@ -152,7 +152,7 @@
                     <button onclick="setLanguage('es'); playSound('click');" class="lang-btn es p-2 text-xs font-bold rounded-md transition-colors">CAST</button>
                     <button onclick="setLanguage('en'); playSound('click');" class="lang-btn en p-2 text-xs font-bold rounded-md transition-colors">EN</button>
                 </div>
-                <button onclick="toggleMute()" id="mute-btn" class="p-2 glass-effect rounded-lg">
+                <button onclick="toggleMute()" id="mute-btn" class="p-2 glass-effect rounded-lg" aria-label="Activa o silencia el so">
                     <svg id="icon-unmuted" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
                     <svg id="icon-muted" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white hidden"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="1" x2="1" y2="23"></line></svg>
                 </button>
