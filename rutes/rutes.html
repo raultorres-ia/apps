@@ -35,6 +35,10 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #6b7280; /* bg-gray-500 */
         }
+        /* Aviso oculto: lo saca del todo de la pantalla (antes asomaban los 20 px del margen derecho) */
+        #notification-modal.translate-x-full {
+            transform: translateX(calc(100% + 2rem));
+        }
         .lang-btn.active {
             background-color: #2563eb; /* bg-blue-600 */
             color: white;
@@ -59,7 +63,7 @@
 
         <!-- Input Form -->
         <div class="flex space-x-2 mb-6">
-            <input type="text" id="location-input" data-lang-key-placeholder="input_placeholder" placeholder="Ex: Torre Eiffel, París" class="flex-grow bg-gray-700 border-2 border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition">
+            <input type="text" id="location-input" data-lang-key-placeholder="input_placeholder" placeholder="Ex: Torre Eiffel, París" class="flex-grow min-w-0 bg-gray-700 border-2 border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition">
             <button id="add-location-btn" aria-label="Afegeix el lloc" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-5 rounded-lg transition-transform transform hover:scale-105 flex items-center justify-center">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
