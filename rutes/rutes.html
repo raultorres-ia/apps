@@ -39,6 +39,11 @@
         #notification-modal.translate-x-full {
             transform: translateX(calc(100% + 2rem));
         }
+        /* Móviles estrechos (menos de 390 px): el selector CAST/CAT pasa a una fila propia, encima del título */
+        @media (max-width: 389px) {
+            #cabecera { flex-direction: column-reverse; align-items: flex-end; gap: 0.75rem; }
+            #cabecera > .text-left { align-self: stretch; }
+        }
         .lang-btn.active {
             background-color: #2563eb; /* bg-blue-600 */
             color: white;
@@ -50,12 +55,12 @@
     <div class="w-full max-w-md mx-auto bg-gray-800 rounded-2xl shadow-2xl p-6 md:p-8">
         
         <!-- Header & Language Switcher -->
-        <div class="flex justify-between items-start mb-8">
+        <div id="cabecera" class="flex justify-between items-start mb-8">
             <div class="text-left">
                 <h1 class="text-3xl font-bold text-white" data-lang-key="title">Planificador de Rutes</h1>
                 <p class="text-gray-400 mt-2" data-lang-key="subtitle">Afegeix llocs per crear la teva ruta a Google Maps</p>
             </div>
-            <div class="flex space-x-1 border border-gray-600 rounded-lg p-1">
+            <div class="flex shrink-0 space-x-1 border border-gray-600 rounded-lg p-1">
                 <button id="lang-es" class="lang-btn px-3 py-1 rounded-md text-sm font-medium text-gray-300 hover:bg-gray-700 transition">CAST</button>
                 <button id="lang-ca" class="lang-btn px-3 py-1 rounded-md text-sm font-medium text-gray-300 hover:bg-gray-700 transition active">CAT</button>
             </div>
@@ -88,7 +93,7 @@
 
         <!-- Footer -->
         <div class="text-center text-gray-500 text-xs mt-8 pt-4 border-t border-gray-700">
-            <p>Aplicació feta per Raül Torres</p>
+            <p data-lang-key="made_by">Aplicació feta per Raül Torres</p>
             <p id="license-text">
                 <span data-lang-key="cc_license_text">Aquesta obra està sota una</span> 
                 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca" target="_blank" class="underline hover:text-gray-300" data-lang-key="cc_license_link">llicència Creative Commons BY-SA</a>.
@@ -155,6 +160,10 @@
             notification_min: {
                 es: "Necesitas al menos 2 lugares para generar una ruta.",
                 ca: "Necessites almenys 2 llocs per generar una ruta."
+            },
+            made_by: {
+                es: "Aplicación hecha por Raül Torres",
+                ca: "Aplicació feta per Raül Torres"
             },
             cc_license_text: {
                 es: "Esta obra está bajo una",
