@@ -79,23 +79,26 @@ function randomWithDigits(d){
 
 
 
-function renderAbacus(c, d, u) {
-  const cTrack = $('[data-abacus-col="C"]');
-  const dTrack = $('[data-abacus-col="D"]');
-  const uTrack = $('[data-abacus-col="U"]');
+// Bolles d'una columna de l'àbac (0 a 9)
+function beads(n) {
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < n; i++) {
+    const b = document.createElement('div');
+    b.className = 'bead';
+    frag.appendChild(b);
+  }
+  return frag;
+}
 
-  if (cTrack) {
-    cTrack.innerHTML = '';
-    cTrack.appendChild(bead(clamp(c || 0, 0, 9)));
-  }
-  if (dTrack) {
-    dTrack.innerHTML = '';
-    dTrack.appendChild(bead(clamp(d || 0, 0, 9)));
-  }
-  if (uTrack) {
-    uTrack.innerHTML = '';
-    uTrack.appendChild(bead(clamp(u || 0, 0, 9)));
-  }
+function renderAbacus(c, d, u) {
+  [['C', c], ['D', d], ['U', u]].forEach(([col, v]) => {
+    const track = $(`[data-abacus-col="${col}"]`);
+    if (!track) return;
+    const n = clamp(v || 0, 0, 9);
+    track.replaceChildren(beads(n));
+    track.setAttribute('role', 'img');
+    track.setAttribute('aria-label', n === 1 ? '1 bola' : `${n} boles`);
+  });
 }
 
 // Feedback helper
