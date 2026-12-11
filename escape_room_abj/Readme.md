@@ -40,7 +40,7 @@ Un clàssic trencaclosques lliscant de 3x3. Els jugadors han de reordenar les pe
 Un joc de drag-and-drop on s'han d'associar diferents residus amb els seus productes reciclats corresponents. Aquest repte inclou un sistema de vides i una penalització de temps si s'esgoten, emfatitzant la importància de reciclar correctament.
 
 4. Enigma 4: Rescat Polar
-Un joc d'estil platformer on el jugador ha d'ajudar un ós polar a saltar sobre plataformes de gel per posar-lo fora de perill. Aquest repte no només posa a prova els reflexos, sinó que també educa sobre els efectes del desglaç a l'Àrtic a través de dades informatives.
+Un joc d'estil platformer on el jugador ha d'ajudar un os polar a saltar sobre plataformes de gel per posar-lo fora de perill. Aquest repte no només posa a prova els reflexos, sinó que també educa sobre els efectes del desglaç a l'Àrtic a través de dades informatives.
 
 
 🛠️ Tecnologies Utilitzades

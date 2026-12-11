@@ -199,7 +199,7 @@ export const BlankMapSection: React.FC<BlankMapSectionProps> = ({
 
     setFeedback({
       type: 'success',
-      message: `🌟 Súper bé! Has encertat ${target.didactic.article}${target.nom} (capital: ${target.capital}). +${gained} punts!`,
+      message: `🌟 Superbé! Has encertat ${target.didactic.article}${target.nom} (capital: ${target.capital}). +${gained} punts!`,
     });
     setAttemptsOnCurrent(0);
     setShowHint(difficulty === 'facil');
@@ -397,7 +397,7 @@ export const BlankMapSection: React.FC<BlankMapSectionProps> = ({
               {isFullscreen ? (
                 <>
                   <Minimize2 className="w-4 h-4" />
-                  <span>Surt de pantalla completa</span>
+                  <span>Surt de la pantalla completa</span>
                 </>
               ) : (
                 <>
@@ -611,7 +611,7 @@ export const BlankMapSection: React.FC<BlankMapSectionProps> = ({
                    Fantàstic! Has superat tot el repte! 🎉
                 </h3>
                 <p className="text-base font-semibold text-slate-700">
-                  Has encertat les <strong>{queue.length} comarques</strong> i has guanyat <strong>{score} punts</strong>! Ets un/a crack de la geografia!
+                  Has encertat les <strong>{queue.length} comarques</strong> i has guanyat <strong>{score} punts</strong>! Ets un/a crac de la geografia!
                 </p>
                 <div className="flex flex-wrap justify-center gap-3 pt-2">
                   <button
@@ -656,7 +656,7 @@ export const BlankMapSection: React.FC<BlankMapSectionProps> = ({
                     {showHint && (
                       <div className="p-3.5 rounded-2xl bg-amber-100/90 border-2 border-amber-400 text-xs sm:text-sm text-amber-950 space-y-1 font-medium">
                         <p className="font-extrabold flex items-center gap-1.5">
-                          <span>🕵️‍♂️ Pista súper secreta:</span>
+                          <span>🕵️‍♂️ Pista supersecreta:</span>
                         </p>
                         <p>
                           • 📍 <strong>Capital:</strong> {currentTarget.capital}
@@ -888,7 +888,7 @@ export const BlankMapSection: React.FC<BlankMapSectionProps> = ({
                 {isFullscreen ? (
                   <>
                     <Minimize2 className="w-4 h-4 text-rose-700" />
-                    <span>Surt pantalla completa</span>
+                    <span>Surt de la pantalla completa</span>
                   </>
                 ) : (
                   <>

@@ -116,7 +116,7 @@ export const ProvincesSection: React.FC<ProvincesSectionProps> = ({
               }`}
             >
               <Layers className="w-4 h-4" />
-              <span>🧩 Límits comarques: {showComarcaBorders ? 'SÍ' : 'NO'}</span>
+              <span>🧩 Límits comarcals: {showComarcaBorders ? 'SÍ' : 'NO'}</span>
             </button>
 
             <button
@@ -129,7 +129,7 @@ export const ProvincesSection: React.FC<ProvincesSectionProps> = ({
               }`}
             >
               <Map className="w-4 h-4" />
-              <span>🏛️ Límits províncies: {showProvinciaBorders ? 'SÍ' : 'NO'}</span>
+              <span>🏛️ Límits provincials: {showProvinciaBorders ? 'SÍ' : 'NO'}</span>
             </button>
 
             <button
@@ -155,7 +155,7 @@ export const ProvincesSection: React.FC<ProvincesSectionProps> = ({
               }`}
             >
               <Eye className="w-4 h-4" />
-              <span>🏷️ Noms comarques</span>
+              <span>🏷️ Noms de les comarques</span>
             </button>
 
             <button

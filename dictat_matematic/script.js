@@ -71,7 +71,7 @@ function buildCard(item) {
   playBtn.className = "btn";
   playBtn.type = "button";
   playBtn.textContent = "▶️"; // Play symbol
-  playBtn.setAttribute("aria-label", "Reproducir");
+  playBtn.setAttribute("aria-label", "Reproduir");
 
   const pauseBtn = document.createElement("button");
   pauseBtn.className = "btn";

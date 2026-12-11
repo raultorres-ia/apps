@@ -74,7 +74,7 @@ export const PAISATGE_META: Record<
     ],
     climaVegetacio: [
       'Clima mediterrani d’interior: hiverns freds (sovint amb boira a les fondalades) i estius calorosos.',
-      'Boscos d’alzines, роures i pins combinats amb grans extensions de camps de conreu.',
+      'Boscos d’alzines, roures i pins combinats amb grans extensions de camps de conreu.',
     ],
     activitats: [
       'Agricultura de secà (cereals, oliveres, vinya, ametllers) i de regadiu (fruita dolça, horta).',
@@ -246,9 +246,9 @@ export const COMARQUES_INFO: Record<string, ComarcaDidacticInfo> = {
     localitzacioText: 'Al cor geogràfic de Catalunya, on s’uneixen els rius Llobregat i Cardener.',
     resumPaisatge: 'El Pla de Bages és una gran conca envoltada de muntanyes emblemàtiques com Montserrat i Sant Llorenç del Munt.',
     relleuText: 'Conca d’erosió excavada pel Llobregat i el Cardener, envoltada pels relleus de Montserrat i el Parc Natural de Sant Llorenç del Munt i l’Obac.',
-    activitatsHumanes: 'Indústria, serveis, conreu de vinya i cereales, i aprofitament històric de les mines de sal a Cardona i Súria.',
+    activitatsHumanes: 'Indústria, serveis, conreu de vinya i cereals, i aprofitament històric de les mines de sal a Cardona i Súria.',
     curiositat: 'A Cardona hi ha una autèntica Muntanya de Sal i un castell imponent dalt d’un turó! A més, és el Geoparc Mundial UNESCO de la Catalunya Central.',
-    elementsDestacats: ['Muntanya de Montserrat', 'Castell i Muntanya de Sal de Cardona', 'Mòn Sant Benet'],
+    elementsDestacats: ['Muntanya de Montserrat', 'Castell i Muntanya de Sal de Cardona', 'Món Sant Benet'],
   },
   '08': {
     codi: '08',
@@ -369,7 +369,7 @@ export const COMARQUES_INFO: Record<string, ComarcaDidacticInfo> = {
     esMixt: false,
     localitzacioText: 'Al Pirineu, en una gran vall enlairada al voltant del riu Segre, repartida entre les províncies de Girona (11 municipis) i Lleida (6 municipis).',
     resumPaisatge: 'Una vall pirinenca molt ampla i assolellada situada a més de 1.000 metres d’altitud, envoltada de cims de gairebé 3.000 metres.',
-    relleuText: 'Altiplà i gran plana d’alta muntanya orientada d’est a oest (cosa que li dóna molt de sol), envoltada pel Puigmal, la Tosa d’Alp i el Cadí.',
+    relleuText: 'Altiplà i gran plana d’alta muntanya orientada d’est a oest (cosa que li dona molt de sol), envoltada pel Puigmal, la Tosa d’Alp i el Cadí.',
     activitatsHumanes: 'Turisme d’hivern (estacions d’esquí com la Molina i Masella) i d’estiu, ramaderia de vaques i cavalls, i serveis.',
     curiositat: 'El municipi de Llívia pertany a la Cerdanya (Catalunya), però està completament envoltat de territori francès!',
     elementsDestacats: ['Vall del Segre i serra del Cadí', 'Estany de Puigcerdà i vila de Llívia', 'Estacions d’esquí de la Molina i Masella'],
@@ -775,7 +775,7 @@ export const COMARQUES_INFO: Record<string, ComarcaDidacticInfo> = {
     resumPaisatge: 'Un altiplà tranquil de boscos de pi i roure, camps de conreu, masies de pedra, pous de glaç i coves prehistòriques.',
     relleuText: 'Altiplà central solcat per rieres com la riera de Rajadell i la Golarda, envoltat de cingleres i colls.',
     activitatsHumanes: 'Agricultura i ramaderia, indústria local, artesania i turisme familiar i rural.',
-    curiositat: 'Va esdevenir la 42a comarca de Catalunya l’any 2015, i a les Coves del Toll de Moià s’hi van trobar restes d’óssos de les cavernes, rinoceronts i hipopòtams prehistòrics!',
+    curiositat: 'Va esdevenir la 42a comarca de Catalunya l’any 2015, i a les Coves del Toll de Moià s’hi van trobar restes d’ossos de les cavernes, rinoceronts i hipopòtams prehistòrics!',
     elementsDestacats: ['Coves Prehistòriques del Toll a Moià', 'Monestir de Santa Maria de l’Estany', 'Pous de glaç i dolmens megalítics'],
   },
   '43': {

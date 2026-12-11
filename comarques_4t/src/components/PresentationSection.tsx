@@ -65,8 +65,8 @@ const SLIDES: SlideDefinition[] = [
     num: 1,
     emoji: '🐉',
     title: 'Descobrim Catalunya',
-    subtitle: 'Un viatge súper divertit pel nostre territori, els seus paisatges i la seva gent!',
-    badge: 'Diapositiva 1 · Benvinguts exploradors!',
+    subtitle: 'Un viatge superdivertit pel nostre territori, els seus paisatges i la seva gent!',
+    badge: 'Diapositiva 1 · Benvinguts, exploradors i exploradores!',
     mapMode: 'all-pastel',
     steps: [
       {
@@ -86,7 +86,7 @@ const SLIDES: SlideDefinition[] = [
       prompt: '🌊 Quin mar banya tota la costa est de Catalunya?',
       options: ['L’oceà Atlàntic', 'El mar Mediterrani', 'El mar Cantàbric'],
       correctIndex: 1,
-      explanation: 'Súper bé! El mar Mediterrani banya tota la nostra costa des de l’Alt Empordà fins al Montsià.',
+      explanation: 'Superbé! El mar Mediterrani banya tota la nostra costa des de l’Alt Empordà fins al Montsià.',
     },
   },
   {
@@ -293,7 +293,7 @@ const SLIDES: SlideDefinition[] = [
         highlightComarques: ['33', '07', '30'],
       },
       {
-        heading: 'オリーブ Conreus de secà i de regadiu',
+        heading: '🫒 Conreus de secà i de regadiu',
         body: 'Al secà hi ha blat, ordi, vinyes, oliveres i ametllers. Als regadius hi ha pomeres, pereres, presseguers i horta!',
         highlightComarques: ['27', '03', '18'],
       },
@@ -471,7 +471,7 @@ const SLIDES: SlideDefinition[] = [
     num: 14,
     emoji: '🧠',
     title: 'Què hem après?',
-    subtitle: 'Repassem els súper poders geogràfics abans del Repte Final!',
+    subtitle: 'Repassem els superpoders geogràfics abans del Repte Final!',
     badge: 'Diapositiva 14 · Gran repàs',
     mapMode: 'summary',
     steps: [
@@ -673,7 +673,7 @@ export const PresentationSection: React.FC<PresentationSectionProps> = ({
       if (comarca.codi === targetMission.codi) {
         if (missionIdx + 1 < FINAL_MISSIONS.length) {
           setMissionIdx(prev => prev + 1);
-          setMissionMsg(`🌟 Súper bé! Era ${comarca.nom}! Ara anem a per la següent missió!`);
+          setMissionMsg(`🌟 Superbé! Era ${comarca.nom}! Ara, anem per la missió següent!`);
         } else {
           setMissionsCompleted(true);
           setMissionMsg(
@@ -748,7 +748,7 @@ export const PresentationSection: React.FC<PresentationSectionProps> = ({
             {isFullscreen ? (
               <>
                 <Minimize2 className="w-3.5 h-3.5" />
-                <span>Surt pantalla completa</span>
+                <span>Surt de la pantalla completa</span>
               </>
             ) : (
               <>

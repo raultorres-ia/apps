@@ -5,7 +5,7 @@ const sets={ordinary:[
 {type:'text',q:'Calcula 4.305 + 2.630',a:['6.935','6935'],h:'Suma unitats, desenes, centenes i milers.'},
 {type:'text',q:'Tens 900 € i gastes 658 € i 216 €. Quants euros et queden?',a:['26'],h:'Suma les despeses i resta el resultat a 900.'}],support:[
 {type:'choice',q:'Completa 63.204. Quina opció és correcta?',o:['6 dm + 3 um + 2 c + 4 u','6 cm + 3 dm + 2 c + 4 d','6 um + 3 c + 2 d + 4 u'],a:0,h:'Llegeix les posicions d’esquerra a dreta.'},
-{type:'choice',q:'Com s’escriu 325?',o:['tres cents vint cinc','tres-cents vint-i-cinc','tres-cents-vint-i-cinc'],a:1,h:'Aplica D-U-C: tres-cents i vint-i-cinc.'},
+{type:'choice',q:'Com s’escriu 325?',o:['tres cents vint cinc','tres-cents vint-i-cinc','tres-cents-vint-i-cinc'],a:1,h:'Aplica D-U-C: tres-cents vint-i-cinc.'},
 {type:'choice',q:'Quin nombre és més gran?',o:['36.420','63.024','36.240'],a:1,h:'Compara primer les desenes de miler.'},
 {type:'text',q:'Calcula 245 + 132',a:['377'],h:'Suma primer les unitats, després les desenes i les centenes.'},
 {type:'choice',q:'6 × 4 és…',o:['10','20','24'],a:2,h:'Compta quatre grups de sis.'}]};

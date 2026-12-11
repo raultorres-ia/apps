@@ -87,7 +87,7 @@ const NAV_ITEMS: {
     emoji: '🎮',
     title: 'Mapa mut: practica i aprèn',
     shortTitle: '4. Mapa mut: practica i aprèn',
-    desc: '4 jocs súper divertits (col·loca, endevina, arrossega etiquetes i províncies), 3 nivells, pantalla completa i mapa A4 per imprimir!',
+    desc: '4 jocs superdivertits (col·loca, endevina, arrossega etiquetes i províncies), 3 nivells, pantalla completa i mapa A4 per imprimir!',
     bgActive: 'bg-amber-400 text-slate-950 border-amber-700',
     cardBorder: 'border-amber-400 hover:border-amber-500',
     cardBg: 'from-amber-50 to-yellow-50',
@@ -171,7 +171,7 @@ export function App() {
 
   const explorerRank =
     discoveredCodis.length >= 35
-      ? '👑 Súper Mestre/a de Catalunya!'
+      ? '👑 Supermestre/a de Catalunya!'
       : discoveredCodis.length >= 15
       ? '🦅 Aventurer/a dels Paisatges!'
       : '🐣 Petit/a Explorador/a';
