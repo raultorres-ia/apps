@@ -226,7 +226,7 @@
   dialog.ample { width: min(900px, calc(100vw - 24px)); }
   .dlg-cap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 24px 6px; }
   .dlg-cap h2 { margin: 0; font-size: 1.3rem; letter-spacing: -.01em; }
-  .tancar { border: 0; background: var(--bg); width: 38px; height: 38px; border-radius: 50%; font-size: 1.2rem; flex: none; }
+  .tancar { border: 0; background: var(--bg); width: 44px; height: 44px; border-radius: 50%; font-size: 1.2rem; flex: none; }
   .tancar:hover { background: var(--accent-soft); }
   .dlg-cos { padding: 10px 24px 24px; }
 
@@ -268,7 +268,9 @@
   .previsualitzacio iframe { width: 100%; height: min(60vh, 520px); border: 0; border-radius: 14px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
   .previsualitzacio p { font-size: .8rem; color: var(--muted); margin: 6px 2px 0; }
   .camp-enllac { display: flex; gap: 8px; }
-  .camp-enllac input { flex: 1; border: 0; border-radius: 12px; padding: 11px 13px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
+  /* min-width: 0 perquè el camp s'encongeixi i el botó hi càpiga en un mòbil de 390 px */
+  dialog .btn { min-height: 44px; }
+  .camp-enllac input { flex: 1; min-width: 0; border: 0; border-radius: 12px; padding: 11px 13px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
 
   /* Codi QR */
   .qr-caixa { display: grid; place-items: center; background: var(--bg); border-radius: 18px; padding: 18px; }
@@ -400,7 +402,7 @@
     <p class="ajuda" id="avisEnllac" style="margin:0 0 8px;color:var(--muted);font-size:.82rem"></p>
     <div class="camp-enllac">
       <input type="text" id="enllacCompartir" readonly aria-label="Enllaç per compartir">
-      <button class="btn" type="button" id="btnCopiaEnllac">Copiar</button>
+      <button class="btn" type="button" id="btnCopiaEnllac">Copia</button>
     </div>
   </div>
 </dialog>
@@ -778,7 +780,7 @@
     const dlg = $('#dlgDetall'); dlg.dataset.id = a.id;
     const blocPrompt = a.prompt ? el('div', { class: 'bloc-prompt' },
       el('div', { class: 'cap' }, el('strong', {}, '💬 Prompt inicial'),
-        el('button', { class: 'btn suau petit', type: 'button', onclick: () => copia(a.prompt, 'Prompt copiat 📋') }, 'Copiar')),
+        el('button', { class: 'btn suau petit', type: 'button', onclick: () => copia(a.prompt, 'Prompt copiat 📋') }, 'Copia')),
       el('pre', {}, a.prompt)) : null;
 
     posa($('#detallCos'),
@@ -790,7 +792,7 @@
       el('p', { class: 'autor', style: 'margin:12px 0 0' }, 'Compartida per ', a.autor ? el('strong', {}, a.autor) : 'una persona anònima', a.data ? ' · ' + dataCurta(a.data) : ''),
       el('div', { class: 'fila-accions' },
         el('a', { class: 'btn', href: a.url, target: '_blank', rel: 'noopener noreferrer' }, '🚀 Obrir l\'app'),
-        el('button', { class: 'btn suau', type: 'button', onclick: () => copia(a.url, 'Enllaç copiat 📋') }, '🔗 Copiar l\'enllaç'),
+        el('button', { class: 'btn suau', type: 'button', onclick: () => copia(a.url, 'Enllaç copiat 📋') }, '🔗 Copia l\'enllaç'),
         botoCor(a)),
       blocPrompt
     );
