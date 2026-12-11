@@ -217,13 +217,13 @@
       },
       { id: 'mercuri', name: 'Mercuri', radius: 2, orbitRadius: 28, realDistance: '58 milions de km', orbitSpeed: 0.03, color: 0xa5a5a5,
         facts: ['És el planeta més proper al Sol.', 'És petit i rocós.'],
-        data: ['Tipus: Planeta rocós','Lluna: 0'],
+        data: ['Tipus: Planeta rocós','Llunes: 0'],
         curiosity: 'El seu any dura uns 88 dies terrestres.',
         challenge: { q: 'Quin és el planeta més proper al Sol?', options: ['Mercuri','Mart','Neptú'], correct: 'Mercuri' }
       },
       { id: 'venus', name: 'Venus', radius: 3, orbitRadius: 40, realDistance: '108 milions de km', orbitSpeed: 0.024, color: 0xe1b16a,
         facts: ['És molt calent per la seva atmosfera.', 'És de mida semblant a la Terra.'],
-        data: ['Tipus: Planeta rocós','Lluna: 0'],
+        data: ['Tipus: Planeta rocós','Llunes: 0'],
         curiosity: 'Gira molt lentament sobre si mateix.',
         challenge: { q: 'Quin planeta té una mida semblant a la Terra?', options: ['Venus','Urà','Júpiter'], correct: 'Venus' }
       },
@@ -414,8 +414,11 @@
       const t = (p.data||[]).find(d => d.toLowerCase().startsWith('tipus:'));
       return t ? t.split(':')[1].trim() : 'Planeta';
     }
+    // Nom amb article per a les preguntes (els planetes sense article es queden igual)
+    const AMB_ARTICLE = { sol: 'el Sol', terra: 'la Terra', lluna: 'la Lluna' };
+    function nomAmbArticle(p){ return AMB_ARTICLE[p.id] || p.name; }
     function parseMoons(p){
-      const m = (p.data||[]).find(d => d.toLowerCase().includes('lluna'));
+      const m = (p.data||[]).find(d => d.toLowerCase().includes('llun'));
       if (!m) return null;
       const num = m.match(/\d+/);
       return num ? parseInt(num[0],10) : null; // si diu "Moltes Llunes" retorna null
@@ -430,11 +433,11 @@
       if (n === 0) {
         opts.add('Cap');
         distractors.forEach(x=>opts.add(String(x)));
-        return { q: `Quantes llunes té ${p.name}?`, options: shuffle([...opts]).slice(0,4), correct: 'Cap' };
+        return { q: `Quantes llunes té ${nomAmbArticle(p)}?`, options: shuffle([...opts]).slice(0,4), correct: 'Cap' };
       } else {
         opts.add(String(n));
         distractors.forEach(x=>opts.add(String(x)));
-        return { q: `Quantes llunes té ${p.name}?`, options: shuffle([...opts]).slice(0,4), correct: String(n) };
+        return { q: `Quantes llunes té ${nomAmbArticle(p)}?`, options: shuffle([...opts]).slice(0,4), correct: String(n) };
       }
     }
     function typeQuestion(p){
@@ -443,7 +446,7 @@
       const pool = new Set(ALL_TYPES);
       pool.add(t);
       const options = shuffle([...pool]).slice(0,4);
-      return { q: `Quin tipus de cos és ${p.name}?`, options, correct: t };
+      return { q: `Quin tipus de cos és ${nomAmbArticle(p)}?`, options, correct: t };
     }
     function generateQuestionsForPlanet(p){
       const qs = [];
