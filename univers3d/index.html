@@ -41,7 +41,8 @@
     h1 { margin: 0; font-size: 1.1rem; color: var(--accent-color); }
     .header-controls { display: flex; gap: var(--spacing-sm); }
 
-    #app-container { position: relative; width: 100%; height: 100%; }
+    /* overflow: el panell lateral amagat (translateX 100%) no ha d'eixamplar la pàgina */
+    #app-container { position: relative; width: 100%; height: 100%; overflow: hidden; }
     #visualization-area { width: 100%; height: 100%; cursor: grab; }
     #visualization-area:active { cursor: grabbing; }
     canvas { display: block; width: 100%; height: 100%; }
@@ -417,6 +418,12 @@
     // Nom amb article per a les preguntes (els planetes sense article es queden igual)
     const AMB_ARTICLE = { sol: 'el Sol', terra: 'la Terra', lluna: 'la Lluna' };
     function nomAmbArticle(p){ return AMB_ARTICLE[p.id] || p.name; }
+    // «del Sol», «de la Terra», «d'Urà», «de Mart»
+    function deNom(p){
+      const n = nomAmbArticle(p);
+      if (n.startsWith('el ')) return 'del ' + n.slice(3);
+      return /^[aeiouàèéíòóúh]/i.test(n) ? `d'${n}` : `de ${n}`;
+    }
     function parseMoons(p){
       const m = (p.data||[]).find(d => d.toLowerCase().includes('llun'));
       if (!m) return null;
@@ -429,7 +436,8 @@
     function moonsQuestion(p){
       const n = parseMoons(p); if (n === null) return null;
       const opts = new Set();
-      const distractors = [Math.max(0,n-1), n+1, n+2];
+      // amb 0 llunes la resposta és «Cap»: cap distractor pot ser 0
+      const distractors = n === 0 ? [1, 2, 3] : [n-1, n+1, n+2];
       if (n === 0) {
         opts.add('Cap');
         distractors.forEach(x=>opts.add(String(x)));
@@ -470,7 +478,7 @@
       const { questions, index, correctCount, planetName } = quizState;
       const total = questions.length;
       const item = questions[index];
-      document.getElementById('challenge-title').textContent = `Repte de ${planetName}`;
+      document.getElementById('challenge-title').textContent = `Repte ${planetName}`;
       progress.textContent = `Pregunta ${index+1}/${total}`;
       qEl.textContent = item.q;
       fb.textContent = '';
@@ -493,7 +501,7 @@
 
     function openChallenge(p){
       const planet = p || SOLAR_SYSTEM[0];
-      quizState = { questions: generateQuestionsForPlanet(planet), index: 0, correctCount: 0, planetName: planet.name, finished: false, planetRef: planet };
+      quizState = { questions: generateQuestionsForPlanet(planet), index: 0, correctCount: 0, planetName: deNom(planet), finished: false, planetRef: planet };
       document.getElementById('next-question').textContent = 'Següent';
       renderQuestion();
     }
