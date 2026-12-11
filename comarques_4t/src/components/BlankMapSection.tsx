@@ -518,7 +518,7 @@ export const BlankMapSection: React.FC<BlankMapSectionProps> = ({
                 },
                 {
                   id: 'dificil',
-                  label: '🏆 Difícil (Totes 43, sense pistes!)',
+                  label: '🏆 Difícil (Les 43, sense pistes!)',
                 },
               ] as { id: DifficultyLevel; label: string }[]
             ).map(lvl => (

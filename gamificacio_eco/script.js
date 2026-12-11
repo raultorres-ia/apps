@@ -230,7 +230,7 @@ function actualitzarUI() {
     if (restants <= 10) {
       elMissatgeAnims.textContent = "Esteu molt a prop de la recompensa cooperativa!";
     } else {
-      elMissatgeAnims.textContent = `Encara us queden ${restants} punts per arribar a l'objectiu, ànims!`;
+      elMissatgeAnims.textContent = `Encara us queden ${restants} punts per arribar a l'objectiu. Ànims!`;
     }
   }
 }

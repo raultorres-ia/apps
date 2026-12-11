@@ -14,7 +14,7 @@
     { min: 50, name: 'Explorador/a', emoji: '🥈' },
     { min: 120, name: 'Navegant', emoji: '🥇' },
     { min: 220, name: 'Cartògraf/a', emoji: '🏆' },
-    { min: 350, name: 'Capità/na Estel·lar', emoji: '👑' }
+    { min: 350, name: 'Capità/ana estel·lar', emoji: '👑' }
   ];
 
   const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];

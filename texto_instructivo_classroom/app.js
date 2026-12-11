@@ -618,8 +618,8 @@
   function pintarFin() {
     $('#t-fin').textContent = '¡Enhorabuena!';
     $('#finMensaje').textContent = E.sinConfirmar
-      ? '📬 Tu texto se ha enviado. Si tu maestro te dice que no le ha llegado, descárgalo y entrégalo en Classroom.'
-      : '📬 Tu texto instructivo ha llegado a tu maestro. ¡Buen trabajo!';
+      ? '📬 Tu texto se ha enviado. Si tu maestra o tu maestro te dice que no le ha llegado, descárgalo y entrégalo en Classroom.'
+      : '📬 Tu texto instructivo ha llegado a tu maestra o tu maestro. ¡Buen trabajo!';
     const ul = $('#finMedallas');
     ul.textContent = '';
     const m = [];

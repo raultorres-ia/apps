@@ -320,7 +320,7 @@
   </button>
   <div class="barra-dreta">
     <span id="estat" class="estat"></span>
-    <button class="btn suau petit" id="btnCompartir" type="button">🔗 Compartir</button>
+    <button class="btn suau petit" id="btnCompartir" type="button">🔗 Comparteix</button>
   </div>
 </header>
 
@@ -359,7 +359,7 @@
         <div class="emojis" id="fEmojis" role="group" aria-label="Icona de l'app"></div>
       </div>
       <div class="camp">
-        <label for="fPrompt">Prompt inicial <span class="ajuda">(opcional, però ajuda molt els companys)</span></label>
+        <label for="fPrompt">Prompt inicial <span class="ajuda">(opcional, però ajuda molt la resta del grup)</span></label>
         <textarea id="fPrompt" maxlength="2000" placeholder="Enganxa el primer prompt que vas fer servir"></textarea>
       </div>
       <div class="camp">
@@ -369,7 +369,7 @@
       <p class="error" id="fError" role="alert"></p>
       <div class="accions">
         <button class="btn suau" type="button" data-tanca>Cancel·lar</button>
-        <button class="btn" type="submit" id="fEnvia">Publicar al mur</button>
+        <button class="btn" type="submit" id="fEnvia">Publica al mur</button>
       </div>
     </form>
   </div>
@@ -391,11 +391,11 @@
     <button class="tancar" type="button" data-tanca aria-label="Tancar">✕</button>
   </div>
   <div class="dlg-cos">
-    <p style="margin-top:0;color:var(--muted)">Projecta el codi QR a la formació: els mestres l'escanegen amb el mòbil, veuen el mur i hi poden afegir la seva app.</p>
+    <p style="margin-top:0;color:var(--muted)">Projecta el codi QR a la formació: el professorat l'escaneja amb el mòbil, veuen el mur i hi poden afegir la seva app.</p>
     <div class="qr-caixa"><div id="qr" class="qr" role="img" aria-label="Codi QR de l'enllaç del mur"></div></div>
     <div class="fila-accions" style="justify-content:center;margin:12px 0 16px">
-      <button class="btn" type="button" id="btnQrGran">🖥️ Projectar en gran</button>
-      <button class="btn suau" type="button" id="btnQrDesa">⬇️ Desar el QR</button>
+      <button class="btn" type="button" id="btnQrGran">🖥️ Projecta en gran</button>
+      <button class="btn suau" type="button" id="btnQrDesa">⬇️ Desa el QR</button>
     </div>
     <p class="ajuda" id="avisEnllac" style="margin:0 0 8px;color:var(--muted);font-size:.82rem"></p>
     <div class="camp-enllac">
@@ -847,7 +847,7 @@
     } catch (e) {
       err.textContent = (e && e.message) || 'No s\'ha pogut publicar. Torna-ho a provar.';
     } finally {
-      boto.disabled = false; boto.textContent = 'Publicar al mur';
+      boto.disabled = false; boto.textContent = 'Publica al mur';
     }
   }
 
@@ -907,7 +907,7 @@
     const col = colActual();
     const a = document.createElement('a'); a.href = png; a.download = 'QR-' + (col ? col.id : 'mur-apps') + '.png';
     document.body.append(a); a.click(); a.remove();
-    avisa('Si no s\'ha descarregat, fes clic dret sobre el QR › Desa la imatge.');
+    avisa('Si no s\'ha descarregat, fes clic amb el botó dret sobre el QR › Desa la imatge.');
   }
 
   /* ---------- Inici ---------- */

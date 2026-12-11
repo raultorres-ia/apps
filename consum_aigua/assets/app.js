@@ -2,8 +2,8 @@
 const ACTIVITATS = [
   { id: 'dutxa', nom: 'Dutxa', consum: 70 },
   { id: 'bany', nom: 'Bany', consum: 300 },
-  { id: 'rentar-mans', nom: 'Rentar mans', consum: 2 },
-  { id: 'rentar-dents', nom: 'Rentar dents', consum: 2 },
+  { id: 'rentar-mans', nom: 'Rentar-se les mans', consum: 2 },
+  { id: 'rentar-dents', nom: 'Rentar-se les dents', consum: 2 },
   { id: 'diposit-wc', nom: 'Dipòsit WC', consum: 4 },
   { id: 'rentadora', nom: 'Rentadora', consum: 90 },
   { id: 'rentaplats', nom: 'Rentaplats', consum: 30 },

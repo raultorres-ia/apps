@@ -172,7 +172,7 @@ function checkSum(){
     return;
   }
   const ok = val === (a+b);
-  setFeedback('#sumes-feedback', ok ? 'Genial! 🎉' : `Revisa les columnes i les portes.`, ok);
+  setFeedback('#sumes-feedback', ok ? 'Genial! 🎉' : `Revisa les columnes i les que portes.`, ok);
   updateScore(ok);
 }
 

@@ -2,12 +2,12 @@ Escape Room: Missió TERRA VIVA 🌍
 
 Benvinguts a Missió TERRA VIVA, un escape room digital educatiu dissenyat per a conscienciar sobre el canvi climàtic i la importància de les nostres accions per a un futur sostenible.
 
-En aquesta experiència interactiva, els jugadors reben un missatge urgent de GAIA, una intel·ligència artificial del futur. El seu món està a punt del col·lapse i l'única esperança és que els jugadors activin el protocol d'emergència "TERRA VIVA". Per fer-ho, disposen de 30 minuts per resoldre quatre enigmes i obtenir la contrasenya final que pot canviar el destí del planeta.
+En aquesta experiència interactiva, els jugadors reben un missatge urgent de GAIA, una intel·ligència artificial del futur. El seu món està a punt del col·lapse i l'única esperança és que els jugadors activin el protocol d'emergència "TERRA VIVA". Per fer-ho, disposen de 15 minuts per resoldre quatre enigmes i obtenir la contrasenya final que pot canviar el destí del planeta.
 
 🚀 Característiques Principals
 Narrativa Immersiva: Una història de ciència-ficció que connecta les accions del present amb les conseqüències futures.
 
-- Temporitzador: Un compte enrere de 30 minuts que afegeix emoció i urgència a la missió.
+- Temporitzador: Un compte enrere de 15 minuts que afegeix emoció i urgència a la missió.
 
 - Multilingüe: L'aplicació està disponible en Català, Castellà i Anglès.
 
