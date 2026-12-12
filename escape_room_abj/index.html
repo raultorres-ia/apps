@@ -129,6 +129,20 @@
             background: linear-gradient(to bottom, #87CEEB 0%, #4682B4 100%);
         }
         #message-modal-button { min-height: 44px; }
+        /* Mòbil i tauleta: els botons d'idioma i so no tapen el títol, el rellotge no tapa els títols dels reptes
+           i les instruccions del repte 4 es veuen senceres (sota el joc en lloc de damunt). */
+        @media (max-width: 1199px) {
+            #header-controls { position: static; justify-content: center; margin-bottom: 0.5rem; }
+        }
+        @media (max-width: 1339px) {
+            #enigma-modal-container .enigma-modal { padding-top: 5rem; }
+        }
+        @media (max-width: 639px) {
+            #lives-container { flex-shrink: 0; }
+            #lives-container .heart { font-size: 1.5rem; }
+            #polar-rescue-game #startGameModal { position: static; margin-top: 0.75rem; padding: 0; background: none; }
+            #startGameModal > div { padding: 1.25rem; }
+        }
     </style>
 </head>
 <body class="p-4">
@@ -147,7 +161,7 @@
 
     <div id="main-view" class="hidden">
         <header class="text-center mb-6 md:mb-8 relative">
-            <div class="absolute top-0 right-0 p-2 flex items-center space-x-2">
+            <div id="header-controls" class="absolute top-0 right-0 p-2 flex items-center space-x-2">
                 <div class="flex space-x-1 glass-effect rounded-lg p-1">
                     <button onclick="setLanguage('ca'); playSound('click');" class="lang-btn ca p-2 text-xs font-bold rounded-md transition-colors">CAT</button>
                     <button onclick="setLanguage('es'); playSound('click');" class="lang-btn es p-2 text-xs font-bold rounded-md transition-colors">CAST</button>
@@ -289,7 +303,7 @@
                 enigma2_help_button: "AJUDA (1 sol ús)",
                 enigma3_modal_title: "ENIGMA 3: RECICLATGE",
                 enigma3_modal_desc: "Arrossega cada objecte sobre la seva parella per veure el resultat del reciclatge.",
-                enigma3_lives_info: "Tens 3 vides. Si falles 3 cops, perdràs 5 minuts!",
+                enigma3_lives_info: "Teniu 3 vides. Si falleu 3 cops, perdreu 5 minuts!",
                 lives_lost_title: "Vida perduda!",
                 lives_lost_msg: "Heu perdut una vida. Aneu amb compte!",
                 reset_penalty_title: "Totes les vides perdudes!",
@@ -297,8 +311,8 @@
                 enigma4_modal_title: "ENIGMA 4: RESCAT POLAR",
                 enigma4_instructions_title: "Instruccions",
                 enigma4_instructions_1: "🧊 L'objectiu és ajudar l'os a saltar sobre <strong>50 plataformes</strong> de gel per posar-lo fora de perill.",
-                enigma4_instructions_2: "🚀 Fes clic o prem la <strong>barra espaiadora</strong> per saltar. Pots fer un <strong>doble salt</strong> a l'aire!",
-                enigma4_instructions_3: "💧 Compte! Tens <strong>3 vides</strong>. Cada vegada que caus a l'aigua, en perds una.",
+                enigma4_instructions_2: "🚀 Feu clic o premeu la <strong>barra espaiadora</strong> per saltar. Podeu fer un <strong>doble salt</strong> a l'aire!",
+                enigma4_instructions_3: "💧 Compte! Teniu <strong>3 vides</strong>. Cada vegada que caieu a l'aigua, en perdeu una.",
                 enigma4_start_button: "Començar joc",
                 enigma4_end_title_lose: "Oh no! L'os ha caigut...",
                 enigma4_end_score_lose: "Puntuació final:",
@@ -359,7 +373,7 @@
                 enigma2_help_button: "AYUDA (1 solo uso)",
                 enigma3_modal_title: "ENIGMA 3: RECICLAJE",
                 enigma3_modal_desc: "Arrastra cada objeto sobre su pareja para ver el resultado del reciclaje.",
-                enigma3_lives_info: "Tienes 3 vidas. Si fallas 3 veces, ¡perderás 5 minutos!",
+                enigma3_lives_info: "Tenéis 3 vidas. Si falláis 3 veces, ¡perderéis 5 minutos!",
                 lives_lost_title: "¡Vida perdida!",
                 lives_lost_msg: "Habéis perdido una vida. ¡Tened cuidado!",
                 reset_penalty_title: "¡Todas las vidas perdidas!",
@@ -367,8 +381,8 @@
                 enigma4_modal_title: "ENIGMA 4: RESCATE POLAR",
                 enigma4_instructions_title: "Instrucciones",
                 enigma4_instructions_1: "🧊 El objetivo es ayudar al oso a saltar sobre <strong>50 plataformas</strong> de hielo para ponerlo a salvo.",
-                enigma4_instructions_2: "🚀 Haz clic o pulsa la <strong>barra espaciadora</strong> para saltar. ¡Puedes hacer un <strong>doble salto</strong> en el aire!",
-                enigma4_instructions_3: "💧 ¡Cuidado! Tienes <strong>3 vidas</strong>. Cada vez que caes al agua, pierdes una.",
+                enigma4_instructions_2: "🚀 Haced clic o pulsad la <strong>barra espaciadora</strong> para saltar. ¡Podéis hacer un <strong>doble salto</strong> en el aire!",
+                enigma4_instructions_3: "💧 ¡Cuidado! Tenéis <strong>3 vidas</strong>. Cada vez que caigáis al agua, perdéis una.",
                 enigma4_start_button: "Empezar juego",
                 enigma4_end_title_lose: "¡Oh no! El oso se ha caído...",
                 enigma4_end_score_lose: "Puntuación final:",
@@ -1019,30 +1033,61 @@
                         [itemsToPlace[i], itemsToPlace[j]] = [itemsToPlace[j], itemsToPlace[i]];
                     }
                     
-                    itemsToPlace.forEach(itemId => {
+                    // Mida dels dibuixos: la més gran (fins a 100 px) que permet una graella on hi caben tots.
+                    // Així, en pantalles estretes els dibuixos es fan més petits i sempre hi ha lloc.
+                    const areaW = Math.max(playArea.clientWidth, 0);
+                    const areaH = Math.max(playArea.clientHeight, 0);
+                    const n = itemsToPlace.length;
+                    let cols = 1, cell = 0;
+                    for (let c = 1; c <= n; c++) {
+                        const s = Math.min(areaW / c, areaH / Math.ceil(n / c));
+                        if (s > cell) { cell = s; cols = c; }
+                    }
+                    const itemSize = Math.max(Math.min(100, Math.floor(cell)), 1);
+
+                    // Primer, a l'atzar sense trepitjar-se, amb un màxim d'intents (abans no tenia límit i es penjava al mòbil).
+                    const freeW = Math.max(areaW - itemSize, 0);
+                    const freeH = Math.max(areaH - itemSize, 0);
+                    for (const itemId of itemsToPlace) {
+                        let pos = null;
+                        for (let t = 0; t < 300 && !pos; t++) {
+                            const cand = { left: Math.random() * freeW, top: Math.random() * freeH };
+                            const overlaps = placedItems.some(p => Math.abs(p.left - cand.left) < itemSize && Math.abs(p.top - cand.top) < itemSize);
+                            if (!overlaps) pos = cand;
+                        }
+                        if (!pos) { placedItems = []; break; }
+                        placedItems.push(pos);
+                    }
+
+                    // Pla B: si no hi han cabut tots, es reparteixen en la graella (caselles barrejades).
+                    if (placedItems.length < n) {
+                        const rows = Math.ceil(n / cols);
+                        const cellW = areaW / cols, cellH = areaH / rows;
+                        const cells = [];
+                        for (let i = 0; i < cols * rows; i++) cells.push(i);
+                        for (let i = cells.length - 1; i > 0; i--) {
+                            const j = Math.floor(Math.random() * (i + 1));
+                            [cells[i], cells[j]] = [cells[j], cells[i]];
+                        }
+                        placedItems = cells.slice(0, n).map(i => ({
+                            left: (i % cols) * cellW + Math.max(cellW - itemSize, 0) / 2,
+                            top: Math.floor(i / cols) * cellH + Math.max(cellH - itemSize, 0) / 2
+                        }));
+                    }
+
+                    itemsToPlace.forEach((itemId, idx) => {
                         const itemEl = document.createElement('img');
                         itemEl.id = itemId;
                         itemEl.src = `https://raultorres-ia.github.io/apps/escape_room_abj/${itemId}.png`;
                         itemEl.className = 'drag-item';
                         itemEl.draggable = true;
-                        
-                        const itemSize = 100;
-                        let pos;
-                        let overlaps;
-                        do {
-                           pos = {
-                                left: Math.random() * (playArea.clientWidth - itemSize),
-                                top: Math.random() * (playArea.clientHeight - itemSize)
-                            };
-                            overlaps = placedItems.some(p => {
-                                return Math.abs(p.left - pos.left) < itemSize && Math.abs(p.top - pos.top) < itemSize;
-                            });
-                        } while(overlaps);
 
-                        placedItems.push(pos);
+                        const pos = placedItems[idx];
+                        itemEl.style.width = `${itemSize}px`;
+                        itemEl.style.height = `${itemSize}px`;
                         itemEl.style.left = `${pos.left}px`;
                         itemEl.style.top = `${pos.top}px`;
-                        
+
                         playArea.appendChild(itemEl);
 
                         itemEl.addEventListener('dragstart', (e) => {
