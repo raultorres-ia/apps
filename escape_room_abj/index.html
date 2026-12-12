@@ -129,6 +129,16 @@
             background: linear-gradient(to bottom, #87CEEB 0%, #4682B4 100%);
         }
         #message-modal-button { min-height: 44px; }
+        /* Els avisos sempre caben a la pantalla: el text es desplaça i el botó queda sempre a la vista. */
+        #message-modal-content { max-height: 100%; display: flex; flex-direction: column; }
+        #message-modal-title, #message-modal-button { flex-shrink: 0; }
+        #message-modal-button { align-self: center; }
+        #message-modal-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+        @media (max-height: 700px) {
+            #message-modal-content { padding: 1.25rem; }
+            #message-modal-title { font-size: 1.5rem; margin-bottom: 0.5rem; }
+            #message-modal-body { margin-bottom: 1rem; }
+        }
         /* Mòbil i tauleta: els botons d'idioma i so no tapen el títol, el rellotge no tapa els títols dels reptes
            i les instruccions del repte 4 es veuen senceres (sota el joc en lloc de damunt). */
         @media (max-width: 1199px) {
@@ -297,12 +307,12 @@
                 key_digit_text: "xifra de la clau:",
                 first_key_digit_text: "Primera", second_key_digit_text: "Segona", third_key_digit_text: "Tercera", fourth_key_digit_text: "Quarta",
                 enigma1_modal_title: "ENIGMA 1: ENERGIA NETA",
-                enigma1_modal_desc: "Fes clic al molí per generar energia. Mantén la línia dins la franja blava durant 60 segons!",
+                enigma1_modal_desc: "Feu clic al molí per generar energia. Manteniu la línia dins la franja blava durant 60 segons!",
                 enigma2_modal_title: "ENIGMA 2: RESTAURA L'ECOSISTEMA",
                 enigma2_modal_desc: "Ordena les peces per reconstruir la imatge del bosc.",
                 enigma2_help_button: "AJUDA (1 sol ús)",
                 enigma3_modal_title: "ENIGMA 3: RECICLATGE",
-                enigma3_modal_desc: "Arrossega cada objecte sobre la seva parella per veure el resultat del reciclatge.",
+                enigma3_modal_desc: "Arrossegueu cada objecte sobre la seva parella per veure el resultat del reciclatge.",
                 enigma3_lives_info: "Teniu 3 vides. Si falleu 3 cops, perdreu 5 minuts!",
                 lives_lost_title: "Vida perduda!",
                 lives_lost_msg: "Heu perdut una vida. Aneu amb compte!",
@@ -318,6 +328,7 @@
                 enigma4_end_score_lose: "Puntuació final:",
                 enigma4_fact_title: "Sabies que...?",
                 enigma4_restart_button: "Torna a jugar",
+                enigma4_score_label: "Puntuació:", enigma4_lives_label: "Vides:", enigma4_objective_label: "Objectiu:",
                 enigma4_facts: [
                     "L'Àrtic s'està escalfant aproximadament quatre vegades més ràpid que la resta del planeta.",
                     "La pèrdua de gel marí a l'Àrtic afecta els patrons climàtics globals, provocant fenòmens meteorològics més extrems.",
@@ -367,12 +378,12 @@
                 key_digit_text: "cifra de la clave:",
                 first_key_digit_text: "Primera", second_key_digit_text: "Segunda", third_key_digit_text: "Tercera", fourth_key_digit_text: "Cuarta",
                 enigma1_modal_title: "ENIGMA 1: ENERGÍA LIMPIA",
-                enigma1_modal_desc: "Haz clic en el molino para generar energía. ¡Mantén la línea dentro de la franja azul durante 60 segundos!",
+                enigma1_modal_desc: "Haced clic en el molino para generar energía. ¡Mantened la línea dentro de la franja azul durante 60 segundos!",
                 enigma2_modal_title: "ENIGMA 2: RESTAURA EL ECOSISTEMA",
                 enigma2_modal_desc: "Ordena las piezas para reconstruir la imagen del bosque.",
                 enigma2_help_button: "AYUDA (1 solo uso)",
                 enigma3_modal_title: "ENIGMA 3: RECICLAJE",
-                enigma3_modal_desc: "Arrastra cada objeto sobre su pareja para ver el resultado del reciclaje.",
+                enigma3_modal_desc: "Arrastrad cada objeto sobre su pareja para ver el resultado del reciclaje.",
                 enigma3_lives_info: "Tenéis 3 vidas. Si falláis 3 veces, ¡perderéis 5 minutos!",
                 lives_lost_title: "¡Vida perdida!",
                 lives_lost_msg: "Habéis perdido una vida. ¡Tened cuidado!",
@@ -388,6 +399,7 @@
                 enigma4_end_score_lose: "Puntuación final:",
                 enigma4_fact_title: "¿Sabías que...?",
                 enigma4_restart_button: "Volver a jugar",
+                enigma4_score_label: "Puntuación:", enigma4_lives_label: "Vidas:", enigma4_objective_label: "Objetivo:",
                 enigma4_facts: [
                     "El Ártico se está calentando aproximadamente cuatro veces más rápido que el resto del planeta.",
                     "La pérdida de hielo marino en el Ártico afecta a los patrones climáticos globales, provocando fenómenos meteorológicos más extremos.",
@@ -458,6 +470,7 @@
                 enigma4_end_score_lose: "Final Score:",
                 enigma4_fact_title: "Did you know...?",
                 enigma4_restart_button: "Play Again",
+                enigma4_score_label: "Score:", enigma4_lives_label: "Lives:", enigma4_objective_label: "Goal:",
                 enigma4_facts: [
                     "The Arctic is warming approximately four times faster than the rest of the planet.",
                     "The loss of sea ice in the Arctic affects global climate patterns, causing more extreme weather events.",
@@ -604,7 +617,7 @@
 
         function iniciarTemporitzador() {
             temporitzador = setInterval(() => {
-                tempsRestant--;
+                tempsRestant = Math.max(0, tempsRestant - 1);
                 const minuts = Math.floor(tempsRestant / 60);
                 const segons = tempsRestant % 60;
                 const tempsFormatat = `${String(minuts).padStart(2, '0')}:${String(segons).padStart(2, '0')}`;
@@ -1131,8 +1144,9 @@
                             if (lives > 0) {
                                 mostrarModal(translations[currentLanguage].lives_lost_title, `<p>${translations[currentLanguage].lives_lost_msg}</p>`, 'error', drawEnigma3);
                             } else {
-                                tempsRestant -= 5 * 60;
-                                if (tempsRestant < 0) tempsRestant = 0;
+                                tempsRestant = Math.max(0, tempsRestant - 5 * 60);
+                                lives = 3;
+                                if (tempsRestant <= 0) { document.getElementById('timer').textContent = '00:00'; finalitzarJoc(false); return; }
                                 mostrarModal(translations[currentLanguage].reset_penalty_title, `<p>${translations[currentLanguage].reset_penalty_msg}</p>`, 'failure', drawEnigma3);
                             }
                         }
@@ -1187,9 +1201,9 @@
                             </div>
                          </div>
                          <div id="infoPanel" class="text-center mt-4 text-xl flex justify-center items-center space-x-4 md:space-x-8">
-                            <p>Puntuació: <span id="score">0</span></p>
-                            <p>❤️ Vides: <span id="lives">3</span></p>
-                            <p>🎯 Objectiu: <span id="objective">50</span></p>
+                            <p>${translations[currentLanguage].enigma4_score_label} <span id="score">0</span></p>
+                            <p>❤️ ${translations[currentLanguage].enigma4_lives_label} <span id="lives">3</span></p>
+                            <p>🎯 ${translations[currentLanguage].enigma4_objective_label} <span id="objective">50</span></p>
                         </div>
                     </div>
                 </div>
