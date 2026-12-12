@@ -454,9 +454,9 @@ label select {
   flex-shrink: 0;
 }
 
-.ab-col:nth-child(1) .bead { background: #ff6b6b; } /* Unitats */
-.ab-col:nth-child(2) .bead { background: #4dabf7; } /* Desenes */
-.ab-col:nth-child(3) .bead { background: #51cf66; } /* Centenes */
+.ab-track[data-abacus-col="C"] .bead { background: #ff6b6b; } /* Centenes: vermell */
+.ab-track[data-abacus-col="D"] .bead { background: #4dabf7; } /* Desenes: blau */
+.ab-track[data-abacus-col="U"] .bead { background: #51cf66; } /* Unitats: verd */
 
 .number-input-container {
   display: flex;
