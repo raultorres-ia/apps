@@ -22,3 +22,6 @@ Aplicació web senzilla per practicar la descomposició de nombres i les sumes (
 ## Crèdits
 
 Creat per a activitats de 3r de Primària.
+
+© 2026 Raül Torres. Codi: AGPL v3. Continguts: CC BY-SA 4.0 (vegeu `LICENSE`).
+La tipografia Nunito va dins la carpeta `fonts/` (SIL Open Font License 1.1): l'aplicació no carrega res de fora.

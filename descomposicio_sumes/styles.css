@@ -1,5 +1,12 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+/* Nunito dins la carpeta (SIL OFL 1.1, fonts/OFL.txt): sense dependències externes */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('fonts/nunito-latin.woff2') format('woff2');
+}
 
 :root {
   --bg: #fdf8e1; /* Light creamy yellow */
@@ -13,7 +20,7 @@
   --border: #e0e0e0;
   --shadow: rgba(0, 0, 0, 0.1);
 
-  --font-main: 'Nunito', sans-serif;
+  --font-main: 'Nunito', system-ui, 'Segoe UI', Roboto, sans-serif;
 }
 
 * {
@@ -141,6 +148,7 @@ label select {
   background-color: #f9f9f9;
   font-family: var(--font-main);
   font-weight: 600;
+  min-height: 44px; /* objectiu tàctil */
 }
 
 .big-number {
@@ -371,6 +379,7 @@ label select {
   padding: 4px 6px;
   border: 2px dashed var(--border);
   color: var(--muted);
+  min-height: 44px; /* objectiu tàctil */
 }
 
 .sum-grid.two-digits #a-h,
@@ -408,6 +417,10 @@ label select {
   color: var(--muted);
   font-size: 14px;
   font-weight: 600;
+}
+
+.credit a {
+  color: inherit;
 }
 
 /* Àbac de descomposició */
@@ -472,8 +485,8 @@ label select {
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -485,6 +498,13 @@ label select {
 
 .input-block input {
   width: 80px; /* Adjust as needed */
+}
+
+/* Tauletes: les fletxes de 44 px i el número caben als tres blocs de descomposició */
+@media (max-width: 860px) {
+  .input-block { padding: 16px 12px; }
+  .number-input-container { gap: 4px; }
+  .input-block input { width: 72px; }
 }
 
 @media (max-width: 700px) {
