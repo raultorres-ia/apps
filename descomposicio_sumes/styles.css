@@ -494,3 +494,10 @@ label select {
   .card { padding: 16px; }
   .actions { flex-wrap: wrap; }
 }
+
+/* Mòbils molt estrets (320 px): el botó «Nou nombre» baixa de línia i l'àbac s'estreny per cabre a la targeta */
+@media (max-width: 359px) {
+  .controls { flex-wrap: wrap; }
+  .abacus { gap: 10px; padding: 12px; }
+  .ab-track { width: 64px; padding: 8px; }
+}
