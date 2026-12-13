@@ -490,7 +490,9 @@ label select {
 @media (max-width: 700px) {
   .app-header h1 { font-size: 24px; }
   .inputs-3 { grid-template-columns: 1fr; }
-  .sum-grid { font-size: 28px; }
+  .sum-grid { font-size: 28px; padding-left: 24px; } /* espai per al «+» del segon sumand dins la targeta */
+  .sum-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sum-row.op .digit, .ans-input, .carry-input { max-width: 100%; }
   .card { padding: 16px; }
   .actions { flex-wrap: wrap; }
 }

@@ -68,7 +68,8 @@ function hintDescomp(){
   const n = state.descomp.n;
   if(n==null) return;
   const c = Math.floor(n/100), d = Math.floor((n%100)/10), u = n%10;
-  setFeedback('#descomp-feedback', `Pensa en ${c} centenes, ${d} desenes i ${u} unitats.`, null);
+  const ud = (n, un, molts) => `${n} ${n===1 ? un : molts}`;
+  setFeedback('#descomp-feedback', `Pensa en ${ud(c,'centena','centenes')}, ${ud(d,'desena','desenes')} i ${ud(u,'unitat','unitats')}.`, null);
 }
 
 // SUMES
