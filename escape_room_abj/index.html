@@ -299,6 +299,7 @@
                 final_exit_button_text: "Sortir",
                 lose_title: "TEMPS ESGOTAT",
                 lose_msg: "La connexió amb el futur s'ha perdut. No heu aconseguit activar el protocol a temps... Les conseqüències seran irreversibles. El futur ha canviat, i no per a bé.",
+                restart_game_button: "Torna a començar",
                 challenge_complete_title: "REPTE SUPERAT",
                 enigma1_complete_msg: "Heu generat energia neta!",
                 enigma2_complete_msg: "Heu restaurat l'ecosistema!",
@@ -308,8 +309,8 @@
                 first_key_digit_text: "Primera", second_key_digit_text: "Segona", third_key_digit_text: "Tercera", fourth_key_digit_text: "Quarta",
                 enigma1_modal_title: "ENIGMA 1: ENERGIA NETA",
                 enigma1_modal_desc: "Feu clic al molí per generar energia. Manteniu la línia dins la franja blava durant 60 segons!",
-                enigma2_modal_title: "ENIGMA 2: RESTAURA L'ECOSISTEMA",
-                enigma2_modal_desc: "Ordena les peces per reconstruir la imatge del bosc.",
+                enigma2_modal_title: "ENIGMA 2: RESTAUREU L'ECOSISTEMA",
+                enigma2_modal_desc: "Ordeneu les peces per reconstruir la imatge del bosc.",
                 enigma2_help_button: "AJUDA (1 sol ús)",
                 enigma3_modal_title: "ENIGMA 3: RECICLATGE",
                 enigma3_modal_desc: "Arrossegueu cada objecte sobre la seva parella per veure el resultat del reciclatge.",
@@ -370,6 +371,7 @@
                 final_exit_button_text: "Salir",
                 lose_title: "TIEMPO AGOTADO",
                 lose_msg: "La conexión con el futuro se ha perdido. No habéis logrado activar el protocolo a tiempo... Las consecuencias serán irreversibles. El futuro ha cambiado, y no para bien.",
+                restart_game_button: "Volver a empezar",
                 challenge_complete_title: "RETO SUPERADO",
                 enigma1_complete_msg: "¡Habéis generado energía limpia!",
                 enigma2_complete_msg: "¡Habéis restaurado el ecosistema!",
@@ -379,8 +381,8 @@
                 first_key_digit_text: "Primera", second_key_digit_text: "Segunda", third_key_digit_text: "Tercera", fourth_key_digit_text: "Cuarta",
                 enigma1_modal_title: "ENIGMA 1: ENERGÍA LIMPIA",
                 enigma1_modal_desc: "Haced clic en el molino para generar energía. ¡Mantened la línea dentro de la franja azul durante 60 segundos!",
-                enigma2_modal_title: "ENIGMA 2: RESTAURA EL ECOSISTEMA",
-                enigma2_modal_desc: "Ordena las piezas para reconstruir la imagen del bosque.",
+                enigma2_modal_title: "ENIGMA 2: RESTAURAD EL ECOSISTEMA",
+                enigma2_modal_desc: "Ordenad las piezas para reconstruir la imagen del bosque.",
                 enigma2_help_button: "AYUDA (1 solo uso)",
                 enigma3_modal_title: "ENIGMA 3: RECICLAJE",
                 enigma3_modal_desc: "Arrastrad cada objeto sobre su pareja para ver el resultado del reciclaje.",
@@ -441,6 +443,7 @@
                 final_exit_button_text: "Exit",
                 lose_title: "TIME'S UP",
                 lose_msg: "The connection to the future has been lost. You failed to activate the protocol in time... The consequences will be irreversible. The future has changed, and not for the better.",
+                restart_game_button: "Start again",
                 challenge_complete_title: "CHALLENGE COMPLETE",
                 enigma1_complete_msg: "You have generated clean energy!",
                 enigma2_complete_msg: "You have restored the ecosystem!",
@@ -646,6 +649,7 @@
             clearInterval(temporitzador);
             if (window.enigma1GameLoop) clearInterval(window.enigma1GameLoop);
             if (enigma1ResizeHandler) window.removeEventListener('resize', enigma1ResizeHandler);
+            if (window.polarRescueLoop) cancelAnimationFrame(window.polarRescueLoop);
 
             mainView.style.display = 'none';
             enigmaModalContainer.innerHTML = '';
@@ -687,7 +691,8 @@
                 firstButton.textContent = translations[currentLanguage].final_button_text;
             } else {
                 playSound('error');
-                mostrarModal(translations[currentLanguage].lose_title, `<p>${translations[currentLanguage].lose_msg}</p>`, "failure");
+                mostrarModal(translations[currentLanguage].lose_title, `<p>${translations[currentLanguage].lose_msg}</p>`, "failure", () => location.reload());
+                document.getElementById('message-modal-button').textContent = translations[currentLanguage].restart_game_button;
             }
         }
         
@@ -702,6 +707,7 @@
         // --- LÒGICA DELS MODALS ---
         function mostrarModal(titol, missatgeHTML, tipus, callback) {
             messageModalTitle.innerHTML = titol;
+            messageModalTitle.className = 'text-3xl font-bold mb-4';
             messageModalBody.innerHTML = missatgeHTML;
             
             messageModalContent.className = 'glass-effect rounded-xl shadow-2xl p-8 max-w-sm w-full text-center border-2';
@@ -917,11 +923,24 @@
             let pieces = Array.from({length: pieceCount}, (_, i) => i);
             const solvedPieces = [...pieces];
             
-            let shufflePieces = pieces.slice(0, emptyIndex);
-            for (let i = shufflePieces.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [shufflePieces[i], shufflePieces[j]] = [shufflePieces[j], shufflePieces[i]];
-            }
+            // Barreja resoluble: amb el forat al final, el nombre d'inversions ha de ser parell (i no pot sortir ja resolt).
+            let shufflePieces;
+            do {
+                shufflePieces = pieces.slice(0, emptyIndex);
+                for (let i = shufflePieces.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [shufflePieces[i], shufflePieces[j]] = [shufflePieces[j], shufflePieces[i]];
+                }
+                let inversions = 0;
+                for (let a = 0; a < shufflePieces.length; a++) {
+                    for (let b = a + 1; b < shufflePieces.length; b++) {
+                        if (shufflePieces[a] > shufflePieces[b]) inversions++;
+                    }
+                }
+                if (inversions % 2 === 1) {
+                    [shufflePieces[0], shufflePieces[1]] = [shufflePieces[1], shufflePieces[0]];
+                }
+            } while (shufflePieces.every((v, i) => v === i));
             shufflePieces.push(emptyIndex);
             pieces = shufflePieces;
             
@@ -1406,7 +1425,7 @@
             }
 
             function gameLoop() {
-                if (isGameOver) return;
+                if (isGameOver || tempsRestant <= 0) return;
                 update();
                 drawGame();
                 window.polarRescueLoop = requestAnimationFrame(gameLoop);
