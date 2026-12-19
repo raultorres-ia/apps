@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Raül Torres" />
+  <meta name="description" content="Aventura de Nadal en 3D per a l'alumnat de primària: sumes, restes, multiplicacions, lectura i escriptura en sis missions." />
+  <title>Joc de Nadal — Aventura RPG a Vila-neu</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Skip link per a accessibilitat -->
+    <a href="#game-stage" class="skip-link">Salta directament al joc</a>
+
+    <!-- BARRA SUPERIOR / HUD -->
+    <header class="top-bar" role="banner">
+      <div class="brand-cluster">
+        <span class="brand-emblem" aria-hidden="true">★</span>
+        <div class="brand-text">
+          <h1 class="app-title">Joc de Nadal</h1>
+          <span class="app-subtitle" id="hud-zone-name">Plaça del Gran Arbre · Vila-neu</span>
+        </div>
+      </div>
+
+      <div class="hud-stats" aria-label="Estat de la partida">
+        <div class="hud-pill hud-hearts" id="hud-hearts" title="Cors d'energia" aria-label="Cors d'energia"></div>
+        <div class="hud-pill hud-stars" title="Estrelles de Nadal aconseguides">
+          <span class="hud-icon" aria-hidden="true">⭐</span>
+          <span id="hud-stars-count">0/6</span>
+        </div>
+        <div class="hud-pill hud-galets" title="Galets daurats">
+          <span class="hud-icon" aria-hidden="true">🪙</span>
+          <span id="hud-galets-count">0</span>
+        </div>
+        <button type="button" class="hud-pill hud-level-badge" id="btn-quick-level" title="Canvia el nivell de dificultat">
+          <span id="hud-level-label">Nivell 1</span>
+        </button>
+      </div>
+
+      <div class="hud-actions">
+        <button type="button" class="icon-btn" id="btn-camera-mode" title="Canvia l'angle de la càmera 3D (C)" aria-label="Canvia l'angle de la càmera 3D">
+          <span aria-hidden="true">🎥</span>
+          <span class="btn-label">Càmera 3D</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-fullscreen" title="Activa la pantalla completa o surt-ne (F)" aria-label="Pantalla completa">
+          <span id="fullscreen-icon" aria-hidden="true">⛶</span>
+          <span class="btn-label" id="fullscreen-label">Pantalla completa</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-missions" title="Llibreta de missions (M)" aria-label="Obre la llibreta de missions">
+          <span aria-hidden="true">🗺️</span>
+          <span class="btn-label">Missions</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-25-reptes" title="25 coses a fer aquest Nadal" aria-label="Obre els 25 reptes de Nadal">
+          <span aria-hidden="true">🎄</span>
+          <span class="btn-label">25 Reptes</span>
+        </button>
+        <button type="button" class="icon-btn icon-btn-dua" id="btn-dua" title="Configuració del joc" aria-label="Obre la configuració del joc">
+          <span aria-hidden="true">🎛️</span>
+          <span class="btn-label">Configuració</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-music" title="Activa o pausa la música de Nadal" aria-label="Activa o pausa la música de Nadal">
+          <span id="music-icon" aria-hidden="true">🎵</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-audio" title="Activa o silencia tots els sons" aria-label="Activa o silencia tots els sons">
+          <span id="audio-icon" aria-hidden="true">🔊</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-home" title="Torna a la portada" aria-label="Torna a la portada">
+          <span aria-hidden="true">🏠</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ÀREA PRINCIPAL DEL JOC -->
+    <main id="game-stage" class="game-stage" role="main">
+      <!-- PANTALLA 1: PORTADA DEL JOC -->
+      <section id="title-screen" class="title-screen" aria-label="Portada del Joc de Nadal">
+        <div class="title-card cover-card cover-splash">
+          <div class="cover-hero cover-hero-full">
+            <svg class="cover-art" viewBox="0 0 920 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#061224" />
+                  <stop offset="50%" stop-color="#102c4d" />
+                  <stop offset="100%" stop-color="#1e4e68" />
+                </linearGradient>
+                <linearGradient id="auroraGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#2ee59d" stop-opacity="0" />
+                  <stop offset="28%" stop-color="#38efbe" stop-opacity="0.6" />
+                  <stop offset="65%" stop-color="#5ec2ff" stop-opacity="0.48" />
+                  <stop offset="100%" stop-color="#a78bfa" stop-opacity="0" />
+                </linearGradient>
+                <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fff9d6" stop-opacity="1" />
+                  <stop offset="45%" stop-color="#ffe899" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#ffe899" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="treeHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffe066" stop-opacity="0.62" />
+                  <stop offset="100%" stop-color="#ffe066" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <rect width="920" height="380" fill="url(#skyGrad)" />
+              <path d="M0,105 Q220,30 460,85 T920,58 L920,138 Q690,165 460,122 T0,152 Z" fill="url(#auroraGrad)" />
+              <circle cx="790" cy="76" r="56" fill="url(#moonGlow)" />
+              <circle cx="790" cy="76" r="22" fill="#fffbe3" />
+              <g fill="#fffbe3" opacity="0.9">
+                <circle cx="80" cy="44" r="2.2" /><circle cx="155" cy="72" r="1.6" /><circle cx="240" cy="34" r="2.4" />
+                <circle cx="330" cy="64" r="1.6" /><circle cx="540" cy="38" r="2.1" /><circle cx="635" cy="62" r="1.7" />
+                <circle cx="710" cy="34" r="2.4" /><circle cx="865" cy="52" r="1.9" /><circle cx="420" cy="28" r="1.8" />
+                <circle cx="115" cy="115" r="1.5" /><circle cx="680" cy="112" r="1.6" /><circle cx="290" cy="108" r="1.5" />
+              </g>
+              <path d="M0,335 L110,205 L230,295 L350,192 L490,300 L640,198 L770,290 L920,210 L920,380 L0,380 Z" fill="#163b54" />
+              <path d="M0,342 Q240,285 460,308 T920,295 L920,380 L0,380 Z" fill="#dceef9" />
+              <!-- Camí marró càlid cap al Gran Arbre -->
+              <path d="M405,380 Q445,335 460,302 Q475,335 515,380 Z" fill="#78543c" />
+              <!-- Cabanes laterals -->
+              <g transform="translate(105,244)">
+                <rect x="0" y="20" width="76" height="44" rx="3" fill="#c99563" />
+                <polygon points="-10,22 38,-10 86,22" fill="#b8322c" />
+                <polygon points="8,12 38,-10 68,12" fill="#ffffff" />
+                <rect x="12" y="30" width="16" height="16" rx="2" fill="#ffe27a" />
+                <rect x="48" y="30" width="16" height="16" rx="2" fill="#ffe27a" />
+                <rect x="31" y="38" width="14" height="26" fill="#5c3618" />
+              </g>
+              <g transform="translate(730,244)">
+                <rect x="0" y="20" width="76" height="44" rx="3" fill="#d9b78a" />
+                <polygon points="-10,22 38,-10 86,22" fill="#226847" />
+                <polygon points="8,12 38,-10 68,12" fill="#ffffff" />
+                <rect x="14" y="30" width="16" height="16" rx="2" fill="#ffe27a" />
+                <rect x="46" y="30" width="16" height="16" rx="2" fill="#ffe27a" />
+                <rect x="31" y="38" width="14" height="26" fill="#5c3618" />
+              </g>
+              <!-- Gran Arbre central -->
+              <circle cx="460" cy="208" r="98" fill="url(#treeHalo)" />
+              <rect x="449" y="280" width="22" height="30" fill="#6b4226" />
+              <polygon points="460,115 398,284 522,284" fill="#17593e" />
+              <polygon points="460,108 412,235 508,235" fill="#217854" />
+              <polygon points="460,100 426,182 494,182" fill="#2b9669" />
+              <polygon points="460,100 442,136 478,136" fill="#ffffff" />
+              <circle cx="436" cy="248" r="6" fill="#f5b82e" />
+              <circle cx="484" cy="242" r="6" fill="#e63946" />
+              <circle cx="428" cy="204" r="6" fill="#48a9e6" />
+              <circle cx="488" cy="200" r="6" fill="#4ade80" />
+              <circle cx="446" cy="162" r="5.5" fill="#c084fc" />
+              <circle cx="476" cy="158" r="5.5" fill="#fb923c" />
+              <polygon points="460,72 465,87 481,87 468,96 473,111 460,102 447,111 452,96 439,87 455,87" fill="#ffe066" />
+              <g fill="#1b5e43">
+                <polygon points="46,220 18,312 74,312" />
+                <polygon points="242,240 218,314 266,314" />
+                <polygon points="675,238 651,314 699,314" />
+                <polygon points="872,220 844,312 900,312" />
+              </g>
+            </svg>
+
+            <div class="cover-hero-overlay cover-splash-overlay">
+              <div class="title-badge">Aventura RPG 3D de Nadal · 6 missions</div>
+              <h2 class="hero-heading cover-heading cover-heading-xl">Joc de Nadal</h2>
+              <p class="cover-tagline">
+                Crea el teu personatge, explora el poble nevat de Vila-neu en 3D i supera les 6 missions per il·luminar el Gran Arbre!
+              </p>
+
+              <div class="title-actions cover-splash-actions">
+                <button type="button" class="btn btn-primary btn-xl" id="btn-go-creator">
+                  <span aria-hidden="true">✨</span> Comença l'aventura
+                </button>
+                <button type="button" class="btn btn-secondary btn-lg hidden" id="btn-continue-game">
+                  <span aria-hidden="true">▶️</span> Continua la partida
+                </button>
+              </div>
+
+              <div class="cover-secondary-actions">
+                <button type="button" class="btn btn-glass btn-sm" id="btn-title-dua">
+                  <span aria-hidden="true">🎛️</span> Configuració del joc
+                </button>
+                <button type="button" class="btn btn-glass btn-sm" id="btn-title-fullscreen">
+                  <span aria-hidden="true">⛶</span> Pantalla completa
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANTALLA 2: CREA EL TEU AVATAR (ROBA, CARA, NOM...) -->
+      <section id="avatar-screen" class="title-screen hidden" aria-label="Crea el teu personatge">
+        <div class="title-card wizard-card">
+          <div class="wizard-steps" aria-label="Passos de configuració">
+            <span class="wiz-step active">1. El teu personatge</span>
+            <span class="wiz-sep" aria-hidden="true">→</span>
+            <span class="wiz-step">2. Tria el nivell</span>
+            <span class="wiz-sep" aria-hidden="true">→</span>
+            <span class="wiz-step">3. A jugar!</span>
+          </div>
+
+          <h2 class="wizard-heading">Crea el teu avatar de Nadal</h2>
+
+          <div class="creator-layout">
+            <!-- Previsualització en directe -->
+            <div class="creator-preview-box">
+              <div class="creator-stage">
+                <div id="avatar-live-preview" class="avatar-live-preview" aria-label="Vista prèvia del teu avatar"></div>
+                <div class="preview-name-tag" id="preview-name-tag">Nora</div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-random-avatar" style="margin-top:10px;">
+                🎲 Avatar sorpresa
+              </button>
+            </div>
+
+            <!-- Controls d'edició: nom, cara, cabell, roba, gorra -->
+            <div class="creator-controls">
+              <div class="creator-group">
+                <label class="creator-label" for="input-player-name">Nom del personatge (o sobrenom)</label>
+                <div class="name-row">
+                  <input type="text" id="input-player-name" class="name-input" maxlength="18" placeholder="Escriu un nom..." value="Nora" />
+                </div>
+                <div class="quick-names">
+                  <button type="button" class="chip-choice" data-qname="Nora">Nora</button>
+                  <button type="button" class="chip-choice" data-qname="Marc">Marc</button>
+                  <button type="button" class="chip-choice" data-qname="Laia">Laia</button>
+                  <button type="button" class="chip-choice" data-qname="Sam">Sam</button>
+                  <button type="button" class="chip-choice" data-qname="Nil">Nil</button>
+                  <button type="button" class="chip-choice" data-qname="Berta">Berta</button>
+                </div>
+              </div>
+
+              <div class="creator-row-2">
+                <div class="creator-group">
+                  <span class="creator-label">To de pell</span>
+                  <div class="swatch-row" id="pick-skin">
+                    <button type="button" class="swatch-btn" data-skin="#ffe0bd" style="background:#ffe0bd" aria-label="Pell clara"></button>
+                    <button type="button" class="swatch-btn" data-skin="#ffd8b5" style="background:#ffd8b5" aria-label="Pell de préssec"></button>
+                    <button type="button" class="swatch-btn" data-skin="#efc097" style="background:#efc097" aria-label="Pell daurada"></button>
+                    <button type="button" class="swatch-btn" data-skin="#c88d62" style="background:#c88d62" aria-label="Pell bruna"></button>
+                    <button type="button" class="swatch-btn" data-skin="#8d5836" style="background:#8d5836" aria-label="Pell fosca"></button>
+                  </div>
+                </div>
+
+                <div class="creator-group">
+                  <span class="creator-label">Color del cabell</span>
+                  <div class="swatch-row" id="pick-hair">
+                    <button type="button" class="swatch-btn" data-hair="#5c361c" style="background:#5c361c" aria-label="Castany"></button>
+                    <button type="button" class="swatch-btn" data-hair="#1f1815" style="background:#1f1815" aria-label="Negre"></button>
+                    <button type="button" class="swatch-btn" data-hair="#d9a13b" style="background:#d9a13b" aria-label="Ros"></button>
+                    <button type="button" class="swatch-btn" data-hair="#b84422" style="background:#b84422" aria-label="Pèl-roig"></button>
+                    <button type="button" class="swatch-btn" data-hair="#e6eef5" style="background:#e6eef5" aria-label="Blanc neu"></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="creator-row-2">
+                <div class="creator-group">
+                  <span class="creator-label">Color de l'abric</span>
+                  <div class="swatch-row" id="pick-tunic">
+                    <button type="button" class="swatch-btn" data-tunic="#23865f" style="background:#23865f" aria-label="Verd bosc"></button>
+                    <button type="button" class="swatch-btn" data-tunic="#c9343c" style="background:#c9343c" aria-label="Vermell Nadal"></button>
+                    <button type="button" class="swatch-btn" data-tunic="#2677b8" style="background:#2677b8" aria-label="Blau estrella"></button>
+                    <button type="button" class="swatch-btn" data-tunic="#7c4dff" style="background:#7c4dff" aria-label="Lila màgic"></button>
+                    <button type="button" class="swatch-btn" data-tunic="#d96b1f" style="background:#d96b1f" aria-label="Taronja hivern"></button>
+                    <button type="button" class="swatch-btn" data-tunic="#148f85" style="background:#148f85" aria-label="Turquesa"></button>
+                  </div>
+                </div>
+
+                <div class="creator-group">
+                  <span class="creator-label">Color de la bufanda</span>
+                  <div class="swatch-row" id="pick-scarf">
+                    <button type="button" class="swatch-btn" data-scarf="#d9383a" style="background:#d9383a" aria-label="Vermella"></button>
+                    <button type="button" class="swatch-btn" data-scarf="#f5b82e" style="background:#f5b82e" aria-label="Daurada"></button>
+                    <button type="button" class="swatch-btn" data-scarf="#ffffff" style="background:#ffffff" aria-label="Blanca"></button>
+                    <button type="button" class="swatch-btn" data-scarf="#38d9c0" style="background:#38d9c0" aria-label="Turquesa"></button>
+                    <button type="button" class="swatch-btn" data-scarf="#23865f" style="background:#23865f" aria-label="Verda"></button>
+                    <button type="button" class="swatch-btn" data-scarf="#f472b6" style="background:#f472b6" aria-label="Rosa"></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="creator-group">
+                <span class="creator-label">Estil de gorra</span>
+                <div class="pill-choice-row" id="pick-hatstyle">
+                  <button type="button" class="chip-choice" data-hatstyle="aventura">🧝 Gorra d'aventura</button>
+                  <button type="button" class="chip-choice" data-hatstyle="barretina">🔴 Barretina catalana</button>
+                  <button type="button" class="chip-choice" data-hatstyle="nadal">🎅 Gorra de Nadal</button>
+                </div>
+              </div>
+
+              <div class="creator-group">
+                <span class="creator-label">Cara i detalls</span>
+                <div class="pill-choice-row">
+                  <button type="button" class="chip-choice" data-expr="happy">😊 Alegre</button>
+                  <button type="button" class="chip-choice" data-expr="wink">😉 Picada d'ullet</button>
+                  <button type="button" class="chip-choice" data-expr="wow">🤩 Amb entusiasme</button>
+                  <button type="button" class="chip-choice" id="toggle-glasses">👓 Ulleres</button>
+                  <button type="button" class="chip-choice" id="toggle-elf">✨ Orelles de follet</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wizard-footer">
+            <button type="button" class="btn btn-outline" id="btn-back-cover">◀ Torna a la portada</button>
+            <button type="button" class="btn btn-primary btn-lg" id="btn-go-level">Següent: Tria el nivell ▶</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANTALLA 3: TRIA EL NIVELL DE DIFICULTAT -->
+      <section id="level-screen" class="title-screen hidden" aria-label="Tria el nivell de dificultat">
+        <div class="title-card wizard-card">
+          <div class="wizard-steps" aria-label="Passos de configuració">
+            <span class="wiz-step done">✓ 1. El teu personatge</span>
+            <span class="wiz-sep" aria-hidden="true">→</span>
+            <span class="wiz-step active">2. Tria el nivell</span>
+            <span class="wiz-sep" aria-hidden="true">→</span>
+            <span class="wiz-step">3. A jugar!</span>
+          </div>
+
+          <div class="level-greeting">
+            <div id="level-mini-avatar" class="level-mini-avatar" aria-hidden="true"></div>
+            <div>
+              <h2 class="wizard-heading" style="margin:0; text-align:left;">Hola, <span id="level-player-name">Nora</span>!</h2>
+              <p style="margin:2px 0 0; color:var(--ink-soft);">Tria el nivell amb què vols jugar. El podràs canviar sempre que vulguis.</p>
+            </div>
+          </div>
+
+          <div class="level-picker" role="radiogroup" aria-label="Tria el nivell de dificultat" style="margin:18px 0;">
+            <button type="button" class="level-card selected" data-level="1" aria-pressed="true">
+              <div class="level-card-top">
+                <span class="level-pill level-pill-1">Nivell 1</span>
+                <span class="level-tag">Adaptat</span>
+              </div>
+              <h4>Aventura Guiada</h4>
+              <p>Sumes i restes de 2 i 3 xifres, multiplicacions inicials amb taula visual, lectura amb pistes i paraules visibles.</p>
+            </button>
+            <button type="button" class="level-card" data-level="2" aria-pressed="false">
+              <div class="level-card-top">
+                <span class="level-pill level-pill-2">Nivell 2</span>
+                <span class="level-tag">Complet</span>
+              </div>
+              <h4>Aventura Completa</h4>
+              <p>Sumes i restes de 4 xifres, decimals, multiplicacions per 2 xifres, sopa de lletres completa i inferència lectora.</p>
+            </button>
+          </div>
+
+          <div class="controls-strip" aria-label="Controls del joc">
+            <span><strong>Caminar:</strong> Fletxes / WASD / Clic al mapa 3D</span>
+            <span><strong>Parlar i obrir:</strong> Espai o clic</span>
+            <span><strong>Vareta de neu:</strong> Tecla X / E</span>
+            <span><strong>Càmera 3D:</strong> Tecla C</span>
+            <span><strong>Pantalla completa:</strong> Tecla F</span>
+          </div>
+
+          <div class="wizard-footer" style="margin-top:18px;">
+            <button type="button" class="btn btn-outline" id="btn-back-avatar">◀ Canvia el personatge</button>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline" id="btn-level-config">🎛️ Configuració del joc</button>
+              <button type="button" class="btn btn-primary btn-xl" id="btn-start-game">🚀 Entra a Vila-neu!</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MÓN 2D ESTIL ZELDA -->
+      <section id="world-view" class="world-view hidden" aria-label="Mapa del poble de Vila-neu">
+        <canvas id="game-canvas" width="960" height="580" aria-label="Escenari interactiu de Vila-neu"></canvas>
+
+        <!-- Minimapa flotant -->
+        <div class="minimap-box" aria-label="Minimapa del poble">
+          <canvas id="minimap-canvas" width="154" height="112"></canvas>
+          <div class="minimap-caption" id="minimap-hint">Objectiu: El Tió Savi</div>
+        </div>
+
+        <!-- Targeta de missió activa (sense dreceres: caminen fins a cada missió!) -->
+        <div class="mission-hud-card" id="mission-hud-card" role="region" aria-label="Missió actual">
+          <div class="mission-hud-top">
+            <span class="mission-step-badge" id="mission-step-badge">Missió 1 de 6</span>
+            <span class="mission-stars-strip" id="mission-stars-strip" aria-hidden="true">☆☆☆☆☆☆</span>
+          </div>
+          <div class="mission-hud-title" id="quest-banner-text">Taller dels Rellotgers · Mestra Bruna</div>
+          <div class="mission-hud-desc" id="quest-banner-desc">Camina seguint les llums daurades cap al nord-oest!</div>
+          <div class="mission-hud-actions">
+            <span class="mission-dir-pill" id="mission-dir-pill">🧭 Direcció: nord-oest</span>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-open-all-missions">🗺️ Llibreta de missions</button>
+          </div>
+        </div>
+
+        <!-- Missatge flotant d'interacció -->
+        <div class="interact-prompt hidden" id="interact-prompt" aria-live="polite">
+          <span id="interact-prompt-text">Prem ESPAI per parlar</span>
+        </div>
+
+        <!-- Controls tàctils i ratolí (sempre disponibles en pantalles tàctils o si s'activen a DUA) -->
+        <div class="touch-controls" id="touch-controls" aria-label="Controls a la pantalla">
+          <div class="dpad">
+            <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Amunt">▲</button>
+            <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Esquerra">◀</button>
+            <button type="button" class="dpad-btn dpad-center" aria-hidden="true">❄</button>
+            <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Dreta">▶</button>
+            <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Avall">▼</button>
+          </div>
+          <div class="action-pad">
+            <button type="button" class="action-circle action-interact" id="btn-touch-interact" aria-label="Parlar o obrir">
+              <span>💬</span>
+              <small>Parla</small>
+            </button>
+            <button type="button" class="action-circle action-wand" id="btn-touch-wand" aria-label="Vareta de neu">
+              <span>✨</span>
+              <small>Vareta</small>
+            </button>
+          </div>
+        </div>
+
+        <!-- CAIXA DE DIÀLEG ESTIL ZELDA -->
+        <div class="dialogue-box hidden" id="dialogue-box" role="dialog" aria-modal="false" aria-labelledby="dialogue-speaker">
+          <div class="dialogue-portrait" id="dialogue-portrait" aria-hidden="true">🎄</div>
+          <div class="dialogue-body">
+            <div class="dialogue-header">
+              <strong id="dialogue-speaker">El Tió Savi</strong>
+              <button type="button" class="tts-btn" id="btn-dialogue-tts" title="Escolta el diàleg" aria-label="Escolta el diàleg en veu alta">
+                🔊 Escolta
+              </button>
+            </div>
+            <p class="dialogue-text" id="dialogue-text"></p>
+            <div class="dialogue-footer">
+              <button type="button" class="btn btn-outline btn-sm hidden" id="btn-dialogue-cancel">Més tard</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-dialogue-next">Continua ▸</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODAL GENERAL (REPTES EDUCATIUS, MISSIONS, 25 REPTES, DUA, DIPLOMA) -->
+      <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-window" id="modal-window">
+          <div class="modal-header">
+            <div class="modal-title-wrap">
+              <span class="modal-icon" id="modal-icon" aria-hidden="true">⭐</span>
+              <div>
+                <h2 class="modal-title" id="modal-title" tabindex="-1">Repte de Nadal</h2>
+                <p class="modal-subtitle" id="modal-subtitle"></p>
+              </div>
+            </div>
+            <div class="modal-header-actions">
+              <button type="button" class="tts-btn hidden" id="btn-modal-tts" title="Escolta aquesta pantalla">
+                🔊 Escolta
+              </button>
+              <button type="button" class="modal-close" id="btn-modal-close" aria-label="Tanca la finestra">✕</button>
+            </div>
+          </div>
+          <div class="modal-content" id="modal-content"></div>
+        </div>
+      </div>
+
+      <!-- NOTIFICACIÓ TOAST -->
+      <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+      <!-- Missatges dels reptes per als lectors de pantalla -->
+      <div class="sr-only" id="sr-live" aria-live="polite" aria-atomic="true"></div>
+    </main>
+
+    <!-- PEU DE PÀGINA OBLIGATORI AMB AUTORIA I LLICÈNCIES -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <p class="footer-title"><strong>Joc de Nadal</strong><br />© 2026 Raül Torres</p>
+        <p class="footer-compact">
+          <strong>Joc de Nadal</strong> · © 2026 Raül Torres · Codi: <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener noreferrer">AGPL v3</a>
+          · Continguts: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+          · Three.js: <a href="js/vendor/LICENSE-three.txt">MIT</a>
+          · Font dels 25 reptes: <a href="https://comaprendreaaprendre.blogspot.com/" target="_blank" rel="noopener noreferrer">Com aprendre a aprendre</a>
+        </p>
+        <p class="footer-license">
+          El codi d'aquesta aplicació està disponible sota la llicència AGPL v3. Consulteu el text complet a
+          <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener noreferrer">https://www.gnu.org/licenses/agpl-3.0.html</a>.
+        </p>
+        <p class="footer-license">
+          Els continguts educatius (textos, exercicis i imatges), inclòs el conte «El dia que va arribar en Timi», de Raül Torres, tenen la llicència CC BY-SA 4.0. Consulteu el text complet a
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ca" target="_blank" rel="noopener noreferrer">https://creativecommons.org/licenses/by-sa/4.0/deed.ca</a>.
+        </p>
+        <p class="footer-license">
+          Materials de tercers, amb la seva pròpia llicència: el motor gràfic 3D <a href="https://threejs.org/" target="_blank" rel="noopener noreferrer">Three.js</a> (llicència MIT, text a <a href="js/vendor/LICENSE-three.txt">js/vendor/LICENSE-three.txt</a>).
+          Font de la llista «25 coses a fer aquest Nadal»: blog <a href="https://comaprendreaaprendre.blogspot.com/" target="_blank" rel="noopener noreferrer">Com aprendre a aprendre</a>.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scripts modulars (sense ES modules per funcionar tant en local file:// com en web) -->
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/dua.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/minigames.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
