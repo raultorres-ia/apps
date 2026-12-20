@@ -2477,6 +2477,28 @@ body.modal-open .toast-container {
   .column-grid-wrap { padding: 12px 10px; }
 }
 
+/* ---------- Mòbil estret (fins a 420 px) ----------
+   «Nivell 1 · Adaptat» no hi cap al costat dels cors, les estrelles i els galets (a 320 px desbordava
+   la pàgina i el botó es tallava; amb 3 xifres de galets, també a 360). Es veu «Nivell 1» i el
+   « · Adaptat» queda només per al lector de pantalla. */
+@media (max-width: 420px) {
+  .hud-level-badge { position: relative; white-space: nowrap; flex-shrink: 0; }
+  .hud-level-badge .level-extra {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+/* A 320-380 px, ni així: cors més petits i pastilles més justes perquè les 4 hi càpiguen (també amb 3 xifres de galets) */
+@media (max-width: 380px) {
+  .hud-stats { gap: 3px; }
+  .hud-pill { padding: 3px 6px; gap: 3px; }
+  .hud-hearts { gap: 1px; }
+  .heart-icon { font-size: 0.6rem; }
+}
+
 /* ---------- Mòbil apaisat (poca alçada) ---------- */
 @media (max-height: 500px) and (orientation: landscape) {
   .top-bar {
