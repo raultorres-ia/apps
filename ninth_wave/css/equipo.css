@@ -1,0 +1,69 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 Raül Torres */
+/* Equipo: el inventario. Panel de cristal oscuro a la derecha; Vega se ve a la izquierda, en el juego parado. */
+#equipo { position: absolute; inset: 0; display: grid; justify-items: end; align-items: stretch; padding: clamp(.6rem, 2.5vh, 1.6rem); overflow: hidden;
+  background: linear-gradient(to left, rgba(6, 14, 28, .82), rgba(6, 14, 28, .35) 55%, transparent 80%); }
+#equipo-panel { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; gap: .7rem; width: min(46rem, 58vw); min-height: 0; padding: 1.2rem 1.4rem 1rem;
+  border: 1px solid var(--linea); border-radius: .9rem; background: rgba(8, 20, 34, .88); box-shadow: 0 0 0 1px rgba(53, 224, 194, .12), 0 18px 60px rgba(0, 0, 0, .5); }
+#equipo-cabeza { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+#equipo-cabeza h2 { font-size: 2.1rem; line-height: 1; letter-spacing: .02em; }
+#equipo-datos { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; padding: .45rem .8rem; border-radius: .5rem; background: rgba(223, 252, 244, .07); color: var(--espuma-2); font-size: .95rem; }
+#equipo-datos b { color: var(--espuma); }
+#equipo-cuerpo { display: grid; grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr); gap: 1rem; min-height: 0; }
+#equipo-ranuras { display: grid; grid-auto-rows: max-content; gap: .45rem; overflow-y: auto; padding: 2px; }
+.ranura { display: grid; grid-template-columns: 3rem 1fr; align-items: center; gap: .7rem; min-height: 3.6rem; padding: .45rem .6rem; text-align: left; border: 2px solid var(--linea); border-radius: .6rem; background: rgba(223, 252, 244, .04); }
+.ranura small { display: block; color: var(--espuma-2); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
+.ranura b { display: block; line-height: 1.2; }
+.ranura svg, .objeto > svg { width: 2.6rem; height: 2.6rem; fill: none; stroke: var(--marea); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ranura .muestra, .objeto .muestra { width: 3rem; height: 1.6rem; border-color: var(--espuma-2); }
+.ranura[aria-selected="true"] { border-color: var(--marea); background: rgba(53, 224, 194, .13); }
+.ranura:hover, .ranura:focus-visible, .objeto:hover, .objeto:focus-visible { border-color: var(--espuma); }
+#equipo-derecha { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: .4rem; min-height: 0; }
+#equipo-titulo-lista { font-size: 1.05rem; color: var(--oro); letter-spacing: .04em; text-transform: uppercase; }
+#equipo-lista { display: grid; grid-auto-rows: max-content; gap: .45rem; overflow-y: auto; padding: 2px .3rem 2px 2px; scroll-padding: .6rem; }
+.objeto { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; align-items: center; gap: .8rem; min-height: 3.4rem; padding: .5rem .7rem; text-align: left; border: 2px solid var(--linea); border-radius: .6rem; line-height: 1.3; }
+.objeto small { display: block; color: var(--espuma-2); font-size: .86rem; }
+.objeto .cifras { display: flex; flex-wrap: wrap; gap: .1rem .9rem; margin-top: .2rem; font-size: .8rem; color: var(--espuma-2); }
+.objeto .cifras i { font-style: normal; color: var(--marea); letter-spacing: .08em; }
+.objeto .estado { font-size: .85rem; font-weight: 700; color: var(--espuma-2); white-space: nowrap; }
+.objeto[aria-pressed="true"] { border-color: var(--oro); background: rgba(255, 192, 105, .12); }
+.objeto[aria-pressed="true"] .estado { color: var(--oro); }
+.objeto.falta { opacity: .62; border-style: dashed; }
+.objeto.falta > svg { stroke: var(--espuma-2); }
+#equipo-aviso { min-height: 1.4em; font-weight: 600; color: var(--oro); }
+#equipo-pie { display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: var(--espuma-2); font-size: .9rem; }
+@media (max-width: 900px) { #equipo-panel { width: 100%; } #equipo { background: rgba(6, 14, 28, .8); } }
+@media (max-width: 620px) { #equipo-cuerpo { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); } #equipo-ranuras { grid-auto-flow: column; grid-auto-columns: minmax(9.5rem, 1fr); overflow-x: auto; } #equipo-panel { padding: .8rem; } }
+
+/* Modo foto: nada tapa la imagen salvo una barra abajo; con «franjas», dos bandas negras de cine */
+#foto { position: absolute; inset: 0; cursor: grab; pointer-events: auto; }   /* #interfaz no recibe el ratón: sin esto no se podía pulsar ningún botón ni arrastrar (Raül, z21) */
+#foto:active { cursor: grabbing; }
+#foto::before, #foto::after { content: ""; position: absolute; left: 0; right: 0; height: 0; background: #000; transition: height .25s; }
+#foto::before { top: 0; } #foto::after { bottom: 0; }
+#foto.franjas::before, #foto.franjas::after { height: 12vh; }
+#foto-barra { position: absolute; z-index: 1; left: 50%; bottom: 1rem; transform: translateX(-50%); display: grid; gap: .35rem; justify-items: center; width: max-content; max-width: calc(100vw - 1.5rem); padding: .5rem .8rem; border: 1px solid var(--linea); border-radius: .8rem; background: rgba(6, 14, 28, .78); font-size: .9rem; text-shadow: none; }
+#foto-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; }
+#foto-botones button { min-height: 44px; padding: .3rem .8rem; border: 1.5px solid var(--linea); border-radius: .5rem; font-weight: 600; }
+#foto-botones button:hover, #foto-botones button:focus-visible { border-color: var(--marea); }
+#foto-botones button[data-o="guarda"] { border-color: var(--oro); color: var(--oro); }
+#foto-ayuda, #foto-ayuda-mando { color: var(--espuma-2); text-align: center; }
+#foto-aviso { min-height: 1.3em; color: var(--oro); font-weight: 600; }
+#foto-filtro { color: var(--marea); }
+.objeto .maestria { display: block; margin-top: .15rem; font-size: .8rem; color: var(--espuma-2); }
+.objeto .maestria i { font-style: normal; color: var(--oro); letter-spacing: .1em; }
+
+/* Las tiendas, con el mismo cristal oscuro que Equipo (v20261223z). Las cartas siguen en papel */
+#tienda .papel { border: 1px solid var(--linea); border-radius: .9rem; background: rgba(8, 20, 34, .9); color: var(--espuma); box-shadow: 0 0 0 1px rgba(53, 224, 194, .12), 0 18px 60px rgba(0, 0, 0, .5); font-size: 1.1rem; }
+#tienda .papel h2 { color: var(--espuma); } #tienda-lista h3 { color: var(--oro); letter-spacing: .04em; text-transform: uppercase; font-size: .95em; }
+#tienda-que { color: var(--espuma-2); }
+#tienda .articulo { border-color: var(--linea); text-align: left; }
+#tienda .articulo:hover, #tienda .articulo:focus { border-color: var(--espuma); background: rgba(223, 252, 244, .06); }
+#tienda .articulo[aria-pressed="true"] { border-color: var(--oro); background: rgba(255, 192, 105, .12); }
+#tienda .articulo[aria-pressed="true"] .precio { color: var(--oro); }
+#tienda .articulo > svg { stroke: var(--marea); }
+#tienda .muestra { border-color: var(--espuma-2); }
+#tienda .precio { font-weight: 700; white-space: nowrap; }
+#tienda .papel .perla { box-shadow: none; }
+#tienda .papel .accion { color: var(--espuma); } #tienda .papel .accion::after { background: var(--espuma); }
+#tienda .papel :focus-visible { outline-color: var(--marea); }
+#tienda-aviso { color: var(--oro); }
+#tienda.de-colores { background: linear-gradient(to left, rgba(6, 14, 28, .82), rgba(6, 14, 28, .3) 55%, transparent 80%); }

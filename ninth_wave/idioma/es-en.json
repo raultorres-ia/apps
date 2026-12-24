@@ -1,0 +1,4849 @@
+[
+{
+"es": "Bajo el agua",
+"en": "Underwater"
+},
+{
+"es": "Fuera del agua",
+"en": "Out of the water"
+},
+{
+"es": "M8 17h24v18H8ZM13 17v-6a7 7 0 0 1 14 0v6M20 24v5",
+"en": "M8 17h24v18H8ZM13 17v-6a7 7 0 0 1 14 0v6M20 24v5"
+},
+{
+"es": "Sube en vertical y levanta a las máquinas cercanas por 25 de Marea.",
+"en": "Rise straight up and lift nearby machines for 25 Tide."
+},
+{
+"es": "Lanza chorros de espuma hasta 30 m.",
+"en": "Fire jets of foam up to 30 m."
+},
+{
+"es": "Desvía justo al impacto y tu siguiente golpe hará un 60 % más de daño.",
+"en": "Parry right on impact and your next strike deals 60 % more damage."
+},
+{
+"es": "Surfea una ola gigante durante 4 s por 100 de Marea.",
+"en": "Surf a giant wave for 4 s for 100 Tide."
+},
+{
+"es": "Atrae máquinas e impúlsate hacia donde miras por 30 de Marea.",
+"en": "Pull machines in and launch where you look for 30 Tide."
+},
+{
+"es": "Con la barra llena, todo va al 25 % durante 4 s. Recarga con combos, desvíos y esquivas perfectas.",
+"en": "With a full bar, everything runs at 25 % for 4 s. Recharge with combos, parries and perfect dodges."
+},
+{
+"es": "Poderes y técnicas",
+"en": "Powers and techniques"
+},
+{
+"es": "nodo-efecto nodo-estado",
+"en": "nodo-efecto nodo-estado"
+},
+{
+"es": "[data-poder=\"",
+"en": "[data-poder=\""
+},
+{
+"es": "[data-estado=\"obtenida\"]",
+"en": "[data-estado=\"obtenida\"]"
+},
+{
+"es": "Nueva",
+"en": "New"
+},
+{
+"es": "Siguiente",
+"en": "Next"
+},
+{
+"es": "Disponible",
+"en": "Available"
+},
+{
+"es": "Pulsa para activar o parar.",
+"en": "Press to start or stop."
+},
+{
+"es": "Mantén para disparar.",
+"en": "Hold to fire."
+},
+{
+"es": "Ver mejoras",
+"en": "View upgrades"
+},
+{
+"es": "[data-id=\"",
+"en": "[data-id=\""
+},
+{
+"es": "Nivel",
+"en": "Level"
+},
+{
+"es": "Nivel máximo",
+"en": "Max level"
+},
+{
+"es": "Falta 1 XP",
+"en": "1 XP to go"
+},
+{
+"es": "1 punto libre",
+"en": "1 free point"
+},
+{
+"es": "puntos libres",
+"en": "free points"
+},
+{
+"es": "Aprendida",
+"en": "Learned"
+},
+{
+"es": "Aprende",
+"en": "Learn"
+},
+{
+"es": "Requisito",
+"en": "Requires"
+},
+{
+"es": "Ver rama",
+"en": "View branch"
+},
+{
+"es": "1 punto",
+"en": "1 point"
+},
+{
+"es": "2 puntos",
+"en": "2 points"
+},
+{
+"es": "Conservada de tu partida anterior.",
+"en": "Kept from your previous game."
+},
+{
+"es": "Disponible para aprender.",
+"en": "Available to learn."
+},
+{
+"es": "Elige una habilidad para verla en el árbol.",
+"en": "Pick a skill to see it on the tree."
+},
+{
+"es": "Ver árbol",
+"en": "View tree"
+},
+{
+"es": "1 nueva",
+"en": "1 new"
+},
+{
+"es": "Mantén",
+"en": "Hold"
+},
+{
+"es": "Habilidades",
+"en": "Skills"
+},
+{
+"es": "Habilidades · Nuevas",
+"en": "Skills · New"
+},
+{
+"es": "· Nivel",
+"en": "· Level"
+},
+{
+"es": "XP · Puntos libres",
+"en": "XP · Free points"
+},
+{
+"es": "Palamar",
+"en": "Longline"
+},
+{
+"es": "Barre grupos con las dos palas. La Pértiga te impulsa hacia arriba.",
+"en": "Sweep groups with both blades. The Pole launches you upward."
+},
+{
+"es": "Tañido",
+"en": "Toll"
+},
+{
+"es": "El badajo del Campanario Mudo. Cada campanada aturde.",
+"en": "The clapper of the Silent Belfry. Every toll stuns."
+},
+{
+"es": "M10 32l12-16a8 8 0 1 1 4 3L14 35ZM5 15Q4 7 12 3M32 29q6-3 6-11",
+"en": "M10 32l12-16a8 8 0 1 1 4 3L14 35ZM5 15Q4 7 12 3M32 29q6-3 6-11"
+},
+{
+"es": "Estocadas largas. En una carga de doce metros arrastra a las máquinas.",
+"en": "Long thrusts. A twelve-metre charge drags machines along."
+},
+{
+"es": "M8 36l17-23M20 11l7-7 9 7-6 8ZM26 6l7 6M16 20l5 4",
+"en": "M8 36l17-23M20 11l7-7 9 7-6 8ZM26 6l7 6M16 20l5 4"
+},
+{
+"es": "Armas: no se han podido cargar",
+"en": "Weapons: could not be loaded"
+},
+{
+"es": "Patadas",
+"en": "Kicks"
+},
+{
+"es": "Ágiles y con giro. Siempre las llevas puestas.",
+"en": "Agile, with a spin. You always have them on."
+},
+{
+"es": "Bajamar",
+"en": "Ebb"
+},
+{
+"es": "Rápida y equilibrada. Cuanta más Marea llevas, más lejos corta.",
+"en": "Fast and balanced. The more Tide you carry, the further it cuts."
+},
+{
+"es": "Uña",
+"en": "Fluke"
+},
+{
+"es": "Lenta y pesada. Cada golpe hace temblar el suelo.",
+"en": "Slow and heavy. Every strike shakes the ground."
+},
+{
+"es": "M9 34l14-14M20 10c4 0 9 3 10 9-4-2-7-2-9 0-2-2-2-6-1-9ZM17 13c-3 2-5 6-4 10 2-3 5-4 8-3",
+"en": "M9 34l14-14M20 10c4 0 9 3 10 9-4-2-7-2-9 0-2-2-2-6-1-9ZM17 13c-3 2-5 6-4 10 2-3 5-4 8-3"
+},
+{
+"es": "Activa los tres mareógrafos de la primera misión",
+"en": "Activate the three tide gauges in the first mission"
+},
+{
+"es": "Completa la segunda misión",
+"en": "Complete the second mission"
+},
+{
+"es": "Recoge la carta de lo alto del Campanario Mudo",
+"en": "Collect the letter from the top of the Silent Belfry"
+},
+{
+"es": "Completa el encargo del Invernadero de las Mareas",
+"en": "Complete the Tide Greenhouse job"
+},
+{
+"es": "Consigue al menos la plata en las cuatro carreras",
+"en": "Get at least silver in all four races"
+},
+{
+"es": "Derrota a El Calado en el canal",
+"en": "Defeat El Calado in the canal"
+},
+{
+"es": "Remate",
+"en": "Finisher"
+},
+{
+"es": "acércate a la máquina aturdida. El golpe fuerte, el desvío y la esquiva perfecta llenan la escora",
+"en": "get close to the stunned machine. Heavy strikes, parries and perfect dodges fill the list"
+},
+{
+"es": "Golpe silencioso",
+"en": "Silent strike"
+},
+{
+"es": "agáchate y acércate de lado o por detrás sin que te vea. Vale cualquier arma",
+"en": "crouch and approach from the side or behind, unseen. Any weapon works"
+},
+{
+"es": "[golpe]|[golpe]|[golpe]",
+"en": "[golpe]|[golpe]|[golpe]"
+},
+{
+"es": "Cadena ligera",
+"en": "Light chain"
+},
+{
+"es": "golpes rápidos del arma ligera",
+"en": "quick strikes with the light weapon"
+},
+{
+"es": "[fuerte]|[fuerte]",
+"en": "[fuerte]|[fuerte]"
+},
+{
+"es": "Cadena fuerte",
+"en": "Heavy chain"
+},
+{
+"es": "llena la escora. Si queda aturdida, acércate y remata",
+"en": "fills the list. If it's stunned, get close and finish it"
+},
+{
+"es": "Mientras te deslizas, |[golpe]",
+"en": "While sliding, |[golpe]"
+},
+{
+"es": "Siega",
+"en": "Reap"
+},
+{
+"es": "golpea a las máquinas que tienes delante y corta el deslizamiento",
+"en": "hits the machines in front of you and ends the slide"
+},
+{
+"es": "[golpe]|[fuerte]",
+"en": "[golpe]|[fuerte]"
+},
+{
+"es": "Barrido",
+"en": "Sweep"
+},
+{
+"es": "tumba a las pequeñas",
+"en": "knocks down small ones"
+},
+{
+"es": "[golpe]|[golpe]|[fuerte]",
+"en": "[golpe]|[golpe]|[fuerte]"
+},
+{
+"es": "Giro",
+"en": "Spin"
+},
+{
+"es": "golpea a todas las que tienes cerca",
+"en": "hits every machine near you"
+},
+{
+"es": "[golpe]|[golpe]|[golpe]|[fuerte]",
+"en": "[golpe]|[golpe]|[golpe]|[fuerte]"
+},
+{
+"es": "Golpe propio",
+"en": "Signature strike"
+},
+{
+"es": "el remate de cada arma",
+"en": "each weapon's finisher"
+},
+{
+"es": "[golpe]|[golpe]| pausa |[golpe]",
+"en": "[golpe]|[golpe]| pause |[golpe]"
+},
+{
+"es": "Estocada larga",
+"en": "Long thrust"
+},
+{
+"es": "avanza en línea",
+"en": "advances in a line"
+},
+{
+"es": "[fuerte]| pausa |[fuerte]",
+"en": "[fuerte]| pause |[fuerte]"
+},
+{
+"es": "Golpe pesado",
+"en": "Weighty strike"
+},
+{
+"es": "rompe bloqueos y escora mucho",
+"en": "breaks guards; heavy list build-up"
+},
+{
+"es": "Mantén |[fuerte]",
+"en": "Hold |[fuerte]"
+},
+{
+"es": "Lanzador",
+"en": "Launcher"
+},
+{
+"es": "sube la máquina al aire",
+"en": "sends the machine into the air"
+},
+{
+"es": "En el aire, |[golpe]|[golpe]|[golpe]|[golpe]",
+"en": "In the air, |[golpe]|[golpe]|[golpe]|[golpe]"
+},
+{
+"es": "Cadena aérea",
+"en": "Air chain"
+},
+{
+"es": "cuatro golpes que te sostienen en el aire",
+"en": "four strikes that keep you airborne"
+},
+{
+"es": "En el aire, |[fuerte]",
+"en": "In the air, |[fuerte]"
+},
+{
+"es": "Remate aéreo",
+"en": "Air finisher"
+},
+{
+"es": "la clava contra el suelo",
+"en": "drives it into the ground"
+},
+{
+"es": "En el aire, mantén |[fuerte]",
+"en": "In the air, hold |[fuerte]"
+},
+{
+"es": "Lanzador aéreo",
+"en": "Air launcher"
+},
+{
+"es": "la vuelve a lanzar (una vez por salto)",
+"en": "launches it again (once per jump)"
+},
+{
+"es": "Salta y mantén |[salto]",
+"en": "Jump and hold |[salto]"
+},
+{
+"es": "Golpe de mar",
+"en": "Sea Strike"
+},
+{
+"es": "una ola barre por delante y tumba a las máquinas (20 de Marea)",
+"en": "a wave sweeps ahead and knocks machines down (20 Tide)"
+},
+{
+"es": "En el aire, mantén |[salto]",
+"en": "In the air, hold |[salto]"
+},
+{
+"es": "Desplome",
+"en": "Slam"
+},
+{
+"es": "caes en picado y la onda tumba a las de alrededor (15 de Marea)",
+"en": "you dive down and the shockwave knocks down those around you (15 Tide)"
+},
+{
+"es": "Intercambio",
+"en": "Swap"
+},
+{
+"es": "la cadena sigue con la otra arma",
+"en": "the chain continues with the other weapon"
+},
+{
+"es": "· maestría",
+"en": "· mastery"
+},
+{
+"es": "% de daño",
+"en": "% damage"
+},
+{
+"es": "Tajo de resaca",
+"en": "Undertow Slash"
+},
+{
+"es": "Esa aguja midió el mar ochenta años. Ahora corta.",
+"en": "That needle measured the sea for eighty years. Now it cuts."
+},
+{
+"es": "Katana de marea · golpe ligero",
+"en": "Tide katana · light strike"
+},
+{
+"es": "Es la uña de un Ancla. Pesa lo suyo, pero lo que pilla debajo no se vuelve a levantar.",
+"en": "It's the fluke of an Anchor. It weighs a ton, but whatever it lands on doesn't get up again."
+},
+{
+"es": "Maza pesada · golpe fuerte",
+"en": "Heavy mace · heavy strike"
+},
+{
+"es": "Tano",
+"en": "Tano"
+},
+{
+"es": "Pulsa",
+"en": "Press"
+},
+{
+"es": "|[surtidor]|para lanzar chorros de espuma",
+"en": "|[surtidor]|to fire jets of foam"
+},
+{
+"es": "Cambia las armas con|[intercambia]|, también a mitad del combo",
+"en": "Swap weapons with|[intercambia]|, even mid-combo"
+},
+{
+"es": "Acércate por la espalda sin que te vea",
+"en": "Approach from behind without being seen"
+},
+{
+"es": "|[picado]|para agacharte. Acércate por detrás o de lado y remata con|[golpe]",
+"en": "|[picado]|to crouch. Approach from behind or the side and finish with|[golpe]"
+},
+{
+"es": "Si el ojo se llena de blanco, la máquina sospecha. Si se pone rojo, te ha visto",
+"en": "If the eye fills with white, the machine is suspicious. If it turns red, it has seen you"
+},
+{
+"es": "Te busca. Si sigues escondida, perderá el rastro",
+"en": "It's looking for you. Stay hidden and it will lose the trail"
+},
+{
+"es": "Pulsa|[golpe]|sin que te vea. Hundes a las pequeñas y aturdes a las grandes",
+"en": "Press|[golpe]|while unseen. You sink small ones and stun big ones"
+},
+{
+"es": "¡Aturdida! Acércate y remata con|[golpe]|o|[fuerte]",
+"en": "Stunned! Get close and finish with|[golpe]|or|[fuerte]"
+},
+{
+"es": "Desvía el golpe blanco con|[desvio]|justo al impacto. Luego golpea",
+"en": "Parry the white strike with|[desvio]|right on impact. Then strike"
+},
+{
+"es": "Rojo cuerpo a cuerpo. Desvía con|[desvio]|en el último instante",
+"en": "Red melee attack. Parry with|[desvio]|at the last instant"
+},
+{
+"es": "Pulsa|[tiempoBala]|para activar 4 s de tiempo bala",
+"en": "Press|[tiempoBala]|for 4 s of bullet time"
+},
+{
+"es": "Mercado de La Lonja",
+"en": "La Lonja Market"
+},
+{
+"es": "Canal de la Lonja",
+"en": "La Lonja Canal"
+},
+{
+"es": "Muelle de levante",
+"en": "East quay"
+},
+{
+"es": "Dársena sur",
+"en": "South dock"
+},
+{
+"es": "Tejados de Tejares",
+"en": "Tejares rooftops"
+},
+{
+"es": "Plaza de poniente",
+"en": "West square"
+},
+{
+"es": "Jardines del Vergel",
+"en": "Vergel gardens"
+},
+{
+"es": "Terraza del este",
+"en": "East terrace"
+},
+{
+"es": "Cornisa de Las Agujas",
+"en": "Las Agujas ledge"
+},
+{
+"es": "Avenida de Las Agujas",
+"en": "Las Agujas avenue"
+},
+{
+"es": "Nave del Astillero",
+"en": "El Astillero hall"
+},
+{
+"es": "Muelle de poniente",
+"en": "West quay"
+},
+{
+"es": "Calma en la calle",
+"en": "Calm on the street"
+},
+{
+"es": "Las máquinas se han ido. Volverán.",
+"en": "The machines are gone. They'll be back."
+},
+{
+"es": "Calle despejada sin ser vista",
+"en": "Street cleared unseen"
+},
+{
+"es": "Calle despejada",
+"en": "Street cleared"
+},
+{
+"es": "XP de sigilo",
+"en": "Stealth XP"
+},
+{
+"es": "Cofre de latón",
+"en": "Brass chest"
+},
+{
+"es": "Cámara: posición no finita; se recoloca",
+"en": "Camera: non-finite position; repositioning"
+},
+{
+"es": "0.){   // bajo el agua: luz de la superficie en franjas (cáusticas) en lo sumergido y niebla densa del color del agua\n    if(p.y",
+"en": "0.){   // bajo el agua: luz de la superficie en franjas (cáusticas) en lo sumergido y niebla densa del color del agua\n    if(p.y"
+},
+{
+"es": "Paseo",
+"en": "Promenade"
+},
+{
+"es": "Gradas",
+"en": "Terraces"
+},
+{
+"es": "Tejares",
+"en": "Tejares"
+},
+{
+"es": "Agujas",
+"en": "Agujas"
+},
+{
+"es": "Vergel",
+"en": "Vergel"
+},
+{
+"es": "limpiaCapa solo vacía la capa interior",
+"en": "limpiaCapa only empties the inner layer"
+},
+{
+"es": "demasiadas cajas",
+"en": "too many boxes"
+},
+{
+"es": "Tiempo bala ·",
+"en": "Bullet time ·"
+},
+{
+"es": "Encadena golpes, desvía o esquiva en el último instante.",
+"en": "Chain strikes, parry or dodge at the last instant."
+},
+{
+"es": "XP ·",
+"en": "XP ·"
+},
+{
+"es": "de Marea",
+"en": "Tide"
+},
+{
+"es": "Noche detenida",
+"en": "Stopped night"
+},
+{
+"es": "Luna baja",
+"en": "Low moon"
+},
+{
+"es": "Luna en el mar",
+"en": "Moon on the sea"
+},
+{
+"es": "Sin luna",
+"en": "Moonless"
+},
+{
+"es": "Niebla azul",
+"en": "Blue fog"
+},
+{
+"es": "Noche cerrada",
+"en": "Dead of night"
+},
+{
+"es": "Tormenta",
+"en": "Storm"
+},
+{
+"es": "Amanecer",
+"en": "Dawn"
+},
+{
+"es": "Mando conectado",
+"en": "Controller connected"
+},
+{
+"es": "Mando desconectado",
+"en": "Controller disconnected"
+},
+{
+"es": "Se ha desconectado el mando.",
+"en": "The controller has disconnected."
+},
+{
+"es": "Vuelve a conectarlo o sigue con el teclado.",
+"en": "Reconnect it or carry on with the keyboard."
+},
+{
+"es": "Mando conectado. Pulsa |[!aceptar]| para seguir.",
+"en": "Controller connected. Press |[!aceptar]| to continue."
+},
+{
+"es": "Este mando no se reconoce. Prueba a conectarlo por cable o con otro navegador.",
+"en": "Controller not recognised. Try connecting it by cable or using another browser."
+},
+{
+"es": "Pulsa una tecla o haz clic para oír el sonido.",
+"en": "Press a key or click to hear the sound."
+},
+{
+"es": "Mando conectado:",
+"en": "Controller connected:"
+},
+{
+"es": "PlayStation",
+"en": "PlayStation"
+},
+{
+"es": "Xbox",
+"en": "Xbox"
+},
+{
+"es": "Ningún mando conectado",
+"en": "No controller connected"
+},
+{
+"es": "Este navegador no deja vibrar al mando.",
+"en": "This browser won't let the controller vibrate."
+},
+{
+"es": "Se nota con el mando conectado.",
+"en": "Felt with a controller connected."
+},
+{
+"es": "Elige una tecla para cambiarla.",
+"en": "Pick a key to change it."
+},
+{
+"es": "Pulsa la tecla nueva para {0}. Esc cancela.",
+"en": "Press the new key for {0}. Esc cancels."
+},
+{
+"es": "{0} era de {1}: ahora {2} usa {3}.",
+"en": "{0} belonged to {1}: now {2} uses {3}."
+},
+{
+"es": "{0} es la única tecla de {1}. Cámbiala allí primero.",
+"en": "{0} is the only key for {1}. Change it there first."
+},
+{
+"es": "Cada acción necesita una tecla.",
+"en": "Every action needs a key."
+},
+{
+"es": "{0} ya no tiene segunda tecla.",
+"en": "{0} no longer has a second key."
+},
+{
+"es": "Teclas de fábrica.",
+"en": "Default keys."
+},
+{
+"es": "Cambio deshecho.",
+"en": "Change undone."
+},
+{
+"es": "Esc es la pausa y sirve para cancelar. Elige otra.",
+"en": "Esc is pause and is used to cancel. Pick another."
+},
+{
+"es": "Enter sirve para aceptar y saltar escenas. Elige otra.",
+"en": "Enter is used to accept and skip scenes. Pick another."
+},
+{
+"es": "Tab sirve para moverse por los menús. Elige otra.",
+"en": "Tab is used to move through menus. Pick another."
+},
+{
+"es": "Ctrl, Alt y la tecla de Windows se usan en los atajos del navegador. Elige otra.",
+"en": "Ctrl, Alt and the Windows key are used in browser shortcuts. Pick another."
+},
+{
+"es": "Esa tecla la usa el navegador o el sistema. Elige otra.",
+"en": "That key is used by the browser or the system. Pick another."
+},
+{
+"es": "El botón lateral trasero sirve para volver atrás. Elige otro.",
+"en": "The rear side button is used to go back. Pick another."
+},
+{
+"es": "Las teclas del navegador y las multimedia hacen otras cosas en el ordenador. Elige otra.",
+"en": "Browser and media keys do other things on the computer. Pick another."
+},
+{
+"es": "Hay acciones nuevas. Revisa las marcadas.",
+"en": "There are new actions. Check the marked ones."
+},
+{
+"es": "Equipo",
+"en": "Gear"
+},
+{
+"es": "Beber",
+"en": "Drink"
+},
+{
+"es": "Planeo",
+"en": "Glide"
+},
+{
+"es": "Desvío",
+"en": "Parry"
+},
+{
+"es": "Tiempo bala",
+"en": "Bullet time"
+},
+{
+"es": "Galerna, bancos y tiendas",
+"en": "Galerna, benches and shops"
+},
+{
+"es": "Cambiar de vista",
+"en": "Change view"
+},
+{
+"es": "Adelante",
+"en": "Forward"
+},
+{
+"es": "Atrás",
+"en": "Back"
+},
+{
+"es": "Izquierda",
+"en": "Left"
+},
+{
+"es": "Derecha",
+"en": "Right"
+},
+{
+"es": "Saltar",
+"en": "Jump"
+},
+{
+"es": "Esprint",
+"en": "Sprint"
+},
+{
+"es": "Bajar",
+"en": "Descend"
+},
+{
+"es": "Golpe ligero o remate",
+"en": "Light strike or finisher"
+},
+{
+"es": "Golpe fuerte",
+"en": "Heavy strike"
+},
+{
+"es": "Contracorriente",
+"en": "Countercurrent"
+},
+{
+"es": "Surtidor",
+"en": "Jet"
+},
+{
+"es": "Géiser",
+"en": "Geyser"
+},
+{
+"es": "Remolino",
+"en": "Whirlpool"
+},
+{
+"es": "Rompiente",
+"en": "Breaker"
+},
+{
+"es": "Haz",
+"en": "Beam"
+},
+{
+"es": "Mapa",
+"en": "Map"
+},
+{
+"es": "Pausa",
+"en": "Pause"
+},
+{
+"es": "Poderes",
+"en": "Powers"
+},
+{
+"es": "Beber agua de azahar",
+"en": "Drink orange-blossom water"
+},
+{
+"es": "En el aire, pulsa para planear y otra vez para dejarlo",
+"en": "In the air, press to glide and again to stop"
+},
+{
+"es": "Desviar justo al recibir el golpe (mando: RB o LB + B)",
+"en": "Parry just as the strike lands (controller: RB or LB + B)"
+},
+{
+"es": "Tiempo bala con la barra llena",
+"en": "Bullet time with a full bar"
+},
+{
+"es": "Galerna, banco o tienda",
+"en": "Galerna, bench or shop"
+},
+{
+"es": "Dos toques desde el suelo o mantén para la ola",
+"en": "Double-tap from the ground or hold for the wave"
+},
+{
+"es": "Esprint. En vuelo libre, Bruma (mando: LB + L3)",
+"en": "Sprint. In free flight, Mist (controller: LB + L3)"
+},
+{
+"es": "Agacharse, deslizarse, picar o bucear",
+"en": "Crouch, slide, dive or swim under"
+},
+{
+"es": "Golpe fuerte, lanzador o remate",
+"en": "Heavy strike, launcher or finisher"
+},
+{
+"es": "Fijar o marcar el objetivo",
+"en": "Lock on or mark the objective"
+},
+{
+"es": "Abrir el equipo: armas, ropa, y pintura y estela de la Galerna",
+"en": "Open gear: weapons, clothes, and Galerna paint and wake"
+},
+{
+"es": "Beber agua de azahar para recuperar vida. Se compra en la tienda del Vergel",
+"en": "Drink orange-blossom water to restore health. Sold at the Vergel shop"
+},
+{
+"es": "Abrir Habilidades",
+"en": "Open Skills"
+},
+{
+"es": "En el aire, pulsa para planear y otra vez para dejarlo; con mando, L3 en el aire (también lo dejas al aterrizar, en el agua, con el Géiser o con el doble salto)",
+"en": "In the air, press to glide and again to stop; on controller, L3 in the air (it also stops on landing, in water, with the Geyser or the double jump)"
+},
+{
+"es": "Desviar al impacto. Menos margen en rojos cuerpo a cuerpo. Con mando, RB o LB + B, en el suelo, el aire, el agua y la pared",
+"en": "Parry on impact. Tighter window on red melee attacks. On controller, RB or LB + B, on the ground, in the air, in water and on walls"
+},
+{
+"es": "Con la barra llena, ralentiza a todos durante 4 s",
+"en": "With a full bar, slows everyone for 4 s"
+},
+{
+"es": "Llamar a la Galerna desde la carretera, subir, bajar, sentarse en el andén o mirar una tienda",
+"en": "Call the Galerna from the road, get on, get off, sit on the platform or browse a shop"
+},
+{
+"es": "Cambiar de vista: primera persona, cerca, media y lejos",
+"en": "Change view: first person, close, medium and far"
+},
+{
+"es": "Mirar alrededor",
+"en": "Look around"
+},
+{
+"es": "Doble salto con dos toques desde el suelo. Mantén para la ola, que lo anula",
+"en": "Double jump with two taps from the ground. Hold for the wave, which cancels it"
+},
+{
+"es": "Esprint. En el aire, un toque da Bruma fuera de combate. Con mando, L3 en el suelo y LB + L3 en el aire para la Bruma",
+"en": "Sprint. In the air, a tap gives Mist out of combat. On controller, L3 on the ground and LB + L3 in the air for Mist"
+},
+{
+"es": "Bajar (agacharse en tierra, deslizarse si vas corriendo, picado en el aire y hundirse en el agua)",
+"en": "Go down (crouch on land, slide if running, dive in the air and sink in water)"
+},
+{
+"es": "Golpe ligero o remate; mientras te deslizas, Siega. Agachada, acércate de lado o por detrás sin que te vean",
+"en": "Light strike or finisher; while sliding, Reap. Crouched, approach from the side or behind without being seen"
+},
+{
+"es": "Golpe fuerte (mantener para lanzar; en el aire, rematar)",
+"en": "Heavy strike (hold to launch; in the air, finisher)"
+},
+{
+"es": "Contracorriente (esquiva)",
+"en": "Countercurrent (dodge)"
+},
+{
+"es": "Surtidor (mantener)",
+"en": "Jet (hold)"
+},
+{
+"es": "Intercambiar las armas",
+"en": "Swap weapons"
+},
+{
+"es": "Poderes (mantener)",
+"en": "Powers (hold)"
+},
+{
+"es": "Rompiente (la ola gigante)",
+"en": "Breaker (the giant wave)"
+},
+{
+"es": "Fijar una máquina (otra vez, soltar) o marcar el objetivo. Con mando, R3 o cruceta arriba",
+"en": "Lock on to a machine (again to release) or mark the objective. On controller, R3 or D-pad up"
+},
+{
+"es": "Mapa y habilidades",
+"en": "Map and skills"
+},
+{
+"es": "Saltar la escena",
+"en": "Skip the scene"
+},
+{
+"es": "Moverse",
+"en": "Movement"
+},
+{
+"es": "Pelea",
+"en": "Combat"
+},
+{
+"es": "Ciudad",
+"en": "City"
+},
+{
+"es": "SHIFT IZQ.",
+"en": "L SHIFT"
+},
+{
+"es": "SHIFT DER.",
+"en": "R SHIFT"
+},
+{
+"es": "RE PÁG",
+"en": "PG UP"
+},
+{
+"es": "AV PÁG",
+"en": "PG DN"
+},
+{
+"es": "CLIC IZQ.",
+"en": "L CLICK"
+},
+{
+"es": "CLIC CENTRAL",
+"en": "MID CLICK"
+},
+{
+"es": "CLIC DER.",
+"en": "R CLICK"
+},
+{
+"es": "LAT. DEL.",
+"en": "SIDE FWD"
+},
+{
+"es": "RUEDA ↑",
+"en": "WHEEL ↑"
+},
+{
+"es": "RUEDA ↓",
+"en": "WHEEL ↓"
+},
+{
+"es": "el clic izquierdo",
+"en": "left click"
+},
+{
+"es": "el clic central",
+"en": "middle click"
+},
+{
+"es": "el clic derecho",
+"en": "right click"
+},
+{
+"es": "el botón lateral delantero",
+"en": "the forward side button"
+},
+{
+"es": "la rueda hacia arriba",
+"en": "wheel up"
+},
+{
+"es": "la rueda hacia abajo",
+"en": "wheel down"
+},
+{
+"es": "la tecla",
+"en": "key"
+},
+{
+"es": "las teclas",
+"en": "keys"
+},
+{
+"es": "la tecla Enter",
+"en": "the Enter key"
+},
+{
+"es": "la tecla Esc",
+"en": "the Esc key"
+},
+{
+"es": "ESC o",
+"en": "ESC or"
+},
+{
+"es": "la tecla Esc o",
+"en": "the Esc key or"
+},
+{
+"es": "el ratón",
+"en": "the mouse"
+},
+{
+"es": "las teclas Q, E y F",
+"en": "the Q, E and F keys"
+},
+{
+"es": "a los lados",
+"en": "sideways"
+},
+{
+"es": "hacia delante",
+"en": "forward"
+},
+{
+"es": "hacia atrás",
+"en": "backward"
+},
+{
+"es": "a la izquierda",
+"en": "left"
+},
+{
+"es": "a la derecha",
+"en": "right"
+},
+{
+"es": "/, ' aria-hidden=",
+"en": "/, ' aria-hidden="
+},
+{
+"es": "Ver",
+"en": "View"
+},
+{
+"es": "Menú",
+"en": "Menu"
+},
+{
+"es": "Create",
+"en": "Create"
+},
+{
+"es": "Options",
+"en": "Options"
+},
+{
+"es": "la pulsación de la palanca izquierda",
+"en": "the left stick click"
+},
+{
+"es": "la pulsación de la palanca derecha",
+"en": "the right stick click"
+},
+{
+"es": "la cruceta",
+"en": "the D-pad"
+},
+{
+"es": "el gatillo",
+"en": "trigger"
+},
+{
+"es": "el botón",
+"en": "button"
+},
+{
+"es": "Tecla",
+"en": "Key"
+},
+{
+"es": "Segunda tecla",
+"en": "Second key"
+},
+{
+"es": "acción nueva",
+"en": "new action"
+},
+{
+"es": "Con una máquina fijada, cambia de objetivo con la palanca derecha a un lado, con Tab o moviendo el ratón con fuerza.",
+"en": "With a machine locked on, switch target by flicking the right stick sideways, with Tab or by moving the mouse sharply."
+},
+{
+"es": "aria-hidden=\"true\"",
+"en": "aria-hidden=\"true\""
+},
+{
+"es": ".ranura[data-a=\"{0}\"][data-col=\"{1}\"]",
+"en": ".ranura[data-a=\"{0}\"][data-col=\"{1}\"]"
+},
+{
+"es": "Pulsa una tecla…",
+"en": "Press a key…"
+},
+{
+"es": ": esperando una tecla",
+"en": ": waiting for a key"
+},
+{
+"es": "Escape",
+"en": "Escape"
+},
+{
+"es": "Enter",
+"en": "Enter"
+},
+{
+"es": "Tab",
+"en": "Tab"
+},
+{
+"es": "Backspace",
+"en": "Backspace"
+},
+{
+"es": "Delete",
+"en": "Delete"
+},
+{
+"es": "700 132px \"Segoe UI\",Arial,sans-serif",
+"en": "700 132px \"Segoe UI\",Arial,sans-serif"
+},
+{
+"es": "600 40px \"Segoe UI\",Arial,sans-serif",
+"en": "600 40px \"Segoe UI\",Arial,sans-serif"
+},
+{
+"es": "Tienda del Vergel",
+"en": "Vergel shop"
+},
+{
+"es": "Tienda de Las Agujas",
+"en": "Las Agujas shop"
+},
+{
+"es": "Tienda de La Lonja",
+"en": "La Lonja shop"
+},
+{
+"es": "Quitar",
+"en": "Remove"
+},
+{
+"es": "Marcar",
+"en": "Mark"
+},
+{
+"es": "Estación de",
+"en": "Station:"
+},
+{
+"es": "· Banco",
+"en": "· Bench"
+},
+{
+"es": "Punto marcado",
+"en": "Marked point"
+},
+{
+"es": "· Sin visitar",
+"en": "· Unvisited"
+},
+{
+"es": "Elige un destino",
+"en": "Choose a destination"
+},
+{
+"es": "Estación",
+"en": "Station"
+},
+{
+"es": "Banco",
+"en": "Bench"
+},
+{
+"es": "Percebe cerrado",
+"en": "Barnacle closed"
+},
+{
+"es": "La concha aguanta el golpe. Espera a que dispare",
+"en": "The shell takes the strike. Wait until it fires"
+},
+{
+"es": "Erizo",
+"en": "Urchin"
+},
+{
+"es": "Se ha plantado y va a estallar. ¡Apártate!",
+"en": "It has dug in and is about to blow. Get clear!"
+},
+{
+"es": "Golpe ligero",
+"en": "Light strike"
+},
+{
+"es": "Ropa",
+"en": "Clothes"
+},
+{
+"es": "Galerna · pintura",
+"en": "Galerna · paint"
+},
+{
+"es": "Galerna · estela",
+"en": "Galerna · wake"
+},
+{
+"es": "[aria-selected=\"true\"]",
+"en": "[aria-selected=\"true\"]"
+},
+{
+"es": "Maestría",
+"en": "Mastery"
+},
+{
+"es": "de 3",
+"en": "of 3"
+},
+{
+"es": "máquinas hundidas",
+"en": "machines sunk"
+},
+{
+"es": "Vida",
+"en": "Health"
+},
+{
+"es": "Agua de azahar",
+"en": "Orange-blossom water"
+},
+{
+"es": "Gatos",
+"en": "Cats"
+},
+{
+"es": "\" aria-selected=\"",
+"en": "\" aria-selected=\""
+},
+{
+"es": "Daño",
+"en": "Damage"
+},
+{
+"es": "Ritmo",
+"en": "Speed"
+},
+{
+"es": "Alcance",
+"en": "Reach"
+},
+{
+"es": "Escora",
+"en": "List"
+},
+{
+"es": "\" data-id=\"",
+"en": "\" data-id=\""
+},
+{
+"es": "\" aria-pressed=\"",
+"en": "\" aria-pressed=\""
+},
+{
+"es": "aria-disabled=\"true\"",
+"en": "aria-disabled=\"true\""
+},
+{
+"es": "Se compra en:",
+"en": "Sold at:"
+},
+{
+"es": "En uso",
+"en": "In use"
+},
+{
+"es": "Tuyo",
+"en": "Owned"
+},
+{
+"es": "perlas de sal",
+"en": "salt pearls"
+},
+{
+"es": "de 5\">",
+"en": "of 5\">"
+},
+{
+"es": "Puestas",
+"en": "Equipped"
+},
+{
+"es": "Puesta",
+"en": "Equipped"
+},
+{
+"es": "En la otra casilla",
+"en": "In the other slot"
+},
+{
+"es": "» se compra en",
+"en": "» is sold at"
+},
+{
+"es": "la tienda",
+"en": "the shop"
+},
+{
+"es": "Tejares · Avería",
+"en": "Tejares · Breakdown"
+},
+{
+"es": "Próxima parada:",
+"en": "Next stop:"
+},
+{
+"es": "700 38px system-ui, sans-serif",
+"en": "700 38px system-ui, sans-serif"
+},
+{
+"es": "Sigue hacia el faro, no te pares",
+"en": "Keep going to the lighthouse, don't stop"
+},
+{
+"es": "Llega al faro",
+"en": "Reach the lighthouse"
+},
+{
+"es": "Media vuelta:|[rompiente]|la Rompiente",
+"en": "Turn around:|[rompiente]|the Breaker"
+},
+{
+"es": "Rompe la Ola Cero",
+"en": "Break Wave Zero"
+},
+{
+"es": "Nueve días frenando ese mar a mano, y apareces tú con la ropa mojada.",
+"en": "Nine days holding that sea back by hand, and you turn up in wet clothes."
+},
+{
+"es": "Había tráfico. Suéltalo, Ilda: ya lo llevo yo.",
+"en": "There was traffic. Let go, Ilda: I've got it now."
+},
+{
+"es": "Escucha. Eso eran olas.",
+"en": "Listen. Those were waves."
+},
+{
+"es": "Y aquello, el sol. Casi no me acordaba.",
+"en": "And that's the sun. I'd almost forgotten."
+},
+{
+"es": "Ninguno",
+"en": "None"
+},
+{
+"es": "Blanco y negro",
+"en": "Black and white"
+},
+{
+"es": "grayscale(1) contrast(1.15)",
+"en": "grayscale(1) contrast(1.15)"
+},
+{
+"es": "Cálido",
+"en": "Warm"
+},
+{
+"es": "sepia(.35) saturate(1.25)",
+"en": "sepia(.35) saturate(1.25)"
+},
+{
+"es": "hue-rotate(-12deg) saturate(1.2) brightness(.96)",
+"en": "hue-rotate(-12deg) saturate(1.2) brightness(.96)"
+},
+{
+"es": "Neón",
+"en": "Neon"
+},
+{
+"es": "saturate(1.6) contrast(1.12)",
+"en": "saturate(1.6) contrast(1.12)"
+},
+{
+"es": "Pantalla completa",
+"en": "Full screen"
+},
+{
+"es": "También con F11. Este ajuste no se guarda",
+"en": "Also with F11. This setting is not saved"
+},
+{
+"es": "(display-mode: fullscreen)",
+"en": "(display-mode: fullscreen)"
+},
+{
+"es": "Mostrar a Vega",
+"en": "Show Vega"
+},
+{
+"es": "Ocultar a Vega",
+"en": "Hide Vega"
+},
+{
+"es": "Quitar franjas",
+"en": "Remove bars"
+},
+{
+"es": "Franjas de cine",
+"en": "Cinema bars"
+},
+{
+"es": "Space",
+"en": "Space"
+},
+{
+"es": "NINTH WAVE",
+"en": "NINTH WAVE"
+},
+{
+"es": "Foto guardada en la carpeta Descargas de tu ordenador:",
+"en": "Photo saved to your computer's Downloads folder:"
+},
+{
+"es": "No se ha podido guardar la foto.",
+"en": "The photo could not be saved."
+},
+{
+"es": "Gente: no se ha podido leer un mapa",
+"en": "People: could not read a map"
+},
+{
+"es": "Gente: no se han podido cargar los modelos",
+"en": "People: could not load the models"
+},
+{
+"es": "Cuarta ola",
+"en": "Fourth wave"
+},
+{
+"es": "Pasas de 3 a 4 cargas de Espuma.",
+"en": "You go from 3 to 4 Foam charges."
+},
+{
+"es": "Sal en la piel",
+"en": "Salt on the skin"
+},
+{
+"es": "25 puntos más de vida",
+"en": "25 more health points"
+},
+{
+"es": "Doble Géiser",
+"en": "Double Geyser"
+},
+{
+"es": "El segundo Géiser en el aire cuesta un 50 % menos.",
+"en": "The second Geyser in the air costs 50 % less."
+},
+{
+"es": "Roce largo",
+"en": "Long graze"
+},
+{
+"es": "Recarga la Espuma a 18 m de las fachadas",
+"en": "Recharges Foam within 18 m of façades"
+},
+{
+"es": "Ojo del Remolino",
+"en": "Eye of the Whirlpool"
+},
+{
+"es": "El alcance del Remolino pasa de 12 a 18 m.",
+"en": "Whirlpool reach goes from 12 to 18 m."
+},
+{
+"es": "Resaca",
+"en": "Undertow"
+},
+{
+"es": "La esquiva perfecta devuelve 25 de Marea",
+"en": "A perfect dodge returns 25 Tide"
+},
+{
+"es": "Martillo de mar",
+"en": "Sea hammer"
+},
+{
+"es": "El golpe en picado y el Desplome levantan una onda de 10 m",
+"en": "The dive strike and the Slam raise a 10 m shockwave"
+},
+{
+"es": "Séptima ola",
+"en": "Seventh wave"
+},
+{
+"es": "Tras 7 de racha, la próxima Rompiente cuesta 50 de Marea en vez de 100.",
+"en": "After a streak of 7, the next Breaker costs 50 Tide instead of 100."
+},
+{
+"es": "(prefers-reduced-motion: reduce)",
+"en": "(prefers-reduced-motion: reduce)"
+},
+{
+"es": "Minus",
+"en": "Minus"
+},
+{
+"es": "Equal",
+"en": "Equal"
+},
+{
+"es": "Corriente",
+"en": "Current"
+},
+{
+"es": "M12 35h16l-4-17h-8ZM14 18V10l6-5 6 5v8M4 10l6 3-6 3M36 10l-6 3 6 3",
+"en": "M12 35h16l-4-17h-8ZM14 18V10l6-5 6 5v8M4 10l6 3-6 3M36 10l-6 3 6 3"
+},
+{
+"es": "Aleta",
+"en": "Fin"
+},
+{
+"es": "Buceas un 30 % más rápido y sales del agua en delfín con 3 m/s más.",
+"en": "You swim 30 % faster underwater and dolphin-leap out 3 m/s faster."
+},
+{
+"es": "M7 30Q17 16 15 6l18 10Q19 20 15 34ZM13 26l11-10",
+"en": "M7 30Q17 16 15 6l18 10Q19 20 15 34ZM13 26l11-10"
+},
+{
+"es": "Bruma larga",
+"en": "Long Mist"
+},
+{
+"es": "Al planear, caes a 3,5 m/s en vez de 4 (peleando, a 1,8 en vez de 2,5).",
+"en": "When gliding, you fall at 3.5 m/s instead of 4 (in combat, 1.8 instead of 2.5)."
+},
+{
+"es": "Delfín encadenado",
+"en": "Chained dolphin"
+},
+{
+"es": "Cada salto de delfín recarga 1 de Espuma, incluso si abres una ola al salir.",
+"en": "Each dolphin leap recharges 1 Foam, even if you open a wave on the way out."
+},
+{
+"es": "Quinta ola",
+"en": "Fifth wave"
+},
+{
+"es": "Ganas otra carga de Espuma, hasta un total de 5.",
+"en": "You gain another Foam charge, up to a total of 5."
+},
+{
+"es": "Estela viva",
+"en": "Living wake"
+},
+{
+"es": "Conservas la racha de Oleaje durante 4 s en el suelo en vez de 2.",
+"en": "You keep your Swell streak for 4 s on the ground instead of 2."
+},
+{
+"es": "Pies de espuma",
+"en": "Foam feet"
+},
+{
+"es": "Puedes encadenar 4 esquivas en vez de 3.",
+"en": "You can chain 4 dodges instead of 3."
+},
+{
+"es": "Cuarto toque",
+"en": "Fourth hit"
+},
+{
+"es": "La cadena de patadas termina con un cuarto golpe de 22 de daño.",
+"en": "The kick chain ends with a fourth strike for 22 damage."
+},
+{
+"es": "Contra de resaca",
+"en": "Undertow counter"
+},
+{
+"es": "El contraataque tras una esquiva perfecta hace el doble de daño.",
+"en": "The counter after a perfect dodge deals double damage."
+},
+{
+"es": "Escora rápida",
+"en": "Fast listing"
+},
+{
+"es": "Tus golpes aumentan la escora un 30 % más.",
+"en": "Your strikes build 30 % more list."
+},
+{
+"es": "M5 28 32 14l-2 12-12 6ZM19 20 12 6l12 6-8 4",
+"en": "M5 28 32 14l-2 12-12 6ZM19 20 12 6l12 6-8 4"
+},
+{
+"es": "Lanzador rápido",
+"en": "Quick launcher"
+},
+{
+"es": "Basta con mantener el golpe fuerte 0,2 s en vez de 0,35 para lanzar a la máquina.",
+"en": "Holding the heavy strike for 0.2 s instead of 0.35 is enough to launch the machine."
+},
+{
+"es": "M11 29 20 5l9 24-9-6ZM16 31v4m8-4v4",
+"en": "M11 29 20 5l9 24-9-6ZM16 31v4m8-4v4"
+},
+{
+"es": "Remate en cadena",
+"en": "Chain finisher"
+},
+{
+"es": "Tras hundir una máquina, haces un 50 % más de daño durante 2 s.",
+"en": "After sinking a machine, you deal 50 % more damage for 2 s."
+},
+{
+"es": "Golpe de relevo",
+"en": "Relay strike"
+},
+{
+"es": "Al intercambiar las armas durante un combo, das un golpe extra de 25 de daño.",
+"en": "Swapping weapons during a combo lands an extra strike for 25 damage."
+},
+{
+"es": "Surtidor hondo",
+"en": "Deep Jet"
+},
+{
+"es": "El depósito del Surtidor pasa de 24 a 36 chorros.",
+"en": "The Jet tank goes from 24 to 36 shots."
+},
+{
+"es": "M8 32V16h24v16ZM20 16V4M10 12 5 7m25 5 5-5M9 24h22",
+"en": "M8 32V16h24v16ZM20 16V4M10 12 5 7m25 5 5-5M9 24h22"
+},
+{
+"es": "Segunda piel",
+"en": "Second skin"
+},
+{
+"es": "Ganas otros 25 puntos de vida, hasta un total de 150.",
+"en": "You gain another 25 health points, up to a total of 150."
+},
+{
+"es": "M20 4 34 9v9q0 11-14 18Q6 29 6 18V9ZM20 12v13m-6-7h12",
+"en": "M20 4 34 9v9q0 11-14 18Q6 29 6 18V9ZM20 12v13m-6-7h12"
+},
+{
+"es": "Tiempo de bajamar",
+"en": "Ebb-tide time"
+},
+{
+"es": "La cámara lenta de la esquiva perfecta dura 1,2 s.",
+"en": "The perfect dodge's slow motion lasts 1.2 s."
+},
+{
+"es": "Faro encendido",
+"en": "Lighthouse lit"
+},
+{
+"es": "Con menos de 20 de vida, recuperas 15 por segundo durante 4 s, una vez por combate.",
+"en": "Below 20 health, you recover 15 per second for 4 s, once per fight."
+},
+{
+"es": "Sube al mareógrafo alto por 25 de Marea.",
+"en": "Climb to the high tide gauge for 25 Tide."
+},
+{
+"es": "Dispara espuma a las Boyas desde lejos.",
+"en": "Fire foam at the Buoys from afar."
+},
+{
+"es": "M4 29l12-12 7 7-12 12ZM21 13l6-6m0 11 8-5m-4 12 6-1",
+"en": "M4 29l12-12 7 7-12 12ZM21 13l6-6m0 11 8-5m-4 12 6-1"
+},
+{
+"es": "Desvía el ataque de la Raya justo al impacto.",
+"en": "Parry the Ray's attack right on impact."
+},
+{
+"es": "M20 4 34 9v9q0 11-14 18Q6 29 6 18V9ZM11 21h16l-7-7m7 7-7 7",
+"en": "M20 4 34 9v9q0 11-14 18Q6 29 6 18V9ZM11 21h16l-7-7m7 7-7 7"
+},
+{
+"es": "Arrasa el grupo con una ola gigante gratis.",
+"en": "Wipe out the group with a free giant wave."
+},
+{
+"es": "Apunta al jardín e impúlsate por 30 de Marea.",
+"en": "Aim at the garden and launch yourself for 30 Tide."
+},
+{
+"es": "Frena el tiempo 4 s para esquivar los haces.",
+"en": "Slow time for 4 s to dodge the beams."
+},
+{
+"es": "Se consigue en la misión",
+"en": "Earned in the mission"
+},
+{
+"es": "Consigue",
+"en": "Earn"
+},
+{
+"es": "en la misión",
+"en": "in the mission"
+},
+{
+"es": "Necesitas el nivel",
+"en": "You need level"
+},
+{
+"es": "Aprende primero «",
+"en": "First learn “"
+},
+{
+"es": "Aprende una habilidad de la fila anterior de",
+"en": "Learn a skill from the previous row of"
+},
+{
+"es": "Te falta 1 punto.",
+"en": "You need 1 more point."
+},
+{
+"es": "Te faltan 2 puntos.",
+"en": "You need 2 more points."
+},
+{
+"es": "No puedes poner la misma arma en las dos casillas.",
+"en": "You can't put the same weapon in both slots."
+},
+{
+"es": "button, input, select, [role=\"switch\"], [tabindex]",
+"en": "button, input, select, [role=\"switch\"], [tabindex]"
+},
+{
+"es": "Partida guardada",
+"en": "Game saved"
+},
+{
+"es": "No se pudo guardar. Pausa para reintentar.",
+"en": "Couldn't save. Pause to retry."
+},
+{
+"es": "input[name=\"op-distancia\"]",
+"en": "input[name=\"op-distancia\"]"
+},
+{
+"es": "© 2026 Raül Torres · Este navegador no deja guardar: la partida se perderá al cerrar.",
+"en": "© 2026 Raül Torres · This browser can't save: your game will be lost when you close it."
+},
+{
+"es": "Continuar",
+"en": "Continue"
+},
+{
+"es": "Jugar",
+"en": "Play"
+},
+{
+"es": "Marabrava, la noche detenida",
+"en": "Marabrava, the stopped night"
+},
+{
+"es": "Fin de la historia · Ha amanecido en Marabrava.",
+"en": "End of the story · Dawn has come to Marabrava."
+},
+{
+"es": "Créditos",
+"en": "Credits"
+},
+{
+"es": "Explorar Marabrava",
+"en": "Explore Marabrava"
+},
+{
+"es": "Volver",
+"en": "Back"
+},
+{
+"es": "¿Empezar una partida nueva?",
+"en": "Start a new game?"
+},
+{
+"es": "¿Borrar la partida?",
+"en": "Delete the save?"
+},
+{
+"es": "Empezar de nuevo",
+"en": "Start over"
+},
+{
+"es": "Borrar partida",
+"en": "Delete save"
+},
+{
+"es": "disabled aria-current=\"true\"",
+"en": "disabled aria-current=\"true\""
+},
+{
+"es": "· aquí",
+"en": "· here"
+},
+{
+"es": "{0} de 5",
+"en": "{0} of 5"
+},
+{
+"es": "Calma en la calle ·",
+"en": "Calm on the street ·"
+},
+{
+"es": "Farola conseguida · Lanza del Paseo con una carga de",
+"en": "Lamppost obtained · Promenade spear with a charge of"
+},
+{
+"es": "Farola · Consigue al menos la plata (",
+"en": "Lamppost · Get at least silver ("
+},
+{
+"es": "perlas) en cada carrera. Llevas",
+"en": "pearls) in every race. You have"
+},
+{
+"es": "a ? 'opacity=\".4\"' : ''}/>",
+"en": "a ? 'opacity=\".4\"' : ''}/>"
+},
+{
+"es": "Has ganado la Farola, la lanza del Paseo.",
+"en": "You've won the Lamppost, the Promenade spear."
+},
+{
+"es": "menos daño y más tiempo para esquivar",
+"en": "less damage and more time to dodge"
+},
+{
+"es": "hay que esquivar y desviar; atacan hasta tres máquinas a la vez",
+"en": "you must dodge and parry; up to three machines attack at once"
+},
+{
+"es": "golpes muy duros, avisos mínimos y hasta cuatro máquinas a la vez",
+"en": "very hard strikes, minimal warnings and up to four machines at once"
+},
+{
+"es": "input[name=\"{0}\"]",
+"en": "input[name=\"{0}\"]"
+},
+{
+"es": "primera persona",
+"en": "first person"
+},
+{
+"es": "Vista actual:",
+"en": "Current view:"
+},
+{
+"es": ". Cambiar a",
+"en": ". Switch to"
+},
+{
+"es": "Cerca",
+"en": "Close"
+},
+{
+"es": "Media",
+"en": "Medium"
+},
+{
+"es": "Lejos",
+"en": "Far"
+},
+{
+"es": "La ola, a",
+"en": "The wave, at"
+},
+{
+"es": "Rompeolas ·",
+"en": "Breakwater ·"
+},
+{
+"es": "Puntería aérea",
+"en": "Aerial aim"
+},
+{
+"es": "Desviar",
+"en": "Parry"
+},
+{
+"es": "Expuesta",
+"en": "Exposed"
+},
+{
+"es": "% de barra",
+"en": "% of bar"
+},
+{
+"es": "Desvío · ×1,6",
+"en": "Parry · ×1.6"
+},
+{
+"es": "#hud-radio-nombre span",
+"en": "#hud-radio-nombre span"
+},
+{
+"es": "Vega",
+"en": "Vega"
+},
+{
+"es": "Corre y salta con|[salto]",
+"en": "Run and jump with|[salto]"
+},
+{
+"es": "Tras saltar desde el suelo, toca otra vez|[salto]|para el doble salto",
+"en": "After jumping off the ground, tap|[salto]|again to double jump"
+},
+{
+"es": "Al caer, mantén|[salto]|y suelta hacia arriba",
+"en": "As you fall, hold|[salto]|and release on the way up"
+},
+{
+"es": "Pulsa|[planeo]|para planear y otra vez para dejarlo",
+"en": "Press|[planeo]|to glide and again to stop"
+},
+{
+"es": "Pulsa|[geiser]|y el Géiser te lanza hacia arriba",
+"en": "Press|[geiser]|and the Geyser launches you upwards"
+},
+{
+"es": "Pulsa|[picado]|para caer en picado",
+"en": "Press|[picado]|to dive"
+},
+{
+"es": "Silencioso",
+"en": "Silent"
+},
+{
+"es": "Aturdida",
+"en": "Stunned"
+},
+{
+"es": "[golpe]| Rematar",
+"en": "[golpe]| Finish"
+},
+{
+"es": ".marca-golpe path",
+"en": ".marca-golpe path"
+},
+{
+"es": "Te busca",
+"en": "Hunting you"
+},
+{
+"es": "Te ha visto",
+"en": "Spotted you"
+},
+{
+"es": "Sospecha",
+"en": "Suspicious"
+},
+{
+"es": "Escondida",
+"en": "Hidden"
+},
+{
+"es": "En penumbra",
+"en": "In shadow"
+},
+{
+"es": "Muy visible",
+"en": "In plain sight"
+},
+{
+"es": "Mantén|[salto]|para subir y |[picado]|para bajar",
+"en": "Hold|[salto]|to rise and |[picado]|to descend"
+},
+{
+"es": "Sube rápido y saldrás volando",
+"en": "Rise fast and you'll fly out"
+},
+{
+"es": "Acércate al muelle para subir",
+"en": "Get close to the dock to climb out"
+},
+{
+"es": "Pulsa|[haz]|para fijar una máquina",
+"en": "Press|[haz]|to lock on to a machine"
+},
+{
+"es": "Para cambiar de máquina, mueve|[mirar]|a un lado",
+"en": "To switch machine, move|[mirar]|sideways"
+},
+{
+"es": "Para cambiar de máquina, pulsa Tab",
+"en": "To switch machine, press Tab"
+},
+{
+"es": "En el aire,|[golpe]|encadena golpes y|[fuerte]|remata contra el suelo",
+"en": "In the air,|[golpe]|chains strikes and|[fuerte]|slams to the ground"
+},
+{
+"es": "En el aire, mantén|[fuerte]|para volver a lanzarla",
+"en": "In the air, hold|[fuerte]|to launch it again"
+},
+{
+"es": "Mira alrededor|[mirar]|y salta del faro|[mover]|[salto]",
+"en": "Look around|[mirar]|and jump off the lighthouse|[mover]|[salto]"
+},
+{
+"es": "Suelta al subir|[salto]",
+"en": "Release on the way up|[salto]"
+},
+{
+"es": "Mantén|[salto]",
+"en": "Hold|[salto]"
+},
+{
+"es": "Mantén|[salto]|y una ola te saca del agua",
+"en": "Hold|[salto]|and a wave lifts you out of the water"
+},
+{
+"es": "Al caer, mantén|[salto]",
+"en": "As you fall, hold|[salto]"
+},
+{
+"es": "Sigue los aros hacia el paseo",
+"en": "Follow the rings to the promenade"
+},
+{
+"es": "Saltar la escena|[escena]",
+"en": "Skip scene|[escena]"
+},
+{
+"es": "Mantén|[salto]|para impulsarte con una ola",
+"en": "Hold|[salto]|to boost yourself with a wave"
+},
+{
+"es": "Acelera hacia una escalerilla para salir del canal",
+"en": "Accelerate towards a ladder to leave the canal"
+},
+{
+"es": "Un choque deja sin fuerza a la Galerna",
+"en": "A crash drains the Galerna's power"
+},
+{
+"es": "Acelera|[acelerar]|Frena|[frenar]|Baja|[moto]",
+"en": "Accelerate|[acelerar]|Brake|[frenar]|Get off|[moto]"
+},
+{
+"es": "En marcha, pulsa|[moto]|para saltar con la velocidad de la moto",
+"en": "While moving, press|[moto]|to jump with the bike's speed"
+},
+{
+"es": "Muévete para levantarte",
+"en": "Move to stand up"
+},
+{
+"es": "[moto]|Sentarse",
+"en": "[moto]|Sit"
+},
+{
+"es": "Pulsa|[moto]|para subir a la Galerna",
+"en": "Press|[moto]|to get on the Galerna"
+},
+{
+"es": "La ola anula el doble salto. Mantén|[salto]|para enlazar otra",
+"en": "The wave cancels the double jump. Hold|[salto]|to chain another"
+},
+{
+"es": "Para volver a hacer un doble salto, salta desde el suelo",
+"en": "To double jump again, jump off the ground"
+},
+{
+"es": "Cerca de las máquinas, mantén|[salto]|al saltar y una ola las tumba",
+"en": "Near machines, hold|[salto]|as you jump and a wave knocks them down"
+},
+{
+"es": "En la carretera, pulsa|[moto]|y la Galerna aparece a tu lado",
+"en": "On the road, press|[moto]|and the Galerna appears beside you"
+},
+{
+"es": "Mueve la palanca derecha y pulsa |[aceptar]| para marcar o quitar",
+"en": "Move the right stick and press |[aceptar]| to mark or unmark"
+},
+{
+"es": "Haz clic o selecciona «Marcar» y usa las flechas y |[aceptar]",
+"en": "Click or select “Mark” and use the arrows and |[aceptar]"
+},
+{
+"es": "Dirigir",
+"en": "Steer"
+},
+{
+"es": "Acelerar",
+"en": "Accelerate"
+},
+{
+"es": "Frenar y dar marcha atrás",
+"en": "Brake and reverse"
+},
+{
+"es": "Derrapar",
+"en": "Drift"
+},
+{
+"es": "Turbo",
+"en": "Turbo"
+},
+{
+"es": "Mantener para impulsar la moto con una ola",
+"en": "Hold to boost the bike with a wave"
+},
+{
+"es": "Caballito al acelerar",
+"en": "Wheelie when accelerating"
+},
+{
+"es": "Bajarse",
+"en": "Get off"
+},
+{
+"es": ".ranura[data-col=\"{0}\"]",
+"en": ".ranura[data-col=\"{0}\"]"
+},
+{
+"es": "© 2026 Raül Torres",
+"en": "© 2026 Raül Torres"
+},
+{
+"es": "Interior sin «",
+"en": "Interior without «"
+},
+{
+"es": "\" data-z=\"",
+"en": "\" data-z=\""
+},
+{
+"es": "\" x=\"-18\" y=\"-18\" width=\"36\" height=\"36\" color=\"#e8fffb\"/>",
+"en": "\" x=\"-18\" y=\"-18\" width=\"36\" height=\"36\" color=\"#e8fffb\"/>"
+},
+{
+"es": ") scale(",
+"en": ") scale("
+},
+{
+"es": "El badajo",
+"en": "The clapper"
+},
+{
+"es": "En lo alto del Campanario Mudo, en Tejares.",
+"en": "At the top of the Silent Belfry, in Tejares."
+},
+{
+"es": "Vega, he envuelto el badajo en tu bufanda para que no despertara a nadie al bajarlo. Ahora que estoy arriba me acuerdo de que la escalera la quitaron el jueves. Hazme el favor de llevártelo. Y abrígate al bajar.",
+"en": "Vega, I wrapped the clapper in your scarf so it wouldn't wake anyone on the way down. Now that I'm up here I remember they took the ladder away on Thursday. Do me a favour and take it with you. And wrap up warm on the way down."
+},
+{
+"es": "Campanario Mudo",
+"en": "Silent Belfry"
+},
+{
+"es": "Campanario Mudo · Sal por la planta baja",
+"en": "Silent Belfry · Leave by the ground floor"
+},
+{
+"es": "Sube por la pared del fondo y salta hacia la carta de Ilda",
+"en": "Climb the back wall and jump towards Ilda's letter"
+},
+{
+"es": "Invernadero de las Mareas",
+"en": "Tidal Greenhouse"
+},
+{
+"es": "Para Calma, un tomate sin etiqueta es contrabando. Hay tres Cizallas: si cortan seis plantas, adiós cosecha.",
+"en": "To Calma, an unlabelled tomato is contraband. There are three Shears: if they cut six plants, the harvest is gone."
+},
+{
+"es": "Invernadero de las Mareas · Explora las acequias",
+"en": "Tidal Greenhouse · Explore the channels"
+},
+{
+"es": "E2 · Cizallas",
+"en": "E2 · Shears"
+},
+{
+"es": "· Plantas cortadas",
+"en": "· Plants cut"
+},
+{
+"es": "Cosecha perdida",
+"en": "Harvest lost"
+},
+{
+"es": "Inténtalo de nuevo",
+"en": "Try again"
+},
+{
+"es": "Un remo de dos palas para barrer grupos enteros",
+"en": "A two-bladed oar to sweep whole groups"
+},
+{
+"es": "Cosecha a salvo · Explora las acequias",
+"en": "Harvest safe · Explore the channels"
+},
+{
+"es": "He dejado el remo junto a la acequia. Es tuyo. Y si vuelves en junio, te guardo los primeros tomates.",
+"en": "I've left the oar by the channel. It's yours. And if you come back in June, I'll save you the first tomatoes."
+},
+{
+"es": "Cizallas en el invernadero",
+"en": "Shears in the greenhouse"
+},
+{
+"es": "+300 XP · 10 perlas de sal",
+"en": "+300 XP · 10 salt pearls"
+},
+{
+"es": "Protege las plantas",
+"en": "Protect the plants"
+},
+{
+"es": "Nave de Ensayos",
+"en": "Trial Hall"
+},
+{
+"es": "Grado",
+"en": "Grade"
+},
+{
+"es": "de 5 ·",
+"en": "of 5 ·"
+},
+{
+"es": "Entra en el círculo central para el grado",
+"en": "Step into the central circle for grade"
+},
+{
+"es": "Nave de Ensayos · Cinco grados superados",
+"en": "Trial Hall · Five grades cleared"
+},
+{
+"es": "Sal de la Nave y busca a Bonanza en el Astillero",
+"en": "Leave the Hall and find Bonanza in El Astillero"
+},
+{
+"es": "de 5",
+"en": "of 5"
+},
+{
+"es": "Bonanza te espera en el patio. Te lo marco en el mapa.",
+"en": "Bonanza is waiting in the yard. I'll mark it on your map."
+},
+{
+"es": "Rompe el último cerrojo",
+"en": "Break the last bolt"
+},
+{
+"es": "Rompe los cerrojos rojos: quedan",
+"en": "Break the red bolts: remaining"
+},
+{
+"es": "Mantén|[salto]|para abrir una ola y la corriente te lanza",
+"en": "Hold|[salto]|to open a wave and the current launches you"
+},
+{
+"es": "Ponte delante del Dique",
+"en": "Get in front of El Dique"
+},
+{
+"es": "¡Ahora! Abre una ola contra la turbina",
+"en": "Now! Open a wave against the turbine"
+},
+{
+"es": "El Dique abre el pecho: va a aspirar",
+"en": "El Dique opens its chest: it's about to inhale"
+},
+{
+"es": "Aguanta hasta que abra el pecho",
+"en": "Hold on until it opens its chest"
+},
+{
+"es": "El brazo se ha clavado: sube por él hasta la cabina",
+"en": "The arm is stuck: climb it to the cab"
+},
+{
+"es": "Esquiva el brazo hasta que se clave",
+"en": "Dodge the arm until it sticks"
+},
+{
+"es": "Bonanza",
+"en": "Bonanza"
+},
+{
+"es": "Tajo",
+"en": "Slash"
+},
+{
+"es": "Réplica fuerte",
+"en": "Heavy riposte"
+},
+{
+"es": "Réplica ligera",
+"en": "Light riposte"
+},
+{
+"es": "Abanico",
+"en": "Fan"
+},
+{
+"es": "¡Remata a Bonanza!",
+"en": "Finish Bonanza!"
+},
+{
+"es": "Cambia de combo o de arma",
+"en": "Change combo or weapon"
+},
+{
+"es": "La Nave de Ensayos",
+"en": "The Trial Hall"
+},
+{
+"es": "Encargo 3",
+"en": "Job 3"
+},
+{
+"es": "Copia lenta · Corta los golpes blancos",
+"en": "Slow copy · Cut off the white strikes"
+},
+{
+"es": "Golpe fuerte|[fuerte]|· Esquiva|[esquiva]",
+"en": "Heavy strike|[fuerte]|· Dodge|[esquiva]"
+},
+{
+"es": "Calma lo llama Bonanza. Cuando veas el aro blanco, dale fuerte. Si tiene dientes, esquiva y devuelve el golpe.",
+"en": "Calma calls it Bonanza. When you see the white ring, hit it hard. If it has teeth, dodge and strike back."
+},
+{
+"es": "Espejo · Varía los golpes",
+"en": "Mirror · Vary your strikes"
+},
+{
+"es": "Intercambia las armas con|[intercambia]",
+"en": "Swap weapons with|[intercambia]"
+},
+{
+"es": "Te está copiando, Vega. Si repites la jugada, te la parará.",
+"en": "It's copying you, Vega. Repeat a move and it'll stop it."
+},
+{
+"es": "Marea alta · Esquiva los cortes",
+"en": "High tide · Dodge the slashes"
+},
+{
+"es": "Bucea con|[picado]|o salta el barrido",
+"en": "Dive with|[picado]|or jump the sweep"
+},
+{
+"es": "¡Se inunda la nave! Pasa bajo el filo y remata a Bonanza cuando vuelque.",
+"en": "The hall is flooding! Duck under the blade and finish Bonanza when it tips over."
+},
+{
+"es": "Ha aprendido todos tus golpes. Le ha faltado aprender a nadar.",
+"en": "It learned every strike you have. Shame it never learned to swim."
+},
+{
+"es": "El Calado",
+"en": "El Calado"
+},
+{
+"es": "Cadena",
+"en": "Chain"
+},
+{
+"es": "Grúa",
+"en": "Crane"
+},
+{
+"es": "¡Ahora! Lanza el Géiser de fondo",
+"en": "Now! Fire the deep Geyser"
+},
+{
+"es": "Bucea hasta debajo del casco",
+"en": "Dive beneath the hull"
+},
+{
+"es": "Baja con|[picado]|y pulsa|[geiser]",
+"en": "Go down with|[picado]|and press|[geiser]"
+},
+{
+"es": "Bucea y rompe los anclajes",
+"en": "Dive and break the moorings"
+},
+{
+"es": "Rompe los anclajes",
+"en": "Break the moorings"
+},
+{
+"es": "Cables ·",
+"en": "Cables ·"
+},
+{
+"es": "· Señal",
+"en": "· Signal"
+},
+{
+"es": "Sube por el casco hasta la cabina",
+"en": "Climb the hull to the cab"
+},
+{
+"es": "Rompe la cabina",
+"en": "Break the cab"
+},
+{
+"es": "Mordisco",
+"en": "Bite"
+},
+{
+"es": "Encargo 4",
+"en": "Job 4"
+},
+{
+"es": "Rompe los cuatro anclajes",
+"en": "Break the four moorings"
+},
+{
+"es": "Bucea con|[picado]|o salta con|[salto]",
+"en": "Dive with|[picado]|or jump with|[salto]"
+},
+{
+"es": "La draga ha taponado el canal. Tiene cuatro anclajes. Dos están sumergidos. Pasa por debajo de la cadena.",
+"en": "The dredger has plugged the canal. It has four moorings. Two are underwater. Go under the chain."
+},
+{
+"es": "Fango · Corta los tres cables",
+"en": "Mud · Cut the three cables"
+},
+{
+"es": "Sigue el sonido bajo el agua y corta con|[golpe]",
+"en": "Follow the sound underwater and cut with|[golpe]"
+},
+{
+"es": "¿Oyes esas tres notas? Cada una viene de un cable. Si suena más fuerte, vas bien.",
+"en": "Hear those three notes? Each comes from a cable. If it gets louder, you're on track."
+},
+{
+"es": "Escorada · Rompe la cabina",
+"en": "Listing · Break the cab"
+},
+{
+"es": "Corre por el casco y golpea con|[fuerte]",
+"en": "Run along the hull and hit with|[fuerte]"
+},
+{
+"es": "Ahora puedes subir por el costado. Rompe la cabina y empuja desde abajo con un Géiser de fondo.",
+"en": "Now you can climb up the side. Break the cab and push from below with a deep Geyser."
+},
+{
+"es": "El canal vuelve a correr. Las algas de la draga te servirán de látigo.",
+"en": "The canal is flowing again. The dredger's seaweed will make you a whip."
+},
+{
+"es": ", en moto)",
+"en": ", by bike)"
+},
+{
+"es": "(andén norte de Tejares)",
+"en": "(Tejares north platform)"
+},
+{
+"es": "(faltan ensayos)",
+"en": "(trials pending)"
+},
+{
+"es": "(dársena sur)",
+"en": "(south dock)"
+},
+{
+"es": "· Después: carrera A favor de la corriente.",
+"en": "· Next: the With the Current race."
+},
+{
+"es": "Vuelve a la pelea",
+"en": "Get back in the fight"
+},
+{
+"es": "Sargazo",
+"en": "Sargazo"
+},
+{
+"es": "El látigo de la draga. Enreda a las máquinas y llega el doble bajo el agua.",
+"en": "The dredger's whip. It tangles machines and reaches twice as far underwater."
+},
+{
+"es": "El Dique",
+"en": "El Dique"
+},
+{
+"es": "▲ Esquiva",
+"en": "▲ Dodge"
+},
+{
+"es": "○ Corta",
+"en": "○ Cut"
+},
+{
+"es": "¡Aturdida!",
+"en": "Stunned!"
+},
+{
+"es": "Bloqueo",
+"en": "Block"
+},
+{
+"es": "Toca las campanas en orden: {0} de 4",
+"en": "Ring the bells in order: {0} of 4"
+},
+{
+"es": "Esa no: sigue a la que suena",
+"en": "Wrong one: follow the ringing"
+},
+{
+"es": "Rompe el cabrestante rojo",
+"en": "Break the red winch"
+},
+{
+"es": "Suelta el último jardín",
+"en": "Release the last garden"
+},
+{
+"es": "perla de sal",
+"en": "salt pearl"
+},
+{
+"es": "Carrera ·",
+"en": "Race ·",
+"trozo": true
+},
+{
+"es": ". Entra en el círculo",
+"en": ". Step into the circle"
+},
+{
+"es": "Nueva carrera",
+"en": "New race"
+},
+{
+"es": "¡Ya!",
+"en": "Go!"
+},
+{
+"es": "Aro",
+"en": "Ring",
+"trozo": true
+},
+{
+"es": "perlas hasta",
+"en": "pearls under"
+},
+{
+"es": "Sin marca: llega a la meta cuando quieras",
+"en": "No time target: finish whenever you like"
+},
+{
+"es": "Marca de 10 perlas: la mejor",
+"en": "10-pearl time: the best"
+},
+{
+"es": "Marca de",
+"en": "Mark of"
+},
+{
+"es": "Sin marca esta vez",
+"en": "No time target met this time"
+},
+{
+"es": "Ya tenías estas perlas",
+"en": "You already had these pearls"
+},
+{
+"es": "Mejor tiempo:",
+"en": "Best time:"
+},
+{
+"es": "Nuevo mejor tiempo",
+"en": "New best time"
+},
+{
+"es": "Para",
+"en": "For"
+},
+{
+"es": "Se acabó el tiempo",
+"en": "Time's up"
+},
+{
+"es": "Puedes repetirla cuando quieras",
+"en": "You can replay it whenever you like"
+},
+{
+"es": "Patrulla",
+"en": "Patrol"
+},
+{
+"es": "Queda 1 máquina",
+"en": "1 machine left"
+},
+{
+"es": "Quedan",
+"en": "Remaining:"
+},
+{
+"es": "Patrulla vencida",
+"en": "Patrol defeated"
+},
+{
+"es": "Se ha quedado atrás. Seguirá aquí",
+"en": "You left it behind. It'll still be here"
+},
+{
+"es": "Patrullas",
+"en": "Patrols"
+},
+{
+"es": "Las 8 patrullas vencidas. El aire está más limpio",
+"en": "All 8 patrols defeated. The air is cleaner"
+},
+{
+"es": "Carta de Ilda ·",
+"en": "Letter from Ilda ·"
+},
+{
+"es": "Carta",
+"en": "Letter"
+},
+{
+"es": "Cartas de Ilda",
+"en": "Ilda's letters"
+},
+{
+"es": "Las 6 encontradas",
+"en": "All 6 found"
+},
+{
+"es": "Leer",
+"en": "Read"
+},
+{
+"es": "Carreras",
+"en": "Races"
+},
+{
+"es": "de 40 perlas",
+"en": "of 40 pearls"
+},
+{
+"es": "de 8",
+"en": "of 8"
+},
+{
+"es": "Cartas",
+"en": "Letters"
+},
+{
+"es": "Carreras, patrullas, cartas y perlas de la ciudad completadas",
+"en": "City races, patrols, letters and pearls completed"
+},
+{
+"es": "Carreras ·",
+"en": "Races ·"
+},
+{
+"es": "Patrullas ·",
+"en": "Patrols ·"
+},
+{
+"es": "Cartas ·",
+"en": "Letters ·"
+},
+{
+"es": "Perlas de la ciudad ·",
+"en": "City pearls ·"
+},
+{
+"es": "de 10 perlas",
+"en": "of 10 pearls"
+},
+{
+"es": "Sin correr",
+"en": "Not run yet"
+},
+{
+"es": "Se abre más adelante",
+"en": "Opens later on"
+},
+{
+"es": "Vuelta a la Lonja",
+"en": "Lap of La Lonja",
+"trozo": true
+},
+{
+"es": "Tres calles arriba",
+"en": "Three streets up",
+"trozo": true
+},
+{
+"es": "Sin pisar una teja",
+"en": "Not a tile touched",
+"trozo": true
+},
+{
+"es": "El Vergel en curvas",
+"en": "Winding El Vergel",
+"trozo": true
+},
+{
+"es": "Azotea de la subasta",
+"en": "Auction rooftop"
+},
+{
+"es": "Terraza del Vergel",
+"en": "Vergel Terrace"
+},
+{
+"es": "Paseo de poniente",
+"en": "West Promenade"
+},
+{
+"es": "Plaza de Tejares",
+"en": "Tejares Square"
+},
+{
+"es": "Cubierta del taller",
+"en": "Workshop roof"
+},
+{
+"es": "Cornisa alta",
+"en": "High ledge"
+},
+{
+"es": "Mirador del Vergel",
+"en": "Vergel viewpoint"
+},
+{
+"es": "Nave del norte",
+"en": "North warehouse"
+},
+{
+"es": "La Lonja",
+"en": "La Lonja"
+},
+{
+"es": "Tres sardinas",
+"en": "Three sardines"
+},
+{
+"es": "En una azotea larga, al norte de la Lonja, mirando al mar abierto.",
+"en": "On a long rooftop north of La Lonja, facing the open sea."
+},
+{
+"es": "Vega, el puesto de la Lonja ya solo cobra por pantalla y tú sigues yendo con monedas. Te he dejado pagadas tres sardinas. Si te dan dos, es que el pescadero ya ha cenado.",
+"en": "Vega, the stall at La Lonja only takes screen payments now and you still turn up with coins. I've paid for three sardines for you. If you get two, the fishmonger has already had dinner."
+},
+{
+"es": "Las Agujas",
+"en": "Las Agujas"
+},
+{
+"es": "Desde arriba",
+"en": "From above"
+},
+{
+"es": "En la azotea más alta del sur de Las Agujas.",
+"en": "On the highest rooftop in the south of Las Agujas."
+},
+{
+"es": "Desde aquí solo se ven pantallas, pero la gente está debajo. Cuando algo te venga grande, sube a mirarlo y luego baja. Quien se queda arriba acaba olvidando los nombres.",
+"en": "From here you only see screens, but the people are underneath. When something feels too big, come up and look at it, then go back down. Those who stay up here end up forgetting the names."
+},
+{
+"es": "Cuarenta y una tejas",
+"en": "Forty-one tiles"
+},
+{
+"es": "En una casa alta, en la esquina este de Tejares.",
+"en": "On a tall house, at the east corner of Tejares."
+},
+{
+"es": "Este mes has roto cuarenta y una tejas. Bueno, cuarenta: la otra la rompí yo, que quería saber qué le veías a esto de correr por los tejados. Ya lo sé. No se lo digas a nadie.",
+"en": "This month you've broken forty-one tiles. Well, forty: I broke the other one, wanting to know what you see in this running over rooftops. Now I know. Don't tell anyone."
+},
+{
+"es": "El Vergel",
+"en": "El Vergel"
+},
+{
+"es": "El limonero",
+"en": "The lemon tree"
+},
+{
+"es": "En una azotea pequeña, en medio de El Vergel.",
+"en": "On a small rooftop, in the middle of El Vergel."
+},
+{
+"es": "El limonero del faro no aguantaba la sal y lo planté aquí. Dos veranos sin una flor y este año, tres limones. No lo cuentes en el puerto, que solo conocen el limón de bote y se van a asustar.",
+"en": "The lemon tree at the lighthouse couldn't take the salt, so I planted it here. Two summers without a flower and this year, three lemons. Don't tell them at the harbour: they only know bottled lemon and it'll scare them."
+},
+{
+"es": "Astillero",
+"en": "Astillero"
+},
+{
+"es": "La luz encendida",
+"en": "The light left on"
+},
+{
+"es": "En lo alto de un muro estrecho, al sur del Astillero.",
+"en": "On top of a narrow wall, south of El Astillero."
+},
+{
+"es": "Una farera no manda en el mar: solo enseña dónde está la costa. Si una noche no ves mi luz, no salgas a buscarme a oscuras. Enciende la tuya.",
+"en": "A lighthouse keeper doesn't rule the sea: she only shows where the coast is. If one night you can't see my light, don't come looking for me in the dark. Light your own."
+},
+{
+"es": "700 104px system-ui, sans-serif",
+"en": "700 104px system-ui, sans-serif"
+},
+{
+"es": "#mapa-isla [data-barrio]",
+"en": "#mapa-isla [data-barrio]"
+},
+{
+"es": "Vuelta a Marabrava",
+"en": "Lap of Marabrava"
+},
+{
+"es": "Contrarreloj",
+"en": "Time trial"
+},
+{
+"es": "Del Paseo a Gradas sin dejarte ningún aro",
+"en": "From the Promenade to Gradas without missing a ring"
+},
+{
+"es": "Ocho aros hasta Gradas. A ver qué tal se te dan las curvas. Si te bajas, llama a la moto desde la carretera.",
+"en": "Eight rings to Gradas. Let's see how you handle the bends. If you get off, call the bike from the road."
+},
+{
+"es": "¡Ocho de ocho! Y la Galerna sigue de una pieza.",
+"en": "Eight out of eight! And the Galerna is still in one piece."
+},
+{
+"es": "Boyas sueltas",
+"en": "Loose Buoys"
+},
+{
+"es": "Persecución",
+"en": "Chase"
+},
+{
+"es": "Embiste a las tres Boyas antes de que se escapen",
+"en": "Ram the three Buoys before they get away"
+},
+{
+"es": "Llevan tu cara grabada. Coge velocidad y embístelas; si te bajas, llama a la Galerna desde la carretera.",
+"en": "They've got your face on record. Pick up speed and ram them; if you get off, call the Galerna from the road."
+},
+{
+"es": "Paseo despejado. Para Calma vuelves a no ser nadie. Tómatelo como un cumplido.",
+"en": "Promenade clear. To Calma you're nobody again. Take it as a compliment."
+},
+{
+"es": "Estampida",
+"en": "Stampede"
+},
+{
+"es": "Paseo, lado de La Lonja",
+"en": "Promenade, La Lonja side"
+},
+{
+"es": "Embiste a las cinco Boyas. Son muy rápidas y van haciendo eses",
+"en": "Ram the five Buoys. They're very fast and they weave"
+},
+{
+"es": "Cinco de golpe y con prisa. Usa el turbo en las rectas y no las sigas en sus eses: córtales el paso.",
+"en": "Five at once and in a hurry. Use the boost on the straights and don't follow their weaving: cut them off."
+},
+{
+"es": "Cinco de cinco. El Paseo es tuyo otra vez; a ver cuánto les dura el susto.",
+"en": "Five out of five. The Promenade is yours again; let's see how long they stay scared."
+},
+{
+"es": "Marea de púas",
+"en": "Spike Tide"
+},
+{
+"es": "Oleadas",
+"en": "Waves"
+},
+{
+"es": "centro del Paseo",
+"en": "middle of the Promenade"
+},
+{
+"es": "Aguanta tres oleadas en el Paseo",
+"en": "Survive 3 waves on the Promenade"
+},
+{
+"es": "Segunda oleada",
+"en": "Second wave"
+},
+{
+"es": "Última oleada",
+"en": "Last wave"
+},
+{
+"es": "Cuando el Erizo se plante, apártate con|[esquiva]|y después golpéalo con|[golpe]",
+"en": "When the Urchin digs in, get clear with|[esquiva]|and then hit it with|[golpe]"
+},
+{
+"es": "Cuando el Percebe se abra, golpéalo con|[golpe]",
+"en": "When the Barnacle opens, hit it with|[golpe]"
+},
+{
+"es": "El Ancla lleva el escudo delante. Rodéala o levántala con|[geiser]",
+"en": "The Anchor carries its shield in front. Go round it or lift it with|[geiser]"
+},
+{
+"es": "Vienen por oleadas. Al Erizo puedes pegarle mientras rueda, pero cuando se planta estalla: apártate y remátalo después.",
+"en": "They come in waves. You can hit the Urchin while it rolls, but when it digs in it blows: get clear and finish it afterwards."
+},
+{
+"es": "Eso de la concha es un Percebe. Se abre para disparar y es entonces cuando le duele.",
+"en": "That thing with the shell is a Barnacle. It opens to shoot, and that's when it hurts."
+},
+{
+"es": "Tres oleadas y sigues en pie. El Paseo ya tiene quien lo guarde.",
+"en": "Three waves and you're still standing. The Promenade has someone to guard it now."
+},
+{
+"es": "Sin hacer ruido",
+"en": "Without a sound"
+},
+{
+"es": "Sigilo",
+"en": "Stealth"
+},
+{
+"es": "muelle de levante",
+"en": "east quay"
+},
+{
+"es": "Hunde a las cuatro vigías del muelle sin que ninguna te vea",
+"en": "Sink the four lookouts on the quay without any of them seeing you"
+},
+{
+"es": "Cuatro vigías en el muelle. Agáchate, pégate a las fachadas y llega por la espalda. Las que hundas ya no vuelven.",
+"en": "Four lookouts on the quay. Crouch, hug the walls and come from behind. The ones you sink don't come back."
+},
+{
+"es": "Ni una alarma. En Calma creerán que se han apagado solas.",
+"en": "Not one alarm. Calma will think they switched off by themselves."
+},
+{
+"es": "Polizones",
+"en": "Stowaways"
+},
+{
+"es": "Encargo de Tejares",
+"en": "Tejares job"
+},
+{
+"es": "Sube al vagón central en Tejares",
+"en": "Board the middle carriage at Tejares"
+},
+{
+"es": "El tren está parado en Tejares y las Boyas cobran por abrir las puertas. ¿Te pilla de paso?",
+"en": "The train is stopped at Tejares and the Buoys are charging to open the doors. Is it on your way?"
+},
+{
+"es": "Echa a las máquinas del vagón sin asustar más a la gente",
+"en": "Throw the machines out of the carriage without scaring people any more"
+},
+{
+"es": "Ya se oye el motor. Gracias, Vega.",
+"en": "I can hear the engine. Thanks, Vega."
+},
+{
+"es": "La noche que no acaba",
+"en": "The night that never ends"
+},
+{
+"es": "Misión 1",
+"en": "Mission 1"
+},
+{
+"es": "Latido 1 de 5 recuperado",
+"en": "Heartbeat 1 of 5 recovered"
+},
+{
+"es": "La noche avanza: la luna empieza a bajar",
+"en": "The night moves on: the moon starts to sink"
+},
+{
+"es": "Enciende el mareógrafo de Las Agujas",
+"en": "Switch on the Las Agujas tide gauge"
+},
+{
+"es": "Corre hacia la fachada y pulsa|[salto]",
+"en": "Run at the wall and press|[salto]"
+},
+{
+"es": "Vega, enciende los tres mareógrafos de Ilda. Empieza por Las Agujas.",
+"en": "Vega, switch on Ilda's three tide gauges. Start with Las Agujas."
+},
+{
+"es": "Enciende el mareógrafo alto",
+"en": "Switch on the high tide gauge"
+},
+{
+"es": "Marca cero. Nueve días sin olas y sin que amanezca.",
+"en": "It reads zero. Nine days with no waves and no dawn."
+},
+{
+"es": "El segundo está detrás de la torre de Calma.",
+"en": "The second one is behind the Calma tower."
+},
+{
+"es": "Baja al mareógrafo de la Lonja",
+"en": "Go down to the La Lonja tide gauge"
+},
+{
+"es": "En el aire, pulsa|[planeo]|para planear y otra vez para dejarlo",
+"en": "In the air, press|[planeo]|to glide and again to stop"
+},
+{
+"es": "Registro uno, fuera de la red. Mira hacia el Dique: todo empieza allí.",
+"en": "Log one, off the network. Look towards El Dique: it all starts there."
+},
+{
+"es": "Vega, esa voz es la de Ilda. Corre al de la Lonja.",
+"en": "Vega, that voice is Ilda's. Run to the one at La Lonja."
+},
+{
+"es": "Rompe las máquinas de Calma",
+"en": "Break Calma's machines"
+},
+{
+"es": "Golpe ligero|[golpe]|· golpe fuerte|[fuerte]",
+"en": "Light strike|[golpe]|· heavy strike|[fuerte]"
+},
+{
+"es": "Ese aparato no está en nuestra red, señorita. Enviamos un equipo para ayudarla.",
+"en": "That device is not on our network, miss. We are sending a team to assist you."
+},
+{
+"es": "Qué amables.",
+"en": "How kind."
+},
+{
+"es": "Rompe el Ancla",
+"en": "Break the Anchor"
+},
+{
+"es": "Escudo delante, turbina detrás: levántala con|[geiser]",
+"en": "Shield in front, turbine behind: lift it with|[geiser]"
+},
+{
+"es": "¡El escudo! Ataca por detrás o usa el Géiser.",
+"en": "The shield! Attack from behind or use the Geyser."
+},
+{
+"es": "Recupera el latido",
+"en": "Recover the heartbeat"
+},
+{
+"es": "Eso que late es el mar.",
+"en": "That thing beating is the sea."
+},
+{
+"es": "¿Has visto la luna? Nueve días clavada, y se acaba de mover.",
+"en": "Have you seen the moon? Nine days stuck, and it just moved."
+},
+{
+"es": "Tren sin paradas",
+"en": "Non-stop train"
+},
+{
+"es": "Misión 2",
+"en": "Mission 2"
+},
+{
+"es": "Latido 2 de 5 recuperado",
+"en": "Heartbeat 2 of 5 recovered"
+},
+{
+"es": "La noche avanza: la luna toca el mar",
+"en": "The night moves on: the moon touches the sea"
+},
+{
+"es": "Ve a la estación del paseo",
+"en": "Go to the Promenade station"
+},
+{
+"es": "Calma mueve otro latido en un tren que no para en ninguna estación. Espéralo en la del paseo.",
+"en": "Calma is moving another heartbeat on a train that stops at no station. Wait for it at the Promenade one."
+},
+{
+"es": "Sube al techo del tren",
+"en": "Get onto the train roof"
+},
+{
+"es": "Alcánzalo surfeando y aterriza encima",
+"en": "Catch it surfing and land on top"
+},
+{
+"es": "Viene por el norte. No frena, así que no lo esperes parada.",
+"en": "It's coming from the north. It won't slow down, so don't wait standing still."
+},
+{
+"es": "Rompe los frenos del tren",
+"en": "Break the train's brakes"
+},
+{
+"es": "Rompe las cajas rojas con|[golpe]|y esquiva con|[esquiva]",
+"en": "Break the red boxes with|[golpe]|and dodge with|[esquiva]"
+},
+{
+"es": "Cuatro frenos, uno por vagón: rómpelos y parará solo. Hay vía cortada más adelante y ellos no lo saben.",
+"en": "Four brakes, one per carriage: break them and it'll stop by itself. The track is cut further on and they don't know."
+},
+{
+"es": "Ese tren lleva luz y sueño a cuarenta mil hogares. Bájese, por favor.",
+"en": "That train carries light and sleep to forty thousand homes. Please step off."
+},
+{
+"es": "Agárrate: el tren está frenando",
+"en": "Hold on: the train is braking"
+},
+{
+"es": "Final de trayecto. Bájense todos.",
+"en": "End of the line. Everybody off."
+},
+{
+"es": "Registro dos. Si te dicen que el mar está roto, no les creas: lo están sujetando.",
+"en": "Log two. If they tell you the sea is broken, don't believe them: they're holding it."
+},
+{
+"es": "Sujetándolo. ¿Quién sujeta un mar, Vega, y para qué?",
+"en": "Holding it. Who holds a sea, Vega, and what for?"
+},
+{
+"es": "Cuatro campanas",
+"en": "Four bells"
+},
+{
+"es": "Misión 3",
+"en": "Mission 3"
+},
+{
+"es": "Latido 3 de 5 recuperado. Con la Marea llena puedes volver a usar la Rompiente",
+"en": "Heartbeat 3 of 5 recovered. With the Tide full you can use the Breaker again"
+},
+{
+"es": "La noche avanza: la luna se ha puesto",
+"en": "The night moves on: the moon has set"
+},
+{
+"es": "Ve a los tejados de Tejares",
+"en": "Go to the Tejares rooftops"
+},
+{
+"es": "Calma pone un arrullo por los altavoces y nadie protesta. En Tejares hay cuatro campanas que no controla.",
+"en": "Calma plays a lullaby over the speakers and nobody complains. In Tejares there are four bells it doesn't control."
+},
+{
+"es": "Registro tres. La ola grande se llama tocando las cuatro en orden, así que escucha.",
+"en": "Log three. The big wave is called by ringing all four in order, so listen."
+},
+{
+"es": "Toca las campanas en orden",
+"en": "Ring the bells in order"
+},
+{
+"es": "Cruza la luz de la campana que suena",
+"en": "Step into the ringing bell's light"
+},
+{
+"es": "La que toca te va llamando. Cuidado con las Sirenas: su pulso te deja sin Espuma.",
+"en": "The one whose turn it is will call you. Watch the Sirens: their pulse drains your Foam."
+},
+{
+"es": "Rompe el grupo con la Rompiente",
+"en": "Break the group with the Breaker"
+},
+{
+"es": "Pulsa|[rompiente]|y pasa por encima de todas",
+"en": "Press|[rompiente]|and go right over them all"
+},
+{
+"es": "Ese repique despierta a los clientes. Va para allá un equipo completo.",
+"en": "That pealing wakes the customers. A full team is on its way."
+},
+{
+"es": "Registro tres, al final: cuando la Marea esté llena, llama a la Rompiente y no te apartes.",
+"en": "Log three, at the end: when the Tide is full, call the Breaker and don't step aside."
+},
+{
+"es": "Esto no es una ola. Esto es un barrio entero despierto.",
+"en": "This isn't a wave. This is a whole district awake."
+},
+{
+"es": "He oído las campanas desde aquí. Hacía nueve días que no me emocionaba, y hoy ya van tres veces.",
+"en": "I heard the bells from here. I hadn't choked up in nine days. Today makes three."
+},
+{
+"es": "Jardín en el aire",
+"en": "Garden in the air"
+},
+{
+"es": "Misión 4",
+"en": "Mission 4"
+},
+{
+"es": "Latido 4 de 5 recuperado",
+"en": "Heartbeat 4 of 5 recovered"
+},
+{
+"es": "La noche avanza: entra niebla del mar",
+"en": "The night moves on: sea fog rolls in"
+},
+{
+"es": "Ve al Vergel",
+"en": "Go to El Vergel"
+},
+{
+"es": "Calma baja los jardines del Vergel: quiere el agua para enfriar sus máquinas. Hay gente regando ahí arriba.",
+"en": "Calma is lowering the Vergel gardens: it wants the water to cool its machines. There are people watering up there."
+},
+{
+"es": "Los jardines bajan por mantenimiento. Nadie les ha pedido que floten.",
+"en": "The gardens are coming down for maintenance. Nobody asked them to float."
+},
+{
+"es": "Suelta los jardines: quedan 6",
+"en": "Free the gardens: 6 left"
+},
+{
+"es": "Cruza la luz de cada jardín; para subir, pulsa|[geiser]",
+"en": "Pass through each garden's light; to go up, press|[geiser]"
+},
+{
+"es": "Son seis y bajan todos a la vez. Si la luz es roja, hay un cabrestante: rómpelo primero.",
+"en": "There are six and they all come down at once. If the light is red, there's a winch: break it first."
+},
+{
+"es": "Registro cuatro. Si flotan solos, es que el mar todavía empuja desde abajo.",
+"en": "Log four. If they float by themselves, the sea is still pushing from below."
+},
+{
+"es": "Una señora del tercer jardín pregunta si puedes volver el jueves a regar.",
+"en": "A lady in the third garden asks if you can come back on Thursday to water."
+},
+{
+"es": "La aguja de cristal",
+"en": "The glass needle"
+},
+{
+"es": "Misión 5",
+"en": "Mission 5"
+},
+{
+"es": "Latido 5 de 5 recuperado",
+"en": "Heartbeat 5 of 5 recovered"
+},
+{
+"es": "La noche avanza: llega lo más oscuro",
+"en": "The night moves on: the darkest hour comes"
+},
+{
+"es": "Ve al pie de la torre de Calma",
+"en": "Go to the foot of the Calma tower"
+},
+{
+"es": "Registro cinco. Lo que falta por contar lo borraron de la red. Queda una copia arriba, en la torre.",
+"en": "Log five. The rest of the story was wiped from the network. One copy is left up in the tower."
+},
+{
+"es": "Doscientos metros de torre. Te espero con los pies en el suelo, si no te importa.",
+"en": "Two hundred metres of tower. I'll wait with my feet on the ground, if you don't mind."
+},
+{
+"es": "Sube a la primera repisa",
+"en": "Climb to the first ledge"
+},
+{
+"es": "Los chorros te suben. Esquiva los haces rojos",
+"en": "The jets lift you. Dodge the red beams"
+},
+{
+"es": "La torre escupe el agua que roba. Métete en los chorros y déjate llevar.",
+"en": "The tower spits out the water it steals. Get into the jets and let them carry you."
+},
+{
+"es": "El acceso a la azotea es solo para personal autorizado, señorita.",
+"en": "Rooftop access is for authorised staff only, miss."
+},
+{
+"es": "Sube a la segunda repisa",
+"en": "Climb to the second ledge"
+},
+{
+"es": "En las franjas rojas no hay Espuma",
+"en": "There's no Foam in the red bands"
+},
+{
+"es": "Personal autorizado. Llevo el uniforme puesto.",
+"en": "Authorised staff. I'm wearing the uniform."
+},
+{
+"es": "Sube a la tercera repisa",
+"en": "Climb to the third ledge"
+},
+{
+"es": "Desde aquí abajo ya no distingo si eres tú o una gaviota.",
+"en": "From down here I can't tell any more if that's you or a seagull."
+},
+{
+"es": "Llega arriba del todo",
+"en": "Get to the very top"
+},
+{
+"es": "Si me permite, hablemos. Lo que hay arriba no le va a gustar, me temo.",
+"en": "If I may, let us talk. You will not like what is up there, I'm afraid."
+},
+{
+"es": "Fui yo, Vega. Yo les pedí que pararan el mar, porque venía una ola que no cabía en la bahía.",
+"en": "It was me, Vega. I asked them to stop the sea, because a wave was coming that wouldn't fit in the bay."
+},
+{
+"es": "Y lo paramos. No la soltamos: salía muy caro, y la calma se vende sola.",
+"en": "And we stopped it. We didn't release it: too expensive, and calm sells itself."
+},
+{
+"es": "Sigo dentro del Dique, frenándola a mano. No me queda mucho brazo.",
+"en": "I'm still inside El Dique, holding it back by hand. My arm won't last much longer."
+},
+{
+"es": "Aguanta, Ilda. Voy por el paseo.",
+"en": "Hang on, Ilda. I'm taking the Promenade."
+},
+{
+"es": "Nueve días buscándola y estaba sujetando el mar. Ve al Dique, Vega.",
+"en": "Nine days looking for her and she was holding the sea. Go to El Dique, Vega."
+},
+{
+"es": "Misión 6",
+"en": "Mission 6"
+},
+{
+"es": "El Dique ha caído. Ilda está a salvo",
+"en": "El Dique has fallen. Ilda is safe"
+},
+{
+"es": "La noche avanza: llega la tormenta",
+"en": "The night moves on: the storm arrives"
+},
+{
+"es": "Ve al patio del Astillero, frente al Dique",
+"en": "Go to the Astillero yard, facing El Dique"
+},
+{
+"es": "Todo lo que le han quitado al mar está en el Astillero. Ve por el paseo hasta el final y no te pares a saludar.",
+"en": "Everything they took from the sea is in El Astillero. Take the Promenade to the end and don't stop to say hello."
+},
+{
+"es": "Señorita Vega, está usted en una zona de obras. Le presento la obra.",
+"en": "Miss Vega, you are in a construction zone. Allow me to introduce the construction."
+},
+{
+"es": "Rompe los cerrojos rojos: quedan 3",
+"en": "Break the red bolts: 3 left"
+},
+{
+"es": "Golpea el cerrojo rojo con|[golpe]|cuando se aparte el panel",
+"en": "Hit the red bolt with|[golpe]|when the panel moves aside"
+},
+{
+"es": "Tres cerrojos, uno encima de otro. Los paneles van y vienen; espera a que se aparten.",
+"en": "Three bolts, one above another. The panels come and go; wait for them to move aside."
+},
+{
+"es": "Vega, soy yo, estoy dentro. Golpea sin miedo, que esto aguanta más que yo.",
+"en": "Vega, it's me, I'm inside. Hit without fear, this thing can take more than I can."
+},
+{
+"es": "Ahora intentará tragarte. Déjate: con una ola debajo, la corriente trabaja para ti.",
+"en": "Now it'll try to swallow you. Let it: with a wave under you, the current works for you."
+},
+{
+"es": "Protocolo de succión. Es por su seguridad.",
+"en": "Suction protocol. It is for your safety."
+},
+{
+"es": "Esquiva con|[esquiva]|y corre por el brazo hasta la cabina",
+"en": "Dodge with|[esquiva]|and run along the arm to the cab"
+},
+{
+"es": "Se ha soltado del muro, y mira lo que había detrás. Eso es una sola ola, Vega.",
+"en": "It's come off the wall, and look what was behind it. That's a single wave, Vega."
+},
+{
+"es": "Es la Ola Cero: por eso lo pedí. Cuando clave el brazo, sube por él y ábreme.",
+"en": "It's Wave Zero: that's why I asked. When it plants its arm, climb it and let me out."
+},
+{
+"es": "Derríbalo con la Rompiente",
+"en": "Bring it down with the Breaker"
+},
+{
+"es": "Pulsa|[rompiente]|y llévate la ola por delante",
+"en": "Press|[rompiente]|and drive the wave ahead of you"
+},
+{
+"es": "Ya estoy fuera de los mandos. Todo lo que te ha prestado el mar, úsalo ahora.",
+"en": "I'm off the controls now. Everything the sea has lent you, use it now."
+},
+{
+"es": "Se acabó el Dique. Y ahora, ¿quién sujeta lo que viene detrás?",
+"en": "El Dique is finished. So now who holds back what's coming behind it?"
+},
+{
+"es": "Ola Cero",
+"en": "Wave Zero"
+},
+{
+"es": "Misión 7",
+"en": "Mission 7"
+},
+{
+"es": "La noche se acaba: amanece",
+"en": "The night is ending: dawn breaks"
+},
+{
+"es": "Sube al muro del Dique",
+"en": "Climb the wall of El Dique"
+},
+{
+"es": "No se puede parar, pero sí romper. Las olas rompen donde sube el fondo: en el faro.",
+"en": "It can't be stopped, but it can be broken. Waves break where the seabed rises: at the lighthouse."
+},
+{
+"es": "Mírala de cerca antes de correr. Desde lo alto del muro se ve bien.",
+"en": "Look at it up close before you run. You get a good view from the top of the wall."
+},
+{
+"es": "Cruza los aros",
+"en": "Go through the rings"
+},
+{
+"es": "Mantén|[salto]|al caer y suelta al subir: no te pares",
+"en": "Hold|[salto]|going down and release going up: don't stop"
+},
+{
+"es": "Corre al faro, todo recto por el paseo. No mires atrás.",
+"en": "Run to the lighthouse, straight along the Promenade. Don't look back."
+},
+{
+"es": "He mirado.",
+"en": "I looked."
+},
+{
+"es": "Que te siga. Cuanto más cerca del faro, menos fondo tiene.",
+"en": "Let it follow you. The closer to the lighthouse, the shallower it gets."
+},
+{
+"es": "Ahora, Vega. Media vuelta.",
+"en": "Now, Vega. Turn around."
+},
+{
+"es": "Vuelves a la oleada",
+"en": "Back to the wave"
+},
+{
+"es": "Oleada",
+"en": "Wave"
+},
+{
+"es": "Queda",
+"en": "Remaining"
+},
+{
+"es": "Te han visto",
+"en": "You've been seen"
+},
+{
+"es": "Una vigía te ha visto. ¡Húndela antes de que dé la alarma!",
+"en": "A lookout has seen you. Sink it before it raises the alarm!"
+},
+{
+"es": "Vigías hundidas ·",
+"en": "Lookouts sunk ·"
+},
+{
+"es": "Se ha acabado el tiempo",
+"en": "Time's up"
+},
+{
+"es": "Pulsa|[moto]|para volver a la Galerna",
+"en": "Press|[moto]|to return to the Galerna"
+},
+{
+"es": "Has tardado demasiado en volver a la Galerna",
+"en": "You took too long to get back to the Galerna"
+},
+{
+"es": "Vuelve a la Galerna ·",
+"en": "Return to the Galerna ·"
+},
+{
+"es": "Vuelta a Marabrava ·",
+"en": "Lap of Marabrava ·"
+},
+{
+"es": "de 8 aros",
+"en": "of 8 rings"
+},
+{
+"es": "Embiste a las Boyas ·",
+"en": "Ram the Buoys ·"
+},
+{
+"es": "Vuelve al tren: pulsa|[geiser]|y sube al techo",
+"en": "Back to the train: press|[geiser]|and get on the roof"
+},
+{
+"es": "Explora Marabrava · Consulta el mapa",
+"en": "Explore Marabrava · Check the map"
+},
+{
+"es": "Llámala desde la carretera",
+"en": "Call it from the road"
+},
+{
+"es": "Oro",
+"en": "Gold",
+"trozo": true
+},
+{
+"es": "Plata",
+"en": "Silver"
+},
+{
+"es": "Bronce",
+"en": "Bronze"
+},
+{
+"es": "En las carreras se va a pie",
+"en": "Races are run on foot"
+},
+{
+"es": "Aquí no cabe la Galerna",
+"en": "No room for the Galerna here"
+},
+{
+"es": "Busca un sitio más ancho",
+"en": "Find a wider spot"
+},
+{
+"es": "La Galerna está a",
+"en": "The Galerna is"
+},
+{
+"es": "No cabía más cerca",
+"en": "No room any closer"
+},
+{
+"es": "La Galerna te espera aquí",
+"en": "The Galerna waits for you here"
+},
+{
+"es": "Se empieza a pie",
+"en": "You start on foot"
+},
+{
+"es": "Llama a la Galerna desde la carretera",
+"en": "Call the Galerna from the road"
+},
+{
+"es": "Mando de prueba (STANDARD GAMEPAD Vendor: 045e Product: 02ea)",
+"en": "Test controller (STANDARD GAMEPAD Vendor: 045e Product: 02ea)"
+},
+{
+"es": "\" style=\"left:",
+"en": "\" style=\"left:"
+},
+{
+"es": "%;top:",
+"en": "%;top:"
+},
+{
+"es": "Ligero",
+"en": "Light"
+},
+{
+"es": "Armas",
+"en": "Weapons"
+},
+{
+"es": "Suelta para equipar ·",
+"en": "Release to equip ·"
+},
+{
+"es": "Cancelar",
+"en": "Cancel"
+},
+{
+"es": "Elige con la palanca derecha",
+"en": "Choose with the right stick"
+},
+{
+"es": "Sal",
+"en": "Salt"
+},
+{
+"es": "Coral",
+"en": "Coral"
+},
+{
+"es": "Naranjo",
+"en": "Orange tree"
+},
+{
+"es": "Marea de noche",
+"en": "Night tide"
+},
+{
+"es": "Marfil",
+"en": "Ivory"
+},
+{
+"es": "Rojo puerto",
+"en": "Harbour red"
+},
+{
+"es": "Limonero",
+"en": "Lemon tree"
+},
+{
+"es": "Abisal",
+"en": "Abyssal"
+},
+{
+"es": "Espuma",
+"en": "Foam"
+},
+{
+"es": "Brasa",
+"en": "Ember"
+},
+{
+"es": "Dorada",
+"en": "Golden"
+},
+{
+"es": "Violeta",
+"en": "Violet"
+},
+{
+"es": "Primer gato",
+"en": "First cat"
+},
+{
+"es": "Gato n.º",
+"en": "Cat no."
+},
+{
+"es": "Ronronea",
+"en": "Purring"
+},
+{
+"es": "[moto]|Acariciar al gato",
+"en": "[moto]|Pet the cat"
+},
+{
+"es": "Tienda del Vergel. Acércate al escaparate para comprar agua de azahar",
+"en": "El Vergel shop. Go up to the window to buy orange-blossom water"
+},
+{
+"es": "Se compran una vez y se cambian gratis.",
+"en": "Buy once, switch for free."
+},
+{
+"es": "Tienda de Las Agujas. Acércate al escaparate para cambiar la ropa de Vega",
+"en": "Las Agujas shop. Go up to the window to change Vega's clothes"
+},
+{
+"es": "Se compran una vez y se cambian gratis. La estela sale en el agua y con el turbo.",
+"en": "Buy once, switch for free. The wake shows on water and with the turbo."
+},
+{
+"es": "Pintura",
+"en": "Paint"
+},
+{
+"es": "Estela",
+"en": "Wake"
+},
+{
+"es": "Tienda de La Lonja. Acércate al escaparate para pintar la Galerna",
+"en": "La Lonja shop. Go up to the window to paint the Galerna"
+},
+{
+"es": "Sin bebidas",
+"en": "No drinks"
+},
+{
+"es": "Vida completa",
+"en": "Full health"
+},
+{
+"es": "Sal a la superficie",
+"en": "Get to the surface"
+},
+{
+"es": "Interrumpida",
+"en": "Interrupted"
+},
+{
+"es": "[aria-pressed=\"true\"]",
+"en": "[aria-pressed=\"true\"]"
+},
+{
+"es": "Agua de azahar. Devuelve",
+"en": "Orange-blossom water. Restores"
+},
+{
+"es": "de vida, también en plena pelea.",
+"en": "of health, even mid-fight."
+},
+{
+"es": "Comprar una",
+"en": "Buy one"
+},
+{
+"es": "Llevas",
+"en": "You have"
+},
+{
+"es": "Beber|[beber]",
+"en": "Drink|[beber]"
+},
+{
+"es": "en uso.",
+"en": "in use."
+},
+{
+"es": ": compra hecha.",
+"en": ": purchased."
+},
+{
+"es": "Comprada.",
+"en": "Purchased."
+},
+{
+"es": "No puedes llevar más de",
+"en": "You can't carry more than"
+},
+{
+"es": "Al pasar por cada opción, la ves puesta.",
+"en": "Move over each option to see it on."
+},
+{
+"es": "Te falta 1 perla.",
+"en": "You're 1 pearl short."
+},
+{
+"es": "Te faltan",
+"en": "You're short"
+},
+{
+"es": "Despeja otra vez las calles con máquinas y ganarás",
+"en": "Clear the streets of machines again and you'll earn"
+},
+{
+"es": "cada vez.",
+"en": "each time."
+},
+{
+"es": "Agua de azahar,",
+"en": "Orange-blossom water,"
+},
+{
+"es": "[moto]|Mirar el escaparate",
+"en": "[moto]|Look at the window"
+},
+{
+"es": "La tienda no atiende con máquinas atacando",
+"en": "The shop won't serve while machines attack"
+},
+{
+"es": "Vega: no se ha podido leer el modelo",
+"en": "Vega: could not read the model"
+},
+{
+"es": "Vega: no se ha podido cargar el modelo",
+"en": "Vega: could not load the model"
+},
+{
+"es": "attribute vec4 iA",
+"en": "attribute vec4 iA"
+},
+{
+"es": "Vega: postura no finita; se rehace el dibujo",
+"en": "Vega: non-finite pose; rebuilding the drawing"
+},
+{
+"es": "width=device-width, initial-scale=1",
+"en": "width=device-width, initial-scale=1"
+},
+{
+"es": "Raül Torres",
+"en": "Raül Torres"
+},
+{
+"es": "Juego 3D de acción en ciudad abierta: Vega Oriol surfea olas de luz entre los neones de Marabrava, donde nunca amanece.",
+"en": "Open-city 3D action game: Vega Oriol surfs waves of light among the neons of Marabrava, where dawn never comes."
+},
+{
+"es": "Marabrava",
+"en": "Marabrava"
+},
+{
+"es": "Minimapa",
+"en": "Minimap"
+},
+{
+"es": "Vista actual: media. Cambiar a lejos",
+"en": "Current view: medium. Switch to far"
+},
+{
+"es": "Espuma: 2 de 3",
+"en": "Foam: 2 of 3"
+},
+{
+"es": "Vida y Marea",
+"en": "Health and Tide"
+},
+{
+"es": "Poderes disponibles",
+"en": "Available powers"
+},
+{
+"es": "Ninth Wave",
+"en": "Ninth Wave"
+},
+{
+"es": "Controles y combos",
+"en": "Controls and combos"
+},
+{
+"es": "Vista",
+"en": "View"
+},
+{
+"es": "Hora del cielo",
+"en": "Sky time"
+},
+{
+"es": "Mapa de Marabrava. Pulsa un punto para marcarlo o quitarlo.",
+"en": "Map of Marabrava. Press a point to mark or unmark it."
+},
+{
+"es": "Perlas y armas",
+"en": "Pearls and weapons"
+},
+{
+"es": "Ramas de habilidades. Usa las flechas para elegir y Tab para ir a las acciones.",
+"en": "Skill branches. Use the arrows to choose and Tab to reach the actions."
+},
+{
+"es": "Modo foto",
+"en": "Photo mode"
+},
+{
+"es": "Qué cambiar",
+"en": "What to change"
+},
+{
+"es": "La noche se ha parado. La ola sigue subiendo.",
+"en": "The night has stopped. The wave keeps rising."
+},
+{
+"es": "Reintentar",
+"en": "Retry"
+},
+{
+"es": "Ninth Wave necesita JavaScript.",
+"en": "Ninth Wave needs JavaScript."
+},
+{
+"es": "La noche se ha parado. Tú no.",
+"en": "The night has stopped. You haven't."
+},
+{
+"es": "Nueva partida",
+"en": "New game"
+},
+{
+"es": "Opciones",
+"en": "Options"
+},
+{
+"es": "Enciende el mareógrafo de la Lonja",
+"en": "Switch on the La Lonja tide gauge"
+},
+{
+"es": "10 perlas hasta 1:02",
+"en": "10 pearls under 1:02"
+},
+{
+"es": "· Turbo",
+"en": "· Turbo"
+},
+{
+"es": "Estilo",
+"en": "Style"
+},
+{
+"es": "Racha",
+"en": "Streak"
+},
+{
+"es": "Te veo desde el muelle. Bueno, veo espuma donde no debería haberla.",
+"en": "I can see you from the dock. Well, I see foam where there shouldn't be any."
+},
+{
+"es": "En pausa",
+"en": "Paused"
+},
+{
+"es": "Seguir",
+"en": "Resume"
+},
+{
+"es": "Volver al último punto de control",
+"en": "Back to last checkpoint"
+},
+{
+"es": "Repetir la carrera",
+"en": "Restart the race"
+},
+{
+"es": "Salir del encargo",
+"en": "Quit the job"
+},
+{
+"es": "Salir de la carrera",
+"en": "Quit the race"
+},
+{
+"es": "Salir al menú",
+"en": "Quit to menu"
+},
+{
+"es": "Combos",
+"en": "Combos"
+},
+{
+"es": "Cámara y control",
+"en": "Camera and controls"
+},
+{
+"es": "Agacharse",
+"en": "Crouch"
+},
+{
+"es": "Mantener",
+"en": "Hold"
+},
+{
+"es": "Esprint por pulsación",
+"en": "Toggle sprint"
+},
+{
+"es": "Pulsa Esprint para correr y otra vez para parar. En vuelo libre, un toque da Bruma.",
+"en": "Press Sprint to run and again to stop. In free flight, a tap gives Mist."
+},
+{
+"es": "Personaliza el teclado y el ratón",
+"en": "Customise keyboard and mouse"
+},
+{
+"es": "Cambiar ›",
+"en": "Change ›"
+},
+{
+"es": "Sensibilidad del ratón",
+"en": "Mouse sensitivity"
+},
+{
+"es": "Invertir el eje vertical del ratón",
+"en": "Invert mouse vertical axis"
+},
+{
+"es": "Primera persona",
+"en": "First person"
+},
+{
+"es": "Para cambiar de vista mientras juegas, pulsa",
+"en": "To change view while playing, press"
+},
+{
+"es": "o toca el ojo. Alt izquierdo libera el ratón.",
+"en": "or tap the eye. Left Alt frees the mouse."
+},
+{
+"es": "Distancia de la cámara",
+"en": "Camera distance"
+},
+{
+"es": "Cuando no juegas en primera persona. También cambia con el botón de vista.",
+"en": "When not playing in first person. The view button changes it too."
+},
+{
+"es": "Cámara automática",
+"en": "Automatic camera"
+},
+{
+"es": "Se coloca detrás si no mueves el ratón",
+"en": "Moves behind you if you don't move the mouse"
+},
+{
+"es": "Ola con una pulsación",
+"en": "One-press wave"
+},
+{
+"es": "Mantén para abrirla. Después puedes soltar el botón y pulsarlo de nuevo para salir.",
+"en": "Hold to open it. Then you can release the button and press it again to exit."
+},
+{
+"es": "Sensibilidad de la cámara",
+"en": "Camera sensitivity"
+},
+{
+"es": "Invertir el eje vertical de la cámara",
+"en": "Invert camera vertical axis"
+},
+{
+"es": "Vibración",
+"en": "Vibration"
+},
+{
+"es": "Zona muerta de las palancas",
+"en": "Stick dead zone"
+},
+{
+"es": "Súbela si Vega o la cámara se mueven sin tocar la palanca",
+"en": "Raise it if Vega or the camera move without touching the stick"
+},
+{
+"es": "Intercambiar L3 y R3",
+"en": "Swap L3 and R3"
+},
+{
+"es": "L3 para esprintar y planear. R3 para fijar.",
+"en": "L3 to sprint and glide. R3 to lock on."
+},
+{
+"es": "Botones",
+"en": "Buttons"
+},
+{
+"es": "Auto",
+"en": "Auto"
+},
+{
+"es": "Sonido",
+"en": "Sound"
+},
+{
+"es": "Volumen general",
+"en": "Master volume"
+},
+{
+"es": "Música",
+"en": "Music"
+},
+{
+"es": "Efectos",
+"en": "Effects"
+},
+{
+"es": "Voces",
+"en": "Voices"
+},
+{
+"es": "Combate",
+"en": "Combat"
+},
+{
+"es": "Dificultad del combate",
+"en": "Combat difficulty"
+},
+{
+"es": "Mar llana",
+"en": "Flat sea"
+},
+{
+"es": "Marejada",
+"en": "Swell"
+},
+{
+"es": "Temporal",
+"en": "Gale"
+},
+{
+"es": "Remates breves",
+"en": "Short finishers"
+},
+{
+"es": "Sin cambio de cámara ni cámara lenta.",
+"en": "No camera change or slow motion."
+},
+{
+"es": "Sigilo más fácil",
+"en": "Easier stealth"
+},
+{
+"es": "Las máquinas ven menos lejos y tardan más en reconocerte.",
+"en": "Machines see less far and take longer to recognise you."
+},
+{
+"es": "Moto fácil",
+"en": "Easy bike"
+},
+{
+"es": "Frena antes de un choque frontal y evita que salgas despedida.",
+"en": "Brakes before a head-on crash and keeps you from being thrown off."
+},
+{
+"es": "Esquiva perfecta más fácil",
+"en": "Easier perfect dodge"
+},
+{
+"es": "Avisos más largos",
+"en": "Longer warnings"
+},
+{
+"es": "Combo con un botón",
+"en": "One-button combo"
+},
+{
+"es": "Surtidor por pulsación",
+"en": "One-press Jet"
+},
+{
+"es": "Lanzador fácil",
+"en": "Easy launcher"
+},
+{
+"es": "Cámara lenta más larga",
+"en": "Longer slow motion"
+},
+{
+"es": "Cámara de combate automática",
+"en": "Automatic combat camera"
+},
+{
+"es": "Cámara que sigue a la máquina fijada",
+"en": "Camera follows the locked machine"
+},
+{
+"es": "Fijar automáticamente al empezar una pelea",
+"en": "Lock on automatically when a fight starts"
+},
+{
+"es": "Fija la máquina más cercana cuando empieza la pelea. Puedes cambiarla igual",
+"en": "Locks on to the nearest machine when the fight starts. You can still switch"
+},
+{
+"es": "Ayudas",
+"en": "Assists"
+},
+{
+"es": "Movimiento reducido",
+"en": "Reduced motion"
+},
+{
+"es": "Sin sacudidas, inclinación ni cambios de campo de visión",
+"en": "No shake, tilt or field-of-view changes"
+},
+{
+"es": "Burbujas y brillo del agua",
+"en": "Bubbles and water shimmer"
+},
+{
+"es": "Bajo el agua, burbujas y franjas de luz en el fondo",
+"en": "Underwater, bubbles and bands of light on the seabed"
+},
+{
+"es": "Ayuda para soltar la ola",
+"en": "Wave release assist"
+},
+{
+"es": "Da más margen para soltarla en el momento justo",
+"en": "Gives more leeway to release it at the right moment"
+},
+{
+"es": "Tiempo para mantener Saltar",
+"en": "Hold time for Jump"
+},
+{
+"es": "Elige cuánto tiempo mantener Saltar para sacar el agua (0,2, 0,3 o 0,45 s). La ola anula el doble salto.",
+"en": "Choose how long to hold Jump to raise the water (0.2, 0.3 or 0.45 s). The wave overrides the double jump."
+},
+{
+"es": "Corto",
+"en": "Short"
+},
+{
+"es": "Medio",
+"en": "Medium"
+},
+{
+"es": "Largo",
+"en": "Long"
+},
+{
+"es": "Daño recibido",
+"en": "Damage taken"
+},
+{
+"es": "Pantalla",
+"en": "Display"
+},
+{
+"es": "Tamaño del texto",
+"en": "Text size"
+},
+{
+"es": "Arriba a la derecha, al jugar en la ciudad",
+"en": "Top right, when playing in the city"
+},
+{
+"es": "Tamaño del minimapa",
+"en": "Minimap size"
+},
+{
+"es": "Normal",
+"en": "Normal"
+},
+{
+"es": "Grande",
+"en": "Large"
+},
+{
+"es": "Arriba en el minimapa",
+"en": "Up on the minimap"
+},
+{
+"es": "La cámara",
+"en": "The camera"
+},
+{
+"es": "El norte",
+"en": "North"
+},
+{
+"es": "Calidad",
+"en": "Quality"
+},
+{
+"es": "Baja",
+"en": "Low"
+},
+{
+"es": "Deshacer",
+"en": "Undo"
+},
+{
+"es": "Restablecer las teclas",
+"en": "Reset keys"
+},
+{
+"es": "Torre de Calma",
+"en": "Calma Tower"
+},
+{
+"es": "Galerna",
+"en": "Galerna"
+},
+{
+"es": "Haz clic para marcar o quitar un destino.",
+"en": "Click to mark or unmark a destination."
+},
+{
+"es": "Viajar",
+"en": "Travel"
+},
+{
+"es": "Perlas",
+"en": "Pearls"
+},
+{
+"es": "Perlas de sal",
+"en": "Salt pearls"
+},
+{
+"es": "Por Marabrava",
+"en": "Around Marabrava"
+},
+{
+"es": "Elige un arma y después la casilla donde va. Con cuatro armas, mantén la cruceta abajo para abrir la rueda.",
+"en": "Choose a weapon, then the slot it goes in. With four weapons, hold the D-pad down to open the wheel."
+},
+{
+"es": "Aprender",
+"en": "Learn"
+},
+{
+"es": "La marea siempre vuelve",
+"en": "The tide always returns"
+},
+{
+"es": "Al último punto de control",
+"en": "To last checkpoint"
+},
+{
+"es": "mejor racha",
+"en": "best streak"
+},
+{
+"es": "Marca de 7 perlas",
+"en": "7-pearl time"
+},
+{
+"es": "+3 perlas de sal",
+"en": "+3 salt pearls"
+},
+{
+"es": "Para 10 perlas: 1:02",
+"en": "For 10 pearls: 1:02"
+},
+{
+"es": "Repetir",
+"en": "Retry"
+},
+{
+"es": "Seguir jugando",
+"en": "Keep playing"
+},
+{
+"es": "¿A qué parada?",
+"en": "Which stop?"
+},
+{
+"es": "Línea de la costa",
+"en": "Coast line"
+},
+{
+"es": "Quedarme en el tren",
+"en": "Stay on the train"
+},
+{
+"es": "Seguir paseando",
+"en": "Keep strolling"
+},
+{
+"es": "Guardar foto",
+"en": "Save photo"
+},
+{
+"es": "Filtro:",
+"en": "Filter:"
+},
+{
+"es": "Salir",
+"en": "Quit"
+},
+{
+"es": "Arrastra para mirar · W A S D para volar · Q y E, bajar y subir · rueda, zum · F, filtro · C, franjas · V, ocultar a Vega · Intro, guardar",
+"en": "Drag to look · W A S D to fly · Q and E, down and up · wheel, zoom · F, filter · C, bars · V, hide Vega · Enter, save"
+},
+{
+"es": "Con mando: palancas, volar y mirar · gatillos, bajar y subir · LB y RB, zum · X, filtro · Y, franjas · cruceta arriba, ocultar a Vega · A, guardar · B, salir",
+"en": "With controller: sticks, fly and look · triggers, down and up · LB and RB, zoom · X, filter · Y, bars · D-pad up, hide Vega · A, save · B, quit"
+},
+{
+"es": "Lo que elijas se pone al momento.",
+"en": "Your choice applies at once."
+},
+{
+"es": "Carta de Ilda · La Lonja",
+"en": "Ilda's letter · La Lonja"
+},
+{
+"es": "Carta 1 de 6",
+"en": "Letter 1 of 6"
+},
+{
+"es": "Un juego de",
+"en": "A game by"
+},
+{
+"es": "Gráficos 3D",
+"en": "3D graphics"
+},
+{
+"es": "Three.js 0.147 (licencia MIT)",
+"en": "Three.js 0.147 (MIT licence)"
+},
+{
+"es": "Música y sonido",
+"en": "Music and sound"
+},
+{
+"es": "Raül Torres · Sintetizados para el juego, sin grabaciones ajenas",
+"en": "Raül Torres · Synthesised for the game, no third-party recordings"
+},
+{
+"es": "Licencias",
+"en": "Licences"
+},
+{
+"es": "© 2026 Raül Torres · Código:",
+"en": "© 2026 Raül Torres · Code:"
+},
+{
+"es": "AGPL v3",
+"en": "AGPL v3"
+},
+{
+"es": "· Contenidos:",
+"en": "· Content:"
+},
+{
+"es": "CC BY-SA 4.0",
+"en": "CC BY-SA 4.0"
+},
+{
+"es": "Perderás las misiones, las perlas y las habilidades. Las opciones se quedan como están.",
+"en": "You'll lose your missions, pearls and skills. Options stay as they are."
+},
+{
+"es": "Conservarla",
+"en": "Keep it"
+},
+{
+"es": "No se puede mostrar la ciudad",
+"en": "The city can't be displayed"
+},
+{
+"es": "El juego necesita WebGL 2. Actualiza el navegador, activa la aceleración gráfica en los ajustes del navegador y recarga la página.",
+"en": "The game needs WebGL 2. Update your browser, turn on hardware acceleration in the browser settings and reload the page."
+},
+{
+"es": "Ninth Wave se juega en un ordenador",
+"en": "Ninth Wave is played on a computer"
+},
+{
+"es": "Hace falta una ventana de al menos 900 × 480 y teclado y ratón, o un mando. Si estás en un ordenador, agranda la ventana.",
+"en": "You need a window of at least 900 × 480 and a keyboard and mouse, or a controller. If you're on a computer, enlarge the window."
+},
+{
+"es": "Entrar de todos modos",
+"en": "Enter anyway"
+},
+{
+"es": "RATÓN",
+"en": "MOUSE"
+},
+{
+"es": "Mando",
+"en": "Controller"
+},
+{
+"es": "Sí",
+"en": "Yes"
+},
+{
+"es": "sin segunda tecla",
+"en": "no second key",
+"trozo": true
+},
+{
+"es": "más",
+"en": "plus",
+"trozo": true
+},
+{
+"es": "arriba",
+"en": "up",
+"trozo": true
+},
+{
+"es": "abajo",
+"en": "down",
+"trozo": true
+},
+{
+"es": "izquierda",
+"en": "left",
+"trozo": true
+},
+{
+"es": "derecha",
+"en": "right",
+"trozo": true
+},
+{
+"es": "Haz:",
+"en": "Beam:",
+"trozo": true
+},
+{
+"es": "Haz clic o selecciona «",
+"en": "Click or select “",
+"trozo": true
+},
+{
+"es": "» y usa las flechas y",
+"en": "” and use the arrows and",
+"trozo": true
+},
+{
+"es": "Entra en el círculo",
+"en": "Enter the circle",
+"trozo": true
+},
+{
+"es": "Agua de azahar. Devuelve {0} de vida, también en plena pelea.",
+"en": "Orange-blossom water. Restores {0} health, even mid-fight."
+},
+{
+"es": "Después: carrera A favor de la corriente.",
+"en": "Next: the With the Current race."
+},
+{
+"es": "Controles",
+"en": "Controls"
+},
+{
+"es": "Alta",
+"en": "High"
+},
+{
+"es": "tiempo",
+"en": "time"
+},
+{
+"es": "perlas",
+"en": "pearls"
+},
+{
+"es": "Bájate",
+"en": "Get off"
+},
+{
+"es": "Vuelves a la oleada {0}",
+"en": "Back to wave {0}"
+},
+{
+"es": "Faltan {0} XP",
+"en": "{0} XP to go"
+},
+{
+"es": "{0} nuevas",
+"en": "{0} new"
+},
+{
+"es": "«{0}» en uso.",
+"en": "“{0}” in use.",
+"plantilla": true
+},
+{
+"es": "«{0}»: compra hecha.",
+"en": "“{0}”: purchased."
+},
+{
+"es": "Habilidades · Nuevas {0} · Nivel {1} · {2} XP · Puntos libres {3}",
+"en": "Skills · New {0} · Level {1} · {2} XP · Free points {3}"
+},
+{
+"es": "Farola · Consigue al menos la plata ({0} perlas) en cada carrera. Llevas {1} de {2}.",
+"en": "Lamppost · Get at least silver ({0} pearls) in every race. You have {1} of {2}."
+},
+{
+"es": "las teclas {0} y {1}",
+"en": "keys {0} and {1}"
+},
+{
+"es": "la palanca izquierda",
+"en": "left stick"
+},
+{
+"es": "la palanca derecha",
+"en": "right stick"
+},
+{
+"es": "la palanca izquierda {0}",
+"en": "left stick {0}"
+},
+{
+"es": "la palanca derecha {0}",
+"en": "right stick {0}"
+},
+{
+"es": "el botón Ver",
+"en": "View button"
+},
+{
+"es": "el botón Menú",
+"en": "Menu button"
+},
+{
+"es": "Filo",
+"en": "Edge"
+},
+{
+"es": "Faro",
+"en": "Lighthouse"
+},
+{
+"es": "Farola",
+"en": "Lamppost"
+},
+{
+"es": "Quedan {0} máquinas",
+"en": "{0} machines left"
+},
+{
+"es": "Oleada {0} de {1} · Quedan {2}",
+"en": "Wave {0} of {1} · {2} left"
+},
+{
+"es": "Oleada {0} de {1} · Queda {2}",
+"en": "Wave {0} of {1} · {2} left"
+},
+{
+"es": "Rompe los cerrojos rojos: quedan {0}",
+"en": "Break the red bolts: {0} left"
+},
+{
+"es": "Suelta los jardines: quedan {0}",
+"en": "Free the gardens: {0} left"
+},
+{
+"es": "«{0}» se compra en la tienda del Vergel por {1} perlas.",
+"en": "“{0}” is sold at the Vergel shop for {1} pearls."
+},
+{
+"es": "«{0}» se compra en la tienda de Las Agujas por {1} perlas.",
+"en": "“{0}” is sold at the Las Agujas shop for {1} pearls."
+},
+{
+"es": "«{0}» se compra en la tienda de La Lonja por {1} perlas.",
+"en": "“{0}” is sold at the La Lonja shop for {1} pearls."
+},
+{
+"es": "Aprende primero «{0}».",
+"en": "First learn “{0}”."
+},
+{
+"es": "Te faltan {0} perlas. Despeja otra vez las calles con máquinas y ganarás {1} cada vez.",
+"en": "You're {0} pearls short. Clear the streets of machines again and you'll earn {1} each time."
+},
+{
+"es": "Te falta 1 perla. Despeja otra vez las calles con máquinas y ganarás {0} cada vez.",
+"en": "You're 1 pearl short. Clear the streets of machines again and you'll earn {0} each time."
+},
+{
+"es": "Para {0} perlas: {1}",
+"en": "For {0} pearls: {1}"
+},
+{
+"es": "{0} XP · {1} perlas",
+"en": "{0} XP · {1} pearls"
+},
+{
+"es": "La ola, a {0} m",
+"en": "Wave: {0} m behind"
+},
+{
+"es": "La Galerna está a {0} m",
+"en": "The Galerna is {0} m away"
+},
+{
+"es": "{0} perlas hasta {1}",
+"en": "{0} pearls under {1}"
+},
+{
+"es": "Marca de {0} perlas",
+"en": "{0}-pearl time"
+},
+{
+"es": "Vista actual: cerca. Cambiar a media",
+"en": "Current view: close. Switch to medium"
+},
+{
+"es": "Vista actual: lejos. Cambiar a primera persona",
+"en": "Current view: far. Switch to first person"
+},
+{
+"es": "Vista actual: primera persona. Cambiar a cerca",
+"en": "Current view: first person. Switch to close"
+},
+{
+"es": "ESPACIO",
+"en": "SPACE"
+},
+{
+"es": "INICIO",
+"en": "HOME"
+},
+{
+"es": "FIN",
+"en": "END",
+"trozo": true
+},
+{
+"es": "{0} puntos",
+"en": "{0} points"
+}
+]

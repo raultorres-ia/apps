@@ -1,0 +1,702 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later · © 2026 Raül Torres */
+/* Ninth Wave · interfaz. © 2026 Raül Torres · AGPL v3
+   Estructura: 1 base · 2 rótulo · 3 pantallas · 4 menú · 5 HUD · 6 pausa y opciones
+   7 mapa y habilidades · 8 derrota, misión, créditos · 9 avisos · 10 ajustes */
+
+/* ---------- 1. Base ---------- */
+:root {
+  --petroleo: #12313B;
+  --hondo: #0A2029;
+  --espuma: #DFFCF4;
+  --espuma-2: #A9CBCB;      /* texto secundario: 8:1 sobre --hondo */
+  --oro: #FFC069;
+  --coral: #FF6B4A;
+  --coral-claro: #FF9A80;   /* coral para texto pequeño */
+  --marea: #35E0C2;
+  --violeta: #54406F;
+  --calma: #AEB8BD;
+  --alarma: #E23D4B;
+  --alarma-claro: #FF8A91;  /* rojo para texto */
+  --linea: rgba(223, 252, 244, .22);
+  --texto: 1;               /* 1 · 1.25 · 1.5 (opción «Tamaño del texto») */
+  --margen: clamp(28px, 4.4vw, 150px);
+  --letra: "Bahnschrift", "DIN Alternate", "Avenir Next", "Segoe UI Variable Display", "Segoe UI", "Noto Sans", sans-serif;
+  --suave: cubic-bezier(.2, .8, .2, 1);
+  --sombra: 0 0 .25em rgba(10, 32, 41, .95), 0 .06em .9em rgba(10, 32, 41, .8);
+}
+html { font-size: calc((9.5px + min(.475vw, .845vh)) * var(--texto)); }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; height: 100vh; overflow: hidden; background: var(--hondo);
+  color: var(--espuma); font-family: var(--letra); font-weight: 400; line-height: 1.4;
+  -webkit-user-select: none; user-select: none;
+}
+[hidden] { display: none !important; }
+#lienzo { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#interfaz { position: fixed; inset: 0; pointer-events: none; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+svg { display: block; overflow: visible; }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+button, input, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+a { color: var(--espuma); text-underline-offset: .25em; }
+:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--oro); outline-offset: 5px; border-radius: 4px; }
+
+.sobre { font-size: .82rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--oro); }
+.titular { font-size: 2.7rem; font-weight: 700; line-height: 1.05; letter-spacing: -.01em; text-wrap: balance; }
+.tecla {
+  display: inline-grid; place-items: center; min-width: 1.9em; height: 1.8em; padding: 0 .5em;
+  border: 1.5px solid currentColor; border-radius: .35em; font-size: .78em; font-weight: 600;
+  letter-spacing: .06em; line-height: 1;
+}
+
+/* ---------- 2. Rótulo NINTH WAVE con el IX (SVG propio, no depende de ninguna fuente; mide 890 × 246) ---------- */
+.rotulo { width: 100%; height: auto; }
+#rotulo .aire { stroke: var(--espuma); }
+#rotulo .agua { stroke: url(#tinta-agua); }
+#rotulo .cresta { stroke: var(--marea); stroke-width: 4; fill: none; stroke-linecap: round; }
+#rotulo .agua-ix { stroke: url(#tinta-ix); }
+
+/* ---------- 3. Pantallas ---------- */
+.pantalla { position: absolute; inset: 0; pointer-events: auto; padding: var(--margen); }
+.velo { position: absolute; inset: 0; z-index: -1; }
+.pantalla { z-index: 0; animation: entrar .35s var(--suave); }
+@keyframes entrar { from { opacity: 0; } }
+
+/* Acción de texto: sin caja. La cresta se dibuja al enfocar o pasar por encima */
+.accion {
+  position: relative; display: inline-flex; align-items: center; gap: .7em; min-height: 44px;
+  font-size: 1.2rem; font-weight: 500; letter-spacing: .01em; color: var(--espuma);
+  transition: transform .25s var(--suave), color .2s;
+}
+.accion::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: .1em; height: 2px; background: var(--marea);
+  transform: scaleX(0); transform-origin: left; transition: transform .3s var(--suave);
+}
+.accion:hover, .accion:focus-visible { transform: translateX(.35em); }
+.accion:hover::after, .accion:focus-visible::after { transform: scaleX(1); }
+.accion:active { transform: translateX(.35em) scale(.98); }
+.accion.peligro { color: var(--alarma-claro); }
+.accion.peligro::after { background: var(--alarma); }
+
+/* ---------- 4. Menú principal ---------- */
+#menu .velo {
+  background:
+    radial-gradient(90% 70% at 0 100%, rgba(10, 32, 41, .88), rgba(10, 32, 41, .45) 40%, transparent 68%),
+    radial-gradient(60% 62% at 12% 0, rgba(44, 26, 84, .78), rgba(62, 34, 96, .42) 50%, transparent 80%);
+}
+/* ancho del rótulo del menú (890 × 246): el lema y el resumen van debajo. Con texto grande en pantallas bajas, más pequeño,
+   o el resumen pisaba los botones (1366 × 768 y 1024 × 640 al 150 %) */
+#menu { --rotulo-menu: min(54vw, 100vh); }
+@media (max-height: 800px) { [data-texto="125"] #menu, [data-texto="150"] #menu { --rotulo-menu: min(54vw, 62vh); } }
+#menu-rotulo { position: absolute; left: var(--margen); top: 9.5vh; width: var(--rotulo-menu); }
+#menu-lema { position: absolute; left: var(--margen); top: calc(9.5vh + var(--rotulo-menu) * .306 + 1.6rem); font-size: 1.2rem; text-shadow: var(--sombra); }
+#menu-acciones { position: absolute; left: var(--margen); bottom: calc(var(--margen) + .4rem); display: grid; justify-items: start; gap: 1.5rem; }
+.salto { display: flex; align-items: center; gap: 1.2rem; min-height: 64px; transition: transform .3s var(--suave); }
+.salto-texto { font-size: 4.2rem; font-weight: 700; line-height: 1; letter-spacing: -.025em; }
+.salto-flecha {
+  display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%;
+  background: var(--marea); color: var(--hondo); transition: transform .35s var(--suave), background .2s;
+}
+.salto-flecha svg { width: 1.9rem; height: 1.9rem; }
+.salto:hover .salto-flecha, .salto:focus-visible .salto-flecha { transform: translateY(.45rem); background: var(--espuma); }
+.salto:active .salto-flecha { transform: translateY(1.1rem); }
+#menu-otras { display: flex; flex-wrap: wrap; gap: .4rem 2.4rem; }
+#menu-pie { position: absolute; right: var(--margen); bottom: 1.4rem; font-size: .78rem; text-shadow: var(--sombra); }
+/* versión del juego (se sube con cada cambio, la misma que el ?v= de index.html): para saber qué copia tiene el PC */
+.version { margin: .4rem 0 0; font-size: .74rem; letter-spacing: .04em; color: var(--espuma-2); text-shadow: var(--sombra); }
+#menu-version { position: absolute; right: var(--margen); top: 1.2rem; margin: 0; }
+/* bajo el lema, lejos de la figura de Vera, y con fondo propio: el cielo puede ser muy claro */
+#menu-resumen { position: absolute; left: var(--margen); top: calc(9.5vh + var(--rotulo-menu) * .306 + 4.6rem); padding: .5rem .95rem; border-radius: .8rem; background: rgba(10, 32, 41, .86); font-size: 1.05rem; font-weight: 600; }
+#menu-resumen span + span::before { content: '· '; }
+/* Al pulsar «Saltar»: la interfaz se va en .45 s mientras la cámara ya baja */
+#menu.saliendo { pointer-events: none; animation: salir .45s ease-in forwards; }
+#menu.saliendo #menu-rotulo { animation: hundir .45s ease-in forwards; }
+@keyframes salir { to { opacity: 0; } }
+@keyframes hundir { to { transform: translateY(-6vh); } }
+
+/* ---------- 5. HUD ---------- */
+#hud { position: absolute; inset: 0; text-shadow: var(--sombra); }
+
+/* Vida y Marea: dos crestas finas. JS solo cambia --v (0 a 100) */
+#hud-estado { position: absolute; left: var(--margen); bottom: calc(var(--margen) * .8); width: var(--ancho-estado, 15.5rem); transition: opacity .5s; }
+/* en reposo se apaga lo demás; la vida se ve siempre entera */
+#hud-estado > *, #hud-marea { transition: opacity .5s; }
+#hud-estado.reposo > :not(svg), #hud-estado.reposo #hud-marea { opacity: .5; }
+.curva { fill: none; stroke-linecap: round; }
+.curva.fondo { stroke: rgba(10, 32, 41, .62); }
+.curva.hueco { stroke: rgba(223, 252, 244, .28); }
+.curva.valor { stroke-dasharray: var(--v, 100) 200; transition: stroke-dasharray .18s linear; }
+#hud-vida .fondo { stroke-width: 17; stroke: rgba(6, 14, 28, .86); } #hud-vida .hueco { stroke-width: 9; stroke: rgba(223, 252, 244, .16); } #hud-vida .valor { stroke: #fff; stroke-width: 10; filter: drop-shadow(0 0 3px rgba(223, 252, 244, .75)); }
+.curva.pierde { stroke: var(--coral); stroke-width: 10; stroke-dasharray: var(--v, 100) 200; transition: stroke-dasharray .6s ease-in .35s; }     /* lo que se acaba de perder */
+#hud-vida-cifra .corazon { fill: #fff; stroke: #060e1c; stroke-width: 3; paint-order: stroke; }
+#vida-n { fill: #fff; stroke: #060e1c; stroke-width: 5; paint-order: stroke; stroke-linejoin: round; font-family: inherit; font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; }
+#hud-vida.baja + #hud-vida-cifra .corazon, #hud-vida.baja + #hud-vida-cifra #vida-n { fill: #ff9a80; }      /* la cifra va en su propio grupo: dentro de #hud-vida, Firefox agrandaba su caja hasta los frascos */
+#hud-vida.baja .pierde { stroke: #ffe1d6; }
+#hud-marea .fondo { stroke-width: 9; } #hud-marea .hueco { stroke-width: 2; } #hud-marea .valor { stroke: var(--marea); stroke-width: 4; }
+#hud-vida.baja .valor { stroke: var(--coral); animation: latir 1s ease-in-out infinite; }
+#hud-marea.llena .valor { stroke-width: 7; }
+@keyframes latir { 50% { opacity: .55; } }
+#hud-rompiente { position: absolute; left: 100%; bottom: 1.9rem; margin-left: .8rem; white-space: nowrap; font-weight: 600; color: var(--marea); padding: .1rem .5rem; border-radius: .5rem; background: rgba(8, 20, 40, .6); }
+
+/* Arriba a la derecha, en columna: minimapa, ojo, brújula y perlas. --mini es el lado del minimapa: los avisos y el objetivo lo
+   esquivan. En ventanas estrechas (donde no se juega) no sale. */
+:root { --mini: clamp(140px, 25vh, 300px); }
+:root[data-minimapa="grande"] { --mini: clamp(180px, 35vh, 420px); }
+:root[data-minimapa="no"] { --mini: 0px; }
+#hud-derecha { position: absolute; right: var(--margen); top: calc(var(--margen) * .62); display: flex; flex-direction: column; align-items: flex-end; gap: .5rem; }
+#hud-minimapa { display: block; width: var(--mini); height: var(--mini); transition: opacity .15s; }
+#hud-minimapa.oculto { opacity: 0; }
+@media (max-width: 700px) { :root, :root[data-minimapa] { --mini: 0px; } #hud-minimapa { display: none; } #hud-derecha { right: 8px; top: 50%; } }
+
+/* Solo el botón del ojo recibe clics. */
+#hud-vista { display: flex; align-items: center; justify-content: center; gap: 5px;
+  pointer-events: auto; touch-action: manipulation; min-height: 44px; min-width: 48px; padding: 5px 9px;
+  color: var(--espuma); background: rgba(8, 24, 35, .84); border: 1px solid rgba(255,255,255,.55); border-radius: 22px;
+  font-size: .95rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#hud-vista svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+#hud-vista:hover, #hud-vista:focus-visible, #hud-vista[aria-pressed="true"] { color: var(--marea); border-color: currentColor; }
+#vista-cursor { font-size: .78rem; }
+#hud-mira { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 6px; height: 6px;
+  border-radius: 50%; background: white; box-shadow: 0 0 0 1.5px #0a2029; }
+@media (max-width: 700px) { #hud-vista { flex-direction: column; gap: 0; padding: 4px; } }
+/* Gotas de Espuma: JS coloca #hud-espuma a la izquierda de Vera, lejos de la cresta (left y top) */
+#hud-espuma { position: absolute; display: flex; flex-direction: column; gap: .3rem; transform: translateX(-100%); transition: opacity .3s; }
+#hud-espuma.llena { opacity: 0; transition-delay: .8s; }
+.gota-espuma { width: 1.05rem; height: 1.35rem; }
+.gota-espuma path { fill: rgba(10, 32, 41, .4); stroke: var(--espuma); stroke-width: 1.8; transition: fill .15s; }
+.gota-espuma.activa path { fill: var(--espuma); stroke: var(--hondo); stroke-width: 1.2; }
+.gota-espuma.recarga { animation: brotar .28s var(--suave); }
+@keyframes brotar { from { transform: scale(1.7); } }
+#hud-espuma.vacia .gota-espuma path { stroke: var(--coral-claro); }
+
+#hud-objetivo { position: absolute; left: 50%; top: calc(var(--margen) * .62); transform: translateX(-50%); display: flex; align-items: center; gap: .75rem; width: max-content; max-width: calc(100vw - 2 * (var(--margen) + var(--mini)) - 2rem); font-size: 1.08rem; font-weight: 500; }
+/* una sombra ancha y difusa detrás del texto: se lee igual sobre cielo claro, haces blancos o agua */
+#hud-objetivo::before, #hud-tiempo::before, #hud-carrera::before, #hud-indicacion:not(.esquina)::before { content: ''; position: absolute; z-index: -1; inset: -.55rem -3.2rem; background: linear-gradient(90deg, transparent, rgba(10, 32, 41, .6) 22%, rgba(10, 32, 41, .6) 78%, transparent); -webkit-mask-image: linear-gradient(transparent, #000 32%, #000 68%, transparent); mask-image: linear-gradient(transparent, #000 32%, #000 68%, transparent); }
+#hud-objetivo svg { width: 1.1rem; height: 1.1rem; flex: none; }
+#hud-distancia { font-weight: 700; color: var(--marea); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#hud-tiempo { position: absolute; left: 50%; top: calc(var(--margen) * .62 + 2.3rem); transform: translateX(-50%); font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+#hud-tiempo.poco { color: var(--oro); }
+
+/* carrera: tiempo, «+4 s» al saltarse un aro y la marca que aún se puede ganar */
+#hud-carrera { position: absolute; left: 50%; top: calc(var(--margen) * .62 + 2.3rem); transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 1rem; width: max-content; max-width: calc(100vw - 2 * var(--margen)); text-align: center; }
+#hud-carrera-t { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+#hud-carrera-marca { font-size: 1.08rem; font-weight: 600; color: var(--oro); }
+#hud-carrera-pena { font-size: 1.5rem; font-weight: 700; color: var(--coral-claro); }
+#hud-cuenta { position: absolute; left: 0; right: 0; width: max-content; margin: 0 auto; top: 27vh; font-size: 7rem; font-weight: 700; line-height: 1; animation: cuenta .5s var(--suave); }
+@keyframes cuenta { from { opacity: 0; transform: scale(1.2); } }
+
+/* Marca del objetivo en el mundo: JS pone left y top; con .fuera se pega al borde y gira --giro */
+.marca { position: absolute; width: 1.7rem; height: 1.7rem; margin: -.85rem; }
+.marca svg { width: 100%; height: 100%; transform: rotate(var(--giro, 0deg)); }
+.marca .punta { display: none; } .marca.fuera .punta { display: block; }
+/* los metros, también junto a la marca (Raül, z21): arriba ya los dice la barra del objetivo */
+.marca > span { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: .15rem; font-size: .82rem; font-weight: 700; color: var(--marea); white-space: nowrap; font-variant-numeric: tabular-nums; text-shadow: 0 0 .25rem #000, 0 .06rem .12rem #000; }
+
+/* Ataque que llega desde fuera de la vista: triángulo doble, además del sonido */
+.amenaza { position: absolute; width: 2.6rem; height: 2.6rem; margin: -1.3rem; padding: .35rem; border-radius: .3rem; background: rgba(10, 32, 41, .85); transform: rotate(var(--giro, 0deg)); color: var(--alarma-claro); }
+.amenaza.blanca { border-radius: 50%; color: #F4F1EA; }   /* aviso blanco: se puede cortar; el rojo (cuadrado, con dientes) solo se esquiva */
+.amenaza.fijada { color: #F4F1EA; }   /* la fijada fuera de la vista: flecha con el rombo hueco (DISENO-AIRE §6.7) */
+
+#hud-racha { position: absolute; right: var(--margen); bottom: calc(var(--margen) * .8); text-align: right; }
+#hud-racha-n { display: block; font-size: 3.6rem; font-weight: 700; line-height: .9; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+#hud-racha.sube #hud-racha-n { animation: subir .3s var(--suave); }
+@keyframes subir { from { transform: translateY(.22em) scale(1.12); } }
+#hud-racha .sobre { color: var(--espuma); letter-spacing: .18em; }
+
+/* la radio nunca tapa la Vida, la Marea ni el icono de visibilidad que va a la derecha de las curvas (H5.2d, 2.ª vuelta): centrada si
+   cabe y, si no, corrida a la derecha; en pantallas estrechas, arriba (al final del archivo) */
+#hud-radio { --ancho-radio: min(38rem, 46vw); position: absolute; left: max(50%, calc(var(--margen) + var(--ancho-estado, 15.5rem) + 34px * var(--texto) + 1.2rem + var(--ancho-radio) / 2)); bottom: calc(var(--margen) * .8); translate: -50% 0; width: var(--ancho-radio); padding: .85rem 1.3rem 1rem; border-radius: .9rem; background: rgba(10, 32, 41, .78); text-shadow: none; animation: llegar .3s var(--suave); }
+@keyframes llegar { from { opacity: 0; transform: translateY(.8rem); } }
+#hud-radio-nombre { display: flex; align-items: center; gap: .6rem; font-size: .95rem; font-weight: 700; color: var(--voz, var(--oro)); }
+#hud-radio-nombre svg { width: 1.9rem; height: .95rem; }
+#hud-radio-texto { font-size: 1.12rem; line-height: 1.42; text-wrap: pretty; }
+#hud-radio[data-voz="vera"] { --voz: var(--marea); }
+#hud-radio[data-voz="tano"] { --voz: var(--oro); }
+#hud-radio[data-voz="ilda"] { --voz: var(--coral-claro); }
+#hud-radio[data-voz="nereo"] { --voz: var(--calma); }
+
+#hud-mision { position: absolute; left: var(--margen); top: 24vh; max-width: 34rem; animation: mision 4.2s var(--suave) both; }
+#hud-mision .sobre { color: var(--espuma); }
+#hud-mision .titular { font-size: 3.4rem; margin-top: .35rem; }
+@keyframes mision { 0% { opacity: 0; transform: translateX(-2rem); } 12%, 84% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+/* Única instrucción en pantalla */
+#hud-indicacion { position: absolute; left: 50%; bottom: max(13vh, calc(var(--margen) * .8 + 5.2rem)); transform: translateX(-50%); line-height: 1.55; text-wrap: balance; width: max-content; max-width: calc(100vw - 2 * (var(--margen) + var(--ancho-estado, 15.5rem) + 34px * var(--texto) + 1.2rem)); font-size: 1.5rem; font-weight: 600; text-align: center; }
+#hud-indicacion .tecla-ficha { margin-inline: .5rem; }
+#hud #hud-indicacion.esquina { left: auto; right: var(--margen); bottom: calc(var(--margen) * .62); transform: none; font-size: 1.05rem; opacity: .85; }
+.con-radio #hud-indicacion { bottom: calc(var(--margen) * .8 + var(--radio, 7.6rem) + 1rem); }       /* JS da en --radio el alto real de la radio */
+
+#hud-jefe { position: absolute; left: 50%; top: calc(var(--margen) * .62 + 2.6rem); transform: translateX(-50%); width: min(34rem, 40vw); text-align: center; font-weight: 600; }
+#hud-jefe-fases { display: flex; gap: .5rem; margin-top: .45rem; }
+.fase-jefe { flex: 1; height: .42rem; border-radius: 1rem; background: rgba(10, 32, 41, .75); overflow: hidden; }
+.fase-jefe::after { content: ""; display: block; height: 100%; width: calc(var(--v, 100) * 1%); background: var(--alarma); transition: width .25s; }
+
+/* M3: la secuencia lleva número y forma, no solo color */
+#hud-campanas { position: absolute; left: 50%; top: calc(var(--margen) * .62 + 2.6rem); transform: translateX(-50%); display: flex; gap: .7rem; }
+.campana { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 2px solid var(--espuma); background: rgba(10, 32, 41, .7); font-weight: 700; text-shadow: none; }
+.campana.hecha { background: var(--marea); border-color: var(--marea); color: var(--hondo); }
+
+/* daño: se enciende el borde del lado del golpe (--dx, --dy de interfaz.js); el centro del degradado cae fuera de la pantalla */
+/* núcleo granate: se distingue también sobre el suelo coral de día */
+#hud-danio { --dx: 0; --dy: 0; position: absolute; inset: 0; opacity: 0; transition: opacity .5s;
+  background: radial-gradient(ellipse 58% 72% at calc(50% + var(--dx) * 56%) calc(50% + var(--dy) * 62%), rgba(74, 8, 30, .78), rgba(150, 24, 44, .55) 28%, rgba(255, 107, 74, .22) 52%, transparent 72%);
+  box-shadow: inset 0 0 14vmin 2vmin rgba(255, 107, 74, .18); }
+#hud-danio.sin-lado { background: none; box-shadow: inset 0 0 14vmin 2vmin rgba(255, 107, 74, .55); }
+#hud-danio.golpe { opacity: 1; transition: none; }
+/* esquiva perfecta: destello turquesa en el borde (se apaga en .2 s); con movimiento reducido, marco fino fijo durante la lenta */
+#hud-justa { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .2s; box-shadow: inset 0 0 12vmin 2.2vmin rgba(53, 224, 194, .6); }
+#hud-justa.destello { opacity: 1; transition: none; }
+#hud-justa.marco { opacity: 1; transition: none; box-shadow: inset 0 0 0 5px #35E0C2; }
+[data-movimiento="reducido"] #hud-justa { transition: none; }
+#hud-perlas { display: flex; align-items: center; gap: .5rem; font-size: 1.1rem; font-weight: 700; }
+.perla { width: 1rem; height: 1rem; border-radius: 50%; flex: none; background: radial-gradient(circle at 35% 30%, #fff, #DFFCF4 45%, #8FB7C0); }
+
+/* Título a los 40-50 s, en lo alto del géiser */
+#titulo { position: absolute; inset: 0; display: grid; place-items: start center; animation: titulo 3s ease both; }
+/* NINTH WAVE (sin el IX) centrado al 33 % de la altura y el IX encima: así Vera, en la mitad de abajo, queda libre */
+#titulo .rotulo { width: min(60vw, 112vh); margin-top: calc(33vh - min(60vw, 112vh) * .202); filter: drop-shadow(0 .3vw 2vw rgba(10, 32, 41, .65)); }
+@keyframes titulo { 0% { opacity: 0; transform: translateY(5vh) scale(.97); } 14% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-3vh); } }
+
+/* ---------- 6. Pausa y opciones ---------- */
+.velo-lateral { background: linear-gradient(90deg, rgba(10, 32, 41, .95), rgba(10, 32, 41, .88) 34%, rgba(10, 32, 41, .3) 68%, rgba(10, 32, 41, .12)); }
+.velo-entero { background: rgba(10, 32, 41, .93); }
+#pausa { display: grid; grid-template-columns: minmax(16rem, 1fr) minmax(18rem, 25rem); gap: 4rem; align-items: center; }
+#pausa-acciones { display: grid; justify-items: start; gap: .38rem; margin-top: 1.3rem; }
+#pausa-acciones .accion { font-size: 1.5rem; }
+#pausa-acciones .accion:first-child { font-size: 2.1rem; font-weight: 700; }
+#pausa-mision { margin-top: .5rem; color: var(--espuma-2); font-size: 1.1rem; }
+#controles { padding: 1.5rem 1.7rem; border-radius: 1rem; background: rgba(10, 32, 41, .86); }
+#controles h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: .6rem; }
+#controles dl { display: grid; grid-template-columns: 1fr auto; gap: .42rem 1rem; align-items: center; }
+#controles dt { color: var(--espuma-2); }
+
+.cabecera { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.con-lista { display: flex; flex-direction: column; gap: 1.4rem; padding-block: calc(var(--margen) * .7); }
+.desplaza { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--marea) transparent; padding: .3rem 1rem .6rem .5rem; margin-left: -.5rem; }
+#opciones-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); gap: 1.6rem 5rem; align-content: start; }
+.grupo { border: 0; margin: 0; padding: 0; min-width: 0; }
+.grupo legend { font-size: 1.15rem; font-weight: 700; color: var(--oro); padding: 0 0 .3rem; }
+.campo { display: grid; grid-template-columns: 1fr minmax(9rem, 13.5rem); gap: 1.2rem; align-items: center; min-height: 48px; padding: .2rem 0; border-bottom: 1px solid var(--linea); }
+.campo small { display: block; font-size: .84rem; color: var(--espuma-2); }
+.deslizador { display: flex; align-items: center; gap: .8rem; }
+.deslizador output { min-width: 2.6rem; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+input[type="range"] { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: var(--marea); cursor: pointer; }
+.interruptor { appearance: none; -webkit-appearance: none; justify-self: end; width: 3.4rem; height: 1.9rem; margin: 0; border-radius: 2rem; border: 2px solid var(--espuma-2); position: relative; cursor: pointer; transition: background .2s; }
+.interruptor::before { content: ""; position: absolute; inset: 0 auto 0 .2rem; margin: auto; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: var(--espuma-2); transition: transform .2s var(--suave); }
+.interruptor:checked { background: var(--marea); border-color: var(--marea); }
+.interruptor:checked::before { transform: translateX(1.45rem); background: var(--hondo); }
+.segmentos { display: flex; border-radius: .6rem; background: rgba(223, 252, 244, .1); }
+.segmentos label { flex: 1; position: relative; cursor: pointer; }
+.segmentos input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.segmentos span { display: grid; place-items: center; min-height: 44px; padding: 0 .4rem; border-radius: .6rem; font-size: .92rem; font-weight: 600; white-space: nowrap; }
+.segmentos input:checked + span { background: var(--espuma); color: var(--hondo); }
+.segmentos input:focus-visible + span { outline: 3px solid var(--oro); outline-offset: 2px; }
+
+/* ---------- 7. Mapa y habilidades ---------- */
+#mapa-horas { display: flex; gap: .35rem; flex-wrap: wrap; justify-content: center; }
+#mapa-horas[hidden] { display: none; }
+#mapa-horas button { display: flex; align-items: center; gap: .5rem; min-height: max(44px, 2.75rem); min-width: 44px; padding: .3rem .8rem; border: 2px solid transparent; border-radius: 99px; background: rgba(10, 32, 41, .6); color: var(--espuma); font: 600 1rem var(--letra); cursor: pointer; }
+#mapa-horas button::before { content: ''; width: 1rem; height: 1rem; border-radius: 50%; background: var(--c); }
+#mapa-horas button:hover, #mapa-horas button:focus-visible { border-color: var(--espuma); }
+#mapa-horas button[aria-pressed="true"] { border-color: var(--marea); }
+#mapa-cuerpo { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(22rem, 1fr); gap: 3.5rem; }
+#mapa-plano { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+#mapa-isla { width: 100%; flex: 1 1 0; min-height: 0; cursor: crosshair; }
+#mapa-cursor { filter: drop-shadow(0 1px 3px #071820); }
+#mapa-mandos { display: flex; flex-wrap: wrap; gap: .25rem .9rem; justify-content: center; align-items: center; }
+#mapa-mandos p { flex: 0 0 100%; margin: 0; text-align: center; }
+#mapa-ayuda { color: var(--espuma-2); font-size: .9rem; }
+#mapa-sitio, #btn-viajar { color: var(--oro); font-weight: 700; }
+#mapa-mandos button { font-size: 1rem; padding: .4rem .6rem; min-height: 44px; min-width: 44px; }   /* 44 px a cualquier tamaño (probador 22-12) */
+#hud-destino { position: absolute; }
+#hud-destino, #hud-brujula { color: var(--oro); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+#hud-destino { transform: translate(-50%,-100%); text-align: center; }
+#hud-destino svg { display: block; width: 1.65rem; margin: auto; }
+#hud-brujula, #hud-destino span { background: #0a2029eb; border-radius: 2rem; padding: .2rem .55rem; }
+#hud-brujula { display: flex; align-items: center; gap: .35rem; }
+#hud-brujula svg { width: 1.25rem; height: 1.25rem; }
+@media (max-width: 700px), (max-height: 520px) {
+  #mapa-isla { flex: none; height: auto; aspect-ratio: 35 / 32; }
+  #mapa-plano { overflow-y: auto; }
+  #hud-brujula { font-size: .85rem; }
+}
+#mapa-isla text { font-family: var(--letra); font-size: 34px; font-weight: 600; fill: var(--espuma); text-anchor: middle; paint-order: stroke; stroke: var(--hondo); stroke-width: 8px; }
+#mapa-isla .hito { font-size: 27px; font-weight: 500; fill: var(--oro); }
+.saldo { display: flex; align-items: center; gap: .55rem; font-size: 1.5rem; font-weight: 700; }
+#mejoras { display: flex; flex-direction: column; min-height: 0; }
+#mejoras h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: .4rem; }
+#por-marabrava { padding: 1.4rem .6rem 0; }
+#por-marabrava h4 { margin-top: .9rem; font-size: 1.1rem; font-weight: 700; color: var(--oro); }
+#por-marabrava li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: .3rem 0; color: var(--espuma-2); }
+#por-marabrava li b { font-weight: 600; color: var(--espuma); }
+#por-marabrava .accion { font-size: 1rem; }
+/* encargos: uno por ficha, en dos columnas si caben; la letra es la del mapa */
+#pm-encargos:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: .45rem 1.4rem; margin-top: .6rem; line-height: 1.25; }
+#pm-encargos > span { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: .4rem; }
+#pm-encargos b { color: var(--oro); }
+#pm-encargos small { color: var(--espuma-2); font-size: .9em; }
+
+/* ---------- 8. Derrota, misión superada, final y créditos ---------- */
+#derrota { display: grid; place-content: center; justify-items: center; text-align: center; background: radial-gradient(circle, #12313B, #0A2029 75%); animation: entrar .25s ease-in; }
+#derrota svg { width: 20rem; margin-bottom: 1.6rem; }
+#derrota p { margin-top: .5rem; font-size: 1.1rem; color: var(--espuma-2); }
+#derrota #derrota-motivo { font-size: 1.35rem; font-weight: 600; color: var(--espuma); }
+
+#superada { display: flex; flex-direction: column; justify-content: flex-end; gap: 1.6rem; }
+#superada .velo { background: linear-gradient(0deg, rgba(10, 32, 41, .95), rgba(10, 32, 41, .78) 42%, transparent 78%); }
+#superada .titular { font-size: 4rem; margin-top: .3rem; }
+#superada-horas { width: 100%; max-width: 66rem; }
+#superada-horas text { font-family: var(--letra); font-size: 15px; fill: var(--espuma-2); text-anchor: middle; }
+#superada-horas .ahora { fill: var(--espuma); font-weight: 700; }
+#superada-datos { display: flex; align-items: baseline; gap: 3rem; font-size: 1.15rem; }
+#superada-datos b { font-size: 1.7rem; font-variant-numeric: tabular-nums; margin-right: .4rem; }
+#superada-datos .accion { margin-left: auto; }
+
+/* Encima del juego parado: resultado de carrera y cartas */
+.sobre-juego { display: grid; place-items: center; overflow-y: auto; background: rgba(10, 32, 41, .5); }
+.ficha { width: min(34rem, 100%); padding: 2rem 2.2rem; border-radius: 1.1rem; background: rgba(10, 32, 41, .95); }
+/* las teclas y botones de una ayuda (Controles.pinta); no confundir con .ficha, la tarjeta */
+.tecla-ficha { display: inline-flex; align-items: center; vertical-align: middle; }
+.ficha .titular { margin-top: .3rem; font-size: 3.4rem; font-variant-numeric: tabular-nums; }
+#cf-datos { margin-top: .6rem; font-size: 1.15rem; }
+#cf-marca { font-size: 1.4rem; font-weight: 700; }
+#cf-perlas { font-weight: 700; color: var(--marea); }
+#cf-siguiente { color: var(--espuma-2); }
+#cf-marcas { display: flex; flex-wrap: wrap; gap: .5rem 1.8rem; margin-top: 1.1rem; font-variant-numeric: tabular-nums; color: var(--espuma-2); }
+#cf-marcas li { display: flex; align-items: center; gap: .45rem; font-size: 1.15rem; }
+#cf-marcas svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+#cf-marcas .si { color: var(--oro); }
+
+.papel { width: min(34em, 100%); padding: 2.2rem 2.6rem 1.4rem; border-radius: .3rem; background: var(--espuma); color: var(--hondo); font-size: 1.25rem; line-height: 1.6; }
+.papel h2 { margin: .1em 0 .5em; font-size: 2rem; line-height: 1.15; }
+.paradas-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(8em, 1fr)); gap: .3rem 1rem; }
+.paradas-lista button:disabled { opacity: .55; }
+#carta-sobre, .papel-pie { font-size: 1rem; font-weight: 600; }
+.papel-pie { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .2rem 1.5rem; margin-top: 1.4rem; }
+.papel .accion { color: var(--hondo); font-weight: 700; }
+.papel .accion::after { background: var(--hondo); }
+.papel :focus-visible { outline-color: var(--hondo); }
+
+#creditos { display: flex; flex-direction: column; justify-content: center; gap: 2.2rem; }
+#creditos .rotulo { width: min(40vw, 74vh); }
+#creditos dl { display: grid; grid-template-columns: auto 1fr; gap: .7rem 2rem; max-width: 44rem; font-size: 1.12rem; }
+#creditos dt { color: var(--espuma-2); }
+#creditos-frase { font-size: 1.5rem; max-width: 26ch; line-height: 1.3; }
+
+/* ---------- 9. Avisos ---------- */
+.dialogo { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; background: rgba(10, 32, 41, .75); pointer-events: auto; }
+.dialogo-caja { width: min(34rem, 88vw); padding: 2.2rem; border-radius: 1.1rem; background: var(--petroleo); }
+.dialogo-caja h2 { font-size: 1.7rem; line-height: 1.15; margin-bottom: .6rem; }
+.dialogo-caja p { color: var(--espuma-2); font-size: 1.05rem; }
+.dialogo-acciones { display: flex; flex-wrap: wrap; gap: .5rem 2.4rem; margin-top: 1.4rem; }
+#aviso-guardado { position: absolute; right: calc(var(--margen) + var(--mini) + 1rem); top: calc(var(--margen) * .62 + max(2.2rem, var(--mini) - 1.8rem)); font-size: .92rem; text-shadow: var(--sombra); }
+#aviso-pantalla { display: none; z-index: 9; background: var(--hondo); }
+@media (hover: none) and (pointer: coarse), (max-width: 899px), (max-height: 479px) {
+  #aviso-pantalla:not(.visto) { display: grid; }
+}
+
+/* ---------- 10. Ajustes ---------- */
+@media (max-width: 1100px) { #mapa-cuerpo { gap: 2rem; } }
+/* Ventana estrecha: lo del juego libre cabe hasta en 390 px */
+@media (max-width: 700px) {
+  #menu-resumen span { display: block; } #menu-resumen span + span::before { content: none; }
+  #mapa { overflow-y: auto; } #mapa .cabecera { flex-wrap: wrap; gap: .4rem 1rem; }
+  #mapa #mapa-cuerpo { flex: none; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; } #mapa-isla { height: auto; aspect-ratio: 35 / 32; } #mapa .desplaza { overflow: visible; }
+  #pausa { display: block; overflow-y: auto; } #pausa #controles { margin-top: 1.5rem; }
+  .ficha, .papel { padding: 1.4rem 1.2rem; } .ficha .titular { font-size: 2.6rem; }
+  #hud-objetivo { flex-wrap: wrap; justify-content: center; gap: 0 .75rem; text-align: center; } #hud-carrera { top: calc(var(--margen) * .62 + 4.6rem); }
+  #hud-indicacion { width: max-content; max-width: calc(100vw - 2 * var(--margen)); }
+}
+/* Texto grande: JS pone data-texto="125" o "150" en <html> */
+[data-texto="150"] .salto-texto, [data-texto="150"] #superada .titular { font-size: 3rem; }
+[data-texto="150"] .titular { font-size: 2.1rem; }
+[data-texto="150"] #hud-mision .sobre { color: var(--espuma); }
+#hud-mision .titular { font-size: 2.5rem; }
+[data-texto="150"] #hud-cuenta { font-size: 5rem; }
+[data-texto="150"] #menu-resumen span { display: block; } [data-texto="150"] #menu-resumen span + span::before { content: none; }
+[data-texto="150"] #pausa { gap: 2rem; }
+[data-texto="150"] #pausa-acciones { gap: .1rem; margin-top: .6rem; }
+[data-texto="150"] #pausa-acciones .accion { font-size: 1.1rem; }
+[data-texto="150"] #controles { padding: 1rem 1.2rem; font-size: .85rem; }
+[data-texto="150"] #hud-indicacion { font-size: 1.2rem; }
+[data-texto="150"] #hud-radio { --ancho-radio: min(36rem, 44vw); }
+[data-texto="150"] { --ancho-estado: 11rem; }
+[data-texto="150"] .campo { grid-template-columns: 1fr minmax(8rem, 12rem); }
+[data-texto="150"] #mapa-cuerpo { grid-template-columns: minmax(0, .8fr) minmax(20rem, 1fr); gap: 1.5rem; }
+
+/* Movimiento reducido: JS pone data-movimiento="reducido" en <html> (al inicio, según el sistema) */
+[data-movimiento="reducido"] *, [data-movimiento="reducido"] *::before, [data-movimiento="reducido"] *::after { animation-duration: .01s !important; transition-duration: .01s !important; animation-iteration-count: 1 !important; }
+[data-movimiento="reducido"] #titulo, [data-movimiento="reducido"] #hud-mision { animation: none !important; }
+
+/* ---------- 11. Mando y teclas (H4.3) ---------- */
+/* con el mando, el foco se pone por código y el navegador no siempre lo enseña: el mismo contorno que :focus-visible */
+[data-entrada="mando"] :focus { outline: 3px solid var(--oro); outline-offset: 5px; border-radius: 4px; }
+[data-entrada="mando"] .segmentos input:focus + span { outline: 3px solid var(--oro); outline-offset: 2px; }
+[data-entrada="mando"] .accion:focus { transform: translateX(.35em); } [data-entrada="mando"] .accion:focus::after { transform: scaleX(1); }
+[data-entrada="mando"] #lienzo { cursor: none; }
+.ftecla { display: inline-flex; align-items: center; vertical-align: middle; }
+.acorde { display: inline-flex; align-items: center; gap: .3em; font-weight: 600; }
+.boton {
+  display: inline-grid; place-items: center; height: 1.8em; min-width: 1.8em; padding: 0 .35em;
+  border: 1.5px solid currentColor; font-size: .78em; font-weight: 700; letter-spacing: .02em; line-height: 1;
+}
+.boton svg { width: 1.25em; height: 1.25em; }
+.boton.cara { width: 1.8em; padding: 0; border-radius: 50%; }
+.boton.bumper { min-width: 2.6em; border-radius: .9em .9em .45em .45em; }
+.boton.gatillo { min-width: 2.2em; border-radius: 1.1em 1.1em .3em .3em / .8em .8em .3em .3em; }
+.boton.central { height: 1.4em; min-width: 2.2em; border-radius: .7em; }
+.boton.central svg { width: 1.1em; height: 1.1em; }
+.boton.cruceta, .boton.palanca { border: 0; padding: 0; gap: .15em; grid-auto-flow: column; }
+.boton.cruceta svg, .boton.palanca svg { width: 1.8em; height: 1.8em; }
+.boton.palanca text { font: 700 8.5px var(--letra); fill: currentColor; text-anchor: middle; }
+.boton.palanca b { font-size: 1.1em; }
+#controles dd { justify-self: end; }
+#aviso-mando { position: absolute; right: calc(var(--margen) + var(--mini) + 1rem); top: calc(var(--margen) * .62 + max(0px, var(--mini) - 4rem)); display: flex; align-items: center; gap: .5rem; max-width: min(28rem, 80vw); font-size: .92rem; text-shadow: var(--sombra); animation: entrar .35s var(--suave); }
+#aviso-mando svg { width: 1.6rem; height: 1.15rem; flex: none; }
+#pausa-mando { margin-top: 1rem; max-width: 30rem; }
+#pausa-mando-1 { color: var(--coral-claro); font-weight: 600; }
+#pausa-mando.vuelve #pausa-mando-1 { color: var(--espuma); }
+#pausa-mando-2 { color: var(--espuma-2); }
+#op-mando-estado { grid-template-columns: 1fr; color: var(--espuma-2); }
+.campo > .accion { justify-self: end; }
+.interruptor:disabled { opacity: .4; cursor: not-allowed; }
+/* pantalla «Controles» */
+#teclas-avisos { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1.6rem; min-height: 44px; }
+#teclas-aviso { font-size: 1.1rem; color: var(--espuma-2); }
+#teclas-lista { display: grid; gap: 1.4rem; max-width: 62rem; }
+.fila-tecla { display: grid; grid-template-columns: 1fr 9rem 9rem 5rem; gap: .4rem 1rem; align-items: center; min-height: 48px; border-bottom: 1px solid var(--linea); }
+.fila-tecla.cabeza { border: 0; min-height: 0; }
+.celda { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.celda small { display: none; font-size: .78rem; color: var(--espuma-2); }
+.ranura { display: flex; align-items: center; min-height: 44px; min-width: 0; padding: 0 .4rem; border: 1.5px solid transparent; border-radius: .5rem; }
+.ranura:hover { background: rgba(223, 252, 244, .1); }
+.ranura .tecla { max-width: 100%; white-space: nowrap; }
+.ranura .vacia { border-style: dashed; color: var(--espuma-2); }
+.ranura.espera { border-color: var(--oro); color: var(--oro); }
+.ranura.espera .tecla { border: 0; animation: late 1.2s ease-in-out infinite alternate; }
+@keyframes late { to { opacity: .55; } }
+.fija { padding: 0 .4rem; font-size: .92rem; font-weight: 600; color: var(--espuma-2); }
+.fija-mando { padding: 0 .2rem; }
+#btn-teclas-fabrica { margin-top: 1.2rem; }
+/* estrecho, o texto al 150 % por debajo de 1100 px: nombre arriba y las tres casillas debajo, cada una con el rótulo encima */
+@media (max-width: 700px) {
+  .fila-tecla { grid-template-columns: 1fr 1fr auto; padding: .3rem 0; } .fila-tecla.cabeza { display: none; }
+  .fila-nombre { grid-column: 1 / -1; } .celda small { display: block; }
+  #teclas .cabecera { flex-wrap: wrap; gap: .4rem 1rem; }
+  [data-texto="150"] .campo, [data-texto="125"] .campo { grid-template-columns: minmax(0, 1fr); gap: .3rem; padding: .4rem 0; }
+  [data-texto="150"] .campo > .interruptor, [data-texto="150"] .campo > .accion, [data-texto="125"] .campo > .interruptor, [data-texto="125"] .campo > .accion { justify-self: start; }
+}
+@media (max-width: 1100px) {
+  [data-texto="150"] .fila-tecla { grid-template-columns: 1fr 1fr auto; padding: .3rem 0; } [data-texto="150"] .fila-tecla.cabeza { display: none; }
+  [data-texto="150"] .fila-nombre { grid-column: 1 / -1; } [data-texto="150"] .celda small { display: block; }
+}
+[data-movimiento="reducido"] .ranura.espera .tecla { animation: none !important; opacity: 1; }
+
+/* bajo el agua (H5.1): sombra de texto más marcada y paneles más opacos, para que el HUD se lea sobre el agua oscura */
+html.bajo-agua #hud, html.bajo-agua #aviso-guardado { --sombra: 0 0 6px rgba(4, 16, 20, .9), 0 1px 2px rgba(4, 16, 20, .9); }
+html.bajo-agua #hud-radio { background: rgba(6, 22, 28, .86); }
+html.bajo-agua #hud-objetivo::before, html.bajo-agua #hud-tiempo::before, html.bajo-agua #hud-carrera::before, html.bajo-agua #hud-indicacion:not(.esquina)::before { background: linear-gradient(90deg, transparent, rgba(6, 22, 28, .86) 22%, rgba(6, 22, 28, .86) 78%, transparent); }
+
+/* H5.2a · rombo de poderes (LB mantenido): tres fichas en rombo junto a Vega; el que no tiene Marea, tachado */
+#hud-rombo { position: absolute; left: 50%; top: 56%; transform: translate(-50%, -50%); display: grid; grid-template-areas: ". a ." "b . c"; gap: .2rem 2.6rem; pointer-events: none; }
+#hud-rombo .rombo-p { display: flex; flex-direction: column; align-items: center; gap: .1rem; padding: .25rem .5rem; border-radius: .5rem; background: rgba(8, 20, 40, .72); color: var(--marea); font-weight: 600; }
+#hud-rombo .rombo-p:nth-child(1) { grid-area: b; } #hud-rombo .rombo-p:nth-child(2) { grid-area: a; } #hud-rombo .rombo-p:nth-child(3) { grid-area: c; }
+#hud-rombo .rombo-p small { opacity: .8; font-weight: 400; }
+#hud-rombo .rombo-p.sin { color: #9aa4ae; text-decoration: line-through; text-decoration-thickness: 2px; opacity: .7; }
+.punto-nueva { color: var(--marea); font-size: .8em; }
+/* H5.2: con tres acciones más, la lista de la pausa se desplaza si no cabe (texto grande en pantallas bajas) */
+#controles { max-height: calc(100vh - 2rem); overflow-y: auto; }
+/* H5.2a · las dos armas junto a las curvas: X (ligero) arriba e Y (fuerte) abajo, con su ficha; al intercambiar giran 180° */
+#hud-armas { position: absolute; left: 0; bottom: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; margin-bottom: .9rem; }      /* .9rem: el corazón y la cifra de la vida asoman por encima de la curva */
+.arma-hueco { display: inline-flex; align-items: center; gap: .35rem; color: var(--espuma-2); font-size: .85rem; }
+.arma-hueco svg { width: 1.9rem; height: 1.9rem; fill: none; stroke: var(--marea); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; background: rgba(8, 20, 40, .6); border-radius: 50%; padding: .2rem; transition: transform .15s; }
+.arma-hueco.gira svg { transform: rotate(180deg); }
+/* el nombre del arma y la etiqueta de la Rompiente, con pastilla oscura como los iconos: sin ella, 1,7:1 sobre el suelo rosado de día */
+.arma-hueco .lector-arma { font-weight: 600; padding: .05rem .45rem; border-radius: .45rem; background: rgba(8, 20, 40, .7); }
+[data-movimiento="reducido"] .arma-hueco svg { transition: opacity .15s; }
+/* depósito del Surtidor: barra corta bajo las armas */
+#hud-deposito { display: block; width: 4.2rem; height: .32rem; border-radius: .2rem; background: rgba(8, 20, 40, .6); overflow: hidden; }
+#hud-deposito > span { display: block; height: 100%; width: calc(var(--d, 1) * 100%); background: var(--marea); transition: width .1s; }
+/* pestañas (Mejoras/Armas en el mapa; Controles/Combos en la pausa) */
+.pestanas { display: flex; gap: .3rem; margin-bottom: .5rem; }
+.pestanas [role="tab"] { min-height: 44px; padding: .3rem .9rem; border-radius: .4rem; border: 1px solid var(--linea); font-weight: 700; color: var(--espuma); background: transparent; }
+.pestanas [role="tab"][aria-selected="true"] { background: var(--espuma); color: #0A2029; }
+#mejoras[data-pestana="armas"] > .cabecera, #mejoras[data-pestana="armas"] > .desplaza { display: none; }
+#armas-panel { display: flex; flex-direction: column; min-height: 0; gap: .4rem; }
+#armas-panel[hidden] { display: none; }
+.armas-ayuda, #armas-aviso { font-size: .95rem; opacity: .85; min-height: 1.2em; }
+#armas-casillas { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+.casilla { min-height: max(3.2rem, 44px); padding: .3rem .5rem; border: 2px dashed var(--linea); border-radius: .5rem; text-align: left; }
+.casilla small { display: block; opacity: .75; }
+.casilla[aria-pressed="true"] { border-style: solid; border-color: var(--marea); }
+.arma-fila { display: grid; grid-template-columns: 2.5rem 1fr; gap: .7rem; align-items: center; width: 100%; min-height: max(3.5rem, 44px); padding: .35rem .6rem; border-bottom: 1px solid var(--linea); text-align: left; }
+.arma-fila[aria-pressed="true"] { background: rgba(53, 224, 194, .15); }
+.arma-fila svg { width: 2.3rem; height: 2.3rem; fill: none; stroke: var(--espuma); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.arma-fila small { display: block; opacity: .8; }
+.arma-fila.silueta { opacity: .55; }
+.cifras { display: flex; flex-wrap: wrap; gap: .2rem .8rem; font-size: .85rem; margin-top: .15rem; }
+.cifras i { font-style: normal; letter-spacing: .1em; color: var(--marea); }
+#controles #combos-lista { display: grid; grid-template-columns: auto minmax(10rem, 1fr); gap: .42rem 1rem; align-items: center; }
+#combos-lista dt { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; }
+#combos-lista dd { margin: 0; justify-self: start; }
+#combos-lista dd small { display: block; opacity: .75; }
+#hud-rompeolas { display: block; font-size: .85rem; font-weight: 700; margin-bottom: .2rem; }
+#controles dl[hidden] { display: none; }
+#hud-moto { position: absolute; bottom: 1.2rem; right: 1rem; padding: .5rem .85rem; background: #102c38ee; color: #fff; font-weight: 700; border-radius: .6rem; font-variant-numeric: tabular-nums; }
+#hud-moto meter { width: 5rem; vertical-align: middle; accent-color: #51efd8; }
+@media (max-width: 760px) {
+  #hud-moto { bottom: auto; top: 28%; right: .6rem; font-size: .85rem; }
+  #hud-moto meter { display: block; width: 100%; }
+}
+/* Las pestañas conservan 44 px incluso al compactar las 18 filas de la pausa. */
+#controles .pestanas { margin-bottom: .3rem; }
+#controles .pestanas [role="tab"] { min-height: 44px; padding: 0 .7rem; font-size: 1rem; }
+#controles dl { row-gap: .25rem; }
+/* Con 22 filas, la lista va en dos columnas: así cabe entera a 1366 × 768 y con el texto al 150 % sin encoger la letra */
+@media (min-width: 901px) {
+  #pausa { padding-block: 1rem; gap: 2rem; grid-template-columns: minmax(14rem, 1fr) minmax(0, 46rem); }
+  #pausa #controles { padding: 1rem 1.2rem; }
+  #controles #controles-lista { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto; gap: .5rem .6rem; line-height: 1.15; }
+  #controles-lista dd { display: flex; align-items: center; justify-content: flex-end; margin: 0; }
+  #controles-lista dd:nth-of-type(odd) { margin-right: 1.2rem; }
+}
+@media (min-width: 901px) and (max-height: 740px) {
+  #pausa { padding-block: .5rem; gap: 1.2rem; grid-template-columns: minmax(14rem, 1fr) minmax(0, 46rem); }
+  #pausa-acciones { gap: .1rem; margin-top: .6rem; }
+  [data-texto="150"] #pausa { gap: .8rem; grid-template-columns: minmax(12.5rem, 1fr) minmax(0, 46rem); }
+  [data-texto="150"] #controles .pestanas { margin-bottom: .1rem; }
+  #pausa #controles { padding: .4rem .8rem; }
+  #controles #controles-lista { row-gap: .25rem; column-gap: .45rem; line-height: 1.12; }
+  #controles-lista dd:nth-of-type(odd) { margin-right: .7rem; }
+  [data-texto="150"] #controles #controles-lista { row-gap: .12rem; }
+}
+/* dificultad del combate (H5.2b): tres nombres largos; la etiqueta encima y los segmentos a lo ancho, con cualquier tamaño de texto */
+.grupo .campo.ancho { grid-template-columns: minmax(0, 1fr); gap: .3rem; padding: .4rem 0; }
+
+/* E3 y E4. El aviso conserva texto y forma aunque se apague el movimiento. */
+#hud-jefe.duelo { top: calc(var(--margen) * .62 + 2.3rem); color: #fff; background: #102b38f5; width: min(94vw, 29rem); padding: .3rem .6rem .5rem; border-radius: .4rem; font-size: .96rem; }
+@media (min-width: 701px) { #hud-jefe.duelo { max-width: calc(100vw - 2 * (var(--margen) + var(--mini)) - 1.5rem); } }       /* sin entrar en el minimapa */
+#duelo-aviso:not(:empty) { display: inline-block; margin-left: .65rem; color: #ffdd96; }
+@media (max-width: 700px) {
+  #hud-jefe.duelo { top: calc(var(--margen) * .62 + 4.2rem); font-size: .9rem; }
+}
+
+/* Sigilo. El contorno sigue legible sobre el cielo y en escala de grises. */
+.ojo-sigilo, #hud-visibilidad { position: absolute; width: calc(34px * var(--texto)); aspect-ratio: 1; pointer-events: none; }
+.ojo-sigilo { left: 0; top: 0; display: grid; place-items: center; }
+.ojo-sigilo > svg, #hud-visibilidad svg { width: 100%; height: 100%; }
+.ojo-sigilo > svg, .marca-golpe { grid-area: 1 / 1; }
+.ojo-sigilo:not(.combate) .sierra, .ojo-sigilo:not(.busca) .buscando,
+.ojo-sigilo:not(.espalda) :is(.diamante,.marca-golpe),
+.ojo-sigilo:is(.espalda,.combate) :is(.almendra,.lleno) { display: none; }
+.ojo-sigilo.busca .almendra { stroke-dasharray: 4 3; }
+.ojo-sigilo.busca .lleno { opacity: .48; }
+.ojo-sigilo .lleno { clip-path: inset(var(--nivel) 0 0); }
+.ojo-sigilo.fuera::before { content: ''; position: absolute; inset: -8px; background: white; clip-path: polygon(50% 0, 37% 13%, 63% 13%); transform: rotate(var(--giro)); }
+/* en el rombo, el icono del arma del golpe (la tecla, «CLIC IZQ.», no cabía en 34 px: H5.2d, 2.ª vuelta) */
+.ojo-sigilo > svg.marca-golpe { width: 62%; height: 62%; fill: none; stroke: white; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#hud-visibilidad { left: calc(100% + .4rem); top: 50%; transform: translateY(-50%); }
+#hud-visibilidad.penumbra path:nth-of-type(2), #hud-visibilidad.oculta svg > path { display: none; }
+#hud-visibilidad.oculta svg > circle { stroke-dasharray: 5 3; }
+#hud-visibilidad:is(.penumbra,.oculta) g { fill: white; stroke: #081428; }
+#hud-estado.reposo:has(#hud-visibilidad:not([hidden])) > * { opacity: 1; }
+
+/* radio en pantallas estrechas: arriba, a todo el ancho, debajo del objetivo; abajo no cabe al lado de la Vida y la Marea */
+@media (max-width: 700px) {
+  #hud-radio, [data-texto="150"] #hud-radio { left: var(--margen); right: var(--margen); width: auto; translate: none; bottom: auto; top: max(calc(var(--margen) + 3.2rem * var(--texto)), calc(var(--jefe, 0px) + .6rem)); }       /* JS da en --jefe dónde acaba la barra del jefe */
+}
+
+/* H5.6 · la rueda deja libre el contorno para los avisos del combate. */
+#rueda-armas { position: absolute; inset: 0; z-index: 8; display: grid; place-content: center; justify-items: center; gap: .55rem; pointer-events: none; }
+.rueda-disco { position: relative; width: min(91vw, 75vh, 27rem); aspect-ratio: 1; background: radial-gradient(circle, #0b1c32 37%, #10283bee 38%, #091b31e8 69%, #3ddaca 70%); border-radius: 50%; box-shadow: 0 8px 40px #06182ca8; }
+.rueda-opcion { position: absolute; width: 18%; aspect-ratio: 1; transform: translate(-50%,-50%); border: 2px solid #679390; border-radius: 50%; display: grid; place-items: center; color: #e7fff9; background: #193449; }
+.rueda-opcion svg { width: 74%; height: 74%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.rueda-opcion.elegida { color: #102037; background: #68f7dc; outline: 3px solid white; outline-offset: 3px; }
+.rueda-centro { position: absolute; inset: 22%; display: grid; place-content: center; justify-items: center; gap: .35em; font-size: min(1.05rem, 4.5vw, 3.9vh); color: #f4fffe; }
+.rueda-centro b { font-size: 1.15em; color: #7ffae2; }
+.rueda-centro > span { border: 2px solid transparent; padding: .12em .48em; border-radius: .45em; }
+.rueda-centro .destino { border-color: #ffda84; color: #ffda84; }
+.rueda-pie { padding: .42em .9em; border-radius: 1.5em; background: #0b1c32; color: white; font-size: min(1rem, 4.3vw, 4vh); }
+
+/* interiores (H5.4): fundido al cruzar una puerta y nombre de la puerta cercana */
+#funde-interior { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 5; }
+#hud-puerta { position: absolute; left: 50%; bottom: 22%; transform: translateX(-50%); margin: 0; padding: .3em .9em; border-radius: 1em;
+  background: rgba(6, 20, 26, .72); color: #e8fffb; font-size: 1.15rem; font-weight: 700; letter-spacing: .02em; }
+.con-radio #hud-puerta { bottom: max(22%, calc(var(--margen) * .8 + var(--radio, 7.6rem) + 1rem)); }   /* con la radio en pantalla, encima */
+
+/* Tiempo bala junto a las armas. El estilo ocupa el hueco encima de la racha. */
+#hud-bala, #hud-estilo {
+  color: var(--espuma); background: rgba(8,20,40,.88); border-radius: .45rem;
+  font-weight: 700; font-size: .85rem; padding: .3rem .55rem;
+}
+#hud-bala { width: max-content; min-width: 9rem; }
+#hud-bala > div { display: flex; align-items: center; justify-content: space-between; gap: .45rem; }
+#bala-barra { display: block; appearance: none; margin-top: .22rem; width: 100%; height: .32rem; border: 0; background: #516477; }
+#bala-barra::-webkit-progress-bar { background: #516477; }
+#bala-barra::-webkit-progress-value { background: var(--oro); }
+#bala-barra::-moz-progress-bar { background: var(--oro); }
+#hud-estilo {
+  position: absolute; right: var(--margen); bottom: calc(var(--margen) * .8 + 5.4rem);
+  display: grid; grid-template-columns: auto auto; align-items: center; column-gap: .55rem; text-align: right;
+}
+#estilo-grado { font-size: 1.9rem; line-height: 1.1; color: var(--oro); font-style: italic; }
+#estilo-aviso { grid-column: 1 / -1; color: var(--marea); font-size: .82rem; }
+
+/* Una sola tecla señala a qué máquina va el remate. */
+.marca-escora { position: absolute; transform: translate(-50%,-100%); pointer-events: none; text-align: center;
+  font-size: calc(15px * var(--texto)); line-height: 1.25; color: white; background: #071d28f2;
+  min-width: 7em; padding: .3em .55em; border-radius: .35em; box-shadow: 0 2px 6px #0007; }
+.marca-escora > span { display: block; color: #ffde8c; font-weight: 700; white-space: nowrap; }
+.marca-escora > i { display: block; margin-top: .2em; height: .48em; border: 1px solid #fff;
+  background: linear-gradient(to right,#ffce67 var(--carga),#263d48 var(--carga)); }
+/* Con el texto al 150 % y poco ancho, el minimapa deja al objetivo dos líneas: la barra del jefe baja una */
+@media (max-width: 1100px) { [data-texto="150"] #hud-jefe { top: calc(var(--margen) * .62 + 4.4rem); } }
+@media (max-width: 1500px) { [data-texto="150"][data-minimapa="grande"] #hud-jefe { top: calc(var(--margen) * .62 + 4.4rem); } }
+
+.arma-hueco .tecla { white-space: nowrap; }
+/* Tiendas: el escaparate, sobre el papel de las cartas, y las bebidas junto a la vida */
+.tienda-cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .2rem 1.5rem; }
+.papel .perla { box-shadow: 0 0 0 1.5px var(--hondo); }
+/* solo se desplaza la lista: el saldo, el aviso y la salida están siempre a la vista */
+#tienda { padding-block: 1rem; overflow: hidden; }
+#tienda .papel { display: flex; flex-direction: column; max-height: calc(100vh - 2rem); padding-block: 1.2rem .8rem; }
+#tienda-lista { display: grid; grid-auto-rows: max-content; gap: .4rem; min-height: 0; margin: .3rem -.55rem 0; padding: .5rem .55rem; overflow-y: auto; scroll-padding: .6rem; }
+#tienda-que { line-height: 1.4; }
+.articulo { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .9rem; min-height: 44px; padding: .5rem .9rem; border: 2px solid rgba(10, 32, 41, .35); border-radius: .5rem; line-height: 1.3; }
+.articulo:hover, .articulo:focus { border-color: var(--hondo); background: rgba(10, 32, 41, .08); }
+.articulo small { display: block; font-size: .85em; }
+.articulo > svg { width: 1.7rem; height: 2.2rem; fill: none; stroke: currentColor; stroke-width: 2; }
+.precio { display: flex; align-items: center; gap: .45rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+#tienda.de-colores { place-items: center end; background: linear-gradient(to left, rgba(10, 32, 41, .6), transparent 75%); }
+.de-colores .papel { width: min(27em, 100%); }
+.muestra { display: flex; width: 4.4rem; height: 1.7rem; border: 1.5px solid var(--hondo); border-radius: .35rem; overflow: hidden; }
+.muestra i { flex: 1; }
+.muestra i:first-child { flex: 2; }
+.articulo[aria-pressed="true"] { border-color: var(--hondo); }
+#tienda-lista h3 { margin-top: .2rem; font-size: 1em; }
+#tienda-aviso { flex-shrink: 0; min-height: 1.4em; margin-top: .3rem; font-weight: 600; line-height: 1.35; }
+#tienda .papel-pie { margin-top: .5rem; }
+#tienda-pie .tecla-ficha { margin-left: .5rem; }
+#hud-bebida { display: inline-flex; align-items: center; gap: .35rem; font-size: .85rem; }
+#hud-frascos { display: inline-flex; gap: .1rem; padding: .15rem .35rem; border-radius: .45rem; background: rgba(8, 20, 40, .6); }
+#hud-frascos svg { width: 1.05rem; height: 1.37rem; fill: none; stroke: var(--espuma-2); stroke-width: 2; opacity: .45; }
+#hud-frascos .lleno { fill: var(--oro); stroke: var(--espuma); opacity: 1; }
+#hud-bebida.bebiendo #hud-frascos { outline: 2px solid var(--oro); }
+#hud-bebida-texto { padding: .05rem .45rem; border-radius: .45rem; background: rgba(8, 20, 40, .85); font-weight: 600; white-space: nowrap; }
+
+/* Texto grande en pantallas bajas: rótulo más pequeño y resumen seguido, o tapaba «Continuar» (900 × 480 al 150 %) */
+@media (max-height: 700px) and (min-width: 701px) {
+  [data-texto="125"] #menu, [data-texto="150"] #menu { --rotulo-menu: min(54vw, 40vh); }
+  [data-texto="125"] #menu-resumen, [data-texto="150"] #menu-resumen { max-width: 50vw; margin-top: -.5rem; font-size: .9rem; }
+  [data-texto="150"] #menu-resumen span { display: inline; } [data-texto="150"] #menu-resumen span + span::before { content: '· '; }
+}
+/* La lista de la pausa, entera a 1024 × 640 y 150 % */
+@media (min-width: 901px) and (max-width: 1100px) and (max-height: 740px) {
+  [data-texto="150"] #controles #controles-lista { row-gap: 0; line-height: 1.05; }
+}
+/* En un móvil con el texto al 150 %, el objetivo del duelo ocupa dos líneas y la barra del jefe baja otra */
+@media (max-width: 700px) { [data-texto="150"] #hud-jefe, [data-texto="150"][data-minimapa="grande"] #hud-jefe, [data-texto="150"] #hud-jefe.duelo { top: calc(var(--margen) * .62 + 6rem); } }

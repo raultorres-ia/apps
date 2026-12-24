@@ -1,0 +1,13 @@
+Ninth Wave
+© 2026 Raül Torres
+
+Código (HTML, CSS, JavaScript y Python): GNU Affero General Public License v3.0 (AGPL v3)
+https://www.gnu.org/licenses/agpl-3.0.html
+
+Contenidos (textos, personajes, mundo, diseño, música y sonido): Creative Commons Reconocimiento-CompartirIgual 4.0 Internacional (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/deed.es
+
+La música, los efectos y los ambientes de audio/ están sintetizados con los programas de esa misma carpeta (musica.py,
+efectos.py y ambiente.py), sin grabaciones ajenas ni servicios de terceros.
+
+lib/three.min.js es Three.js 0.147.0, © 2010-2022 three.js authors, con licencia MIT (lib/LICENSE-three.txt).

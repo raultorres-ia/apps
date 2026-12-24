@@ -1,0 +1,7 @@
+# Falsa alarma: los modelos 3D de Ninth Wave son geometría en base64 y a veces un trozo se parece a una clave.
+# Aprobado por Raül el 2026-12-24 solo para esta carpeta. Todo lo demás se revisa igual. Para deshacerlo, borra este archivo.
+[extend]
+useDefault = true
+
+[allowlist]
+paths = ['''^ninth_wave/modelos/[^/]+\.js$''']
