@@ -3,7 +3,7 @@
 Juego 3D de acción y movimiento en un puerto de neones. El mar se paró hace nueve días y desde entonces no amanece. Vega, la última
 surfista de Marabrava, hace las olas en el aire: las abre entre los edificios, las suelta en el punto justo y sale disparada.
 
-**Versión 1.0** (v20261224a) · Juega en <https://raultorres-ia.github.io/apps/ninth_wave/> o haz doble clic en `index.html` y elige **Jugar**.
+**Versión 1.0** (v20261224b) · Juega en <https://raultorres-ia.github.io/apps/ninth_wave/> o haz doble clic en `index.html` y elige **Jugar**.
 Necesitas un ordenador con teclado y ratón o mando, y un navegador con WebGL 2. Se puede jugar en castellano o en inglés (Opciones › English).
 Funciona sin conexión. El comienzo ya se juega, con la cámara libre. Puedes saltarlo con Enter o X del mando.
 Sigue el objetivo de la pantalla. Si te pierdes, abre el mapa con M o pulsa V para señalar el destino.
