@@ -19,6 +19,19 @@ const translations = {
     "buzz.tech7": "AI Production Assistant: Claude by Anthropic",
     "buzz.creditsTitle": "Credits",
     "buzz.credit1": "A film by Raül Torres",
+    "oneTake.title": "ONE TAKE",
+    "oneTake.meta.type": "Narrative",
+    "oneTake.meta.duration": "45s per episode",
+    "oneTake.meta.genre": "Science Fiction / Drama",
+    "oneTake.meta.year": "2026",
+    "oneTake.webseriesLink": "WEB SERIES LINK",
+    "oneTake.techTitle": "Technologies used",
+    "oneTake.tech1": "Assisted by Claude",
+    "oneTake.tech2": "Character & Environment Design by Seedream 5.5 and GPT Image",
+    "oneTake.tech3": "3D Blockout & Previsualization by Blender",
+    "oneTake.tech4": "Camera operated with OnSetMobile, a tool created by Raül Torres",
+    "oneTake.tech5": "AI Video Generation Model by HappyWan",
+    "oneTake.tech6": "Editing, Color and Sound Mix by DaVinci Resolve Studio",
     "neverSleepAgain.title": "NEVER SLEEP AGAIN",
     "neverSleepAgain.meta.type": "Narrative",
     "neverSleepAgain.meta.duration": "30s per episode",
@@ -316,6 +329,19 @@ const translations = {
     "buzz.tech7": "Asistente de producción con IA: Claude de Anthropic",
     "buzz.creditsTitle": "Créditos",
     "buzz.credit1": "Un cortometraje de Raül Torres",
+    "oneTake.title": "ONE TAKE",
+    "oneTake.meta.type": "Narrativa",
+    "oneTake.meta.duration": "45 s por episodio",
+    "oneTake.meta.genre": "Ciencia ficción / Drama",
+    "oneTake.meta.year": "2026",
+    "oneTake.webseriesLink": "ENLACE DE LA WEBSERIE",
+    "oneTake.techTitle": "Tecnologías utilizadas",
+    "oneTake.tech1": "Asistido por Claude",
+    "oneTake.tech2": "Diseño de personajes y entornos por Seedream 5.5 y GPT Image",
+    "oneTake.tech3": "Maqueta 3D y previsualización con Blender",
+    "oneTake.tech4": "Cámara operada con OnSetMobile, una herramienta creada por Raül Torres",
+    "oneTake.tech5": "Modelo de generación de vídeo IA por HappyWan",
+    "oneTake.tech6": "Edición, color y mezcla de sonido con DaVinci Resolve Studio",
     "neverSleepAgain.title": "NEVER SLEEP AGAIN",
     "neverSleepAgain.meta.type": "Narrativa",
     "neverSleepAgain.meta.duration": "30s per episode",
@@ -623,6 +649,11 @@ function applyLanguage(language) {
     if (translatedHtml !== undefined) {
       element.innerHTML = translatedHtml;
     }
+  });
+
+  // Linked pages that open in English with ?lang=en and in Spanish without it.
+  document.querySelectorAll("[data-lang-link]").forEach((link) => {
+    link.href = link.dataset.langLink + (language === "en" ? "?lang=en" : "");
   });
 
   languageCodes.forEach((code) => {
