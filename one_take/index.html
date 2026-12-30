@@ -36,8 +36,13 @@ p{max-width:62ch;text-wrap:pretty}
 .cabeza p{margin-top:2.2vw;font-size:clamp(17px,1.5vw,23px);line-height:1.5;max-width:27em}
 .ver{display:inline-flex;align-items:center;min-height:48px;margin-top:22px;padding:0 24px;border-radius:24px;background:var(--hueso);color:var(--tinta);font-weight:700;text-decoration:none}
 .ver:hover{background:#fff}
+.botones{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.botones .ver{margin-top:0}
+.ver+.ver{background:none;color:var(--hueso);box-shadow:inset 0 0 0 2px var(--hueso)}
+.ver+.ver:hover{background:var(--hueso);color:var(--tinta)}
 
 /* capítulo */
+article+article{margin-top:clamp(96px,12vw,190px)}
 .ficha{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 6vw;align-items:end;margin-bottom:36px}
 .ficha .num{color:var(--gris);margin-bottom:8px}
 .pantalla{position:relative;width:100%;aspect-ratio:16/9;background:#000}
@@ -55,12 +60,13 @@ p{max-width:62ch;text-wrap:pretty}
 .plano img{width:100%;aspect-ratio:3/4;object-fit:cover}
 .via{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:22px;border-top:2px solid var(--hueso);padding-top:12px;font-size:15px}
 .via::after{content:"";position:absolute;right:-1px;top:-8px;width:14px;height:14px;border-radius:50%;background:var(--luz)}
-.proximo{margin-top:clamp(48px,6vw,80px);color:var(--gris)}
 
 /* cómo se hizo */
 .claro{background:var(--traje);color:var(--tinta)}
 .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 6vw;margin:28px 0 48px}
-.dos p+p{margin-top:16px}
+.caso{margin-top:clamp(64px,8vw,120px)}
+.caso h3,.mo h3{font-weight:300;font-size:clamp(26px,2.8vw,36px);line-height:1.15}
+.dos div p+p{margin-top:16px}
 .compara{--p:50%;position:relative;overflow:hidden;aspect-ratio:16/9;background:#000}
 .compara img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .compara .encima{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
@@ -73,8 +79,10 @@ p{max-width:62ch;text-wrap:pretty}
 
 /* making-of */
 .rojo{background:var(--rojo)}
-.rojo p{margin-top:20px;font-size:19px}
-.rojo .pantalla{margin-top:40px}
+.mo{margin-top:40px}
+.mo+.mo{margin-top:clamp(80px,10vw,150px)}
+.rojo p{margin-top:16px;font-size:19px}
+.rojo .pantalla{margin-top:32px}
 .rojo .enlace{margin-top:14px}
 .paradas{list-style:none;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:36px 0;margin-top:44px}
 .paradas li{border-top:3px solid var(--hueso)}
@@ -90,6 +98,8 @@ p{max-width:62ch;text-wrap:pretty}
 .creditos svg{width:min(100%,360px);height:auto}
 .creditos dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:10px 24px}
 .creditos dt{color:var(--gris)}
+.creditos dd{grid-column:2}
+.creditos h3{margin:36px 0 16px}
 .firma{margin-top:clamp(48px,6vw,80px);max-width:none;color:var(--gris);font-size:15px}
 
 @media(max-width:900px){
@@ -105,7 +115,7 @@ p{max-width:62ch;text-wrap:pretty}
   .portada{padding-top:64px}
   .plano img{aspect-ratio:9/16}.via{font-size:13px}
   .paradas{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .creditos dl{grid-template-columns:minmax(0,1fr);gap:2px}.creditos dd{margin-bottom:12px}
+  .creditos dl{grid-template-columns:minmax(0,1fr);gap:2px}.creditos dd{grid-column:1;margin-bottom:12px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -127,14 +137,17 @@ p{max-width:62ch;text-wrap:pretty}
       <circle id="punto" cx="2124" cy="0" r="21" fill="#ff2b20"/>
     </svg></h1>
     <p data-en="A series by Raül Torres. Each episode is a single 45-second shot, with no cuts.">Una serie de Raül Torres. Cada capítulo es un único plano de 45 segundos, sin cortes.</p>
-    <a class="ver" href="#capitulo-1" data-en="Watch episode 1">Ver el capítulo 1</a>
+    <div class="botones">
+      <a class="ver" href="#capitulo-1" data-en="Watch episode 1">Ver el capítulo 1</a>
+      <a class="ver" href="#capitulo-2" data-en="Watch episode 2">Ver el capítulo 2</a>
+    </div>
   </div>
   <img src="media/portada.jpg" width="1920" height="1080" alt="Una astronauta mira de perfil dentro del casco, con una luz roja encendida junto al cuello y la Tierra detrás." data-en-alt="An astronaut seen in profile inside her helmet, a red light glowing by her neck, with the Earth behind her.">
 </header>
 
 <main>
 <section class="banda" id="capitulos">
-  <!-- CAPÍTULOS: para añadir otro, copia este <article> entero, cambia el id y los textos, y ponlo encima de «proximo». -->
+  <!-- CAPÍTULOS: para añadir otro, copia este <article> entero, cambia el id y los textos, y ponlo detrás del último. -->
   <article id="capitulo-1">
     <div class="ficha">
       <div>
@@ -165,8 +178,38 @@ p{max-width:62ch;text-wrap:pretty}
       </div>
       <div class="via" aria-hidden="true"><span>0:03</span><span>0:08</span><span>0:14</span><span>0:16</span><span>0:19</span><span>0:27</span></div>
     </div>
+  </article>
 
-    <p class="proximo" data-en="Episode 2 is in the works.">El capítulo 2 está en preparación.</p>
+  <article id="capitulo-2">
+    <div class="ficha">
+      <div>
+        <p class="num" data-en="Episode 2">Capítulo 2</p>
+        <h2 lang="en">Hold On</h2>
+      </div>
+      <p data-en="Early on a winter morning, someone flees from the police on a motorbike through the old town of Girona, with a girl holding on behind. The chase crosses the squares and goes down the Cathedral steps.">A primera hora de una mañana de invierno, alguien huye de la policía en moto por el casco antiguo de Girona, con una niña agarrada detrás. La persecución cruza las plazas y baja por la escalinata de la Catedral.</p>
+    </div>
+    <div class="pantalla"><a class="yt" href="https://youtu.be/QKc4wDqDKwg" target="_blank" rel="noopener" aria-label="Ver «Hold On»" data-en-aria="Watch “Hold On”"><img src="media/capitulo-2.jpg" width="1920" height="1080" alt="" loading="lazy"><span class="play" style="top:77%" aria-hidden="true"><svg viewBox="0 0 20 22" fill="currentColor"><path d="M1 1.2v19.6a1 1 0 0 0 1.5.9l16.6-9.8a1 1 0 0 0 0-1.8L2.5.3A1 1 0 0 0 1 1.2z"/></svg></span></a></div>
+    <p class="enlace"><a href="https://youtu.be/QKc4wDqDKwg" target="_blank" rel="noopener" data-en="Watch on YouTube">Ver en YouTube</a></p>
+    <dl class="datos">
+      <div><dt data-en="Shot">Plano</dt><dd data-en="45 seconds">45 segundos</dd></div>
+      <div><dt data-en="With slow motion and credits">Con la cámara lenta y los créditos</dt><dd data-en="65.4 seconds">65,4 segundos</dd></div>
+      <div><dt data-en="Dialogue">Diálogo</dt><dd data-en="None">No tiene</dd></div>
+      <div><dt data-en="Year">Año</dt><dd>2026</dd></div>
+    </dl>
+
+    <div class="tira">
+      <h3 data-en="The camera’s path">El recorrido de la cámara</h3>
+      <p data-en="It starts above the rooftops, drops to street level and follows the motorbike from behind. In the square it gets ahead, goes down the steps in front of it and, at the bottom, falls back behind it again. These six moments belong to the first 22 seconds of the shot.">Empieza sobre los tejados, cae hasta la calle y sigue a la moto por detrás. En la plaza se le adelanta, baja la escalinata por delante de ella y, abajo, vuelve a quedarse detrás. Estos seis instantes son de los primeros 22 segundos del plano.</p>
+      <div class="plano">
+        <img src="media/hold-on-1.jpg" alt="Los tejados de Girona y la Catedral, desde el aire" data-en-alt="The rooftops of Girona and the Cathedral, from the air" loading="lazy" style="object-position:15% 50%">
+        <img src="media/hold-on-2.jpg" alt="La moto, vista desde detrás, con la niña agarrada" data-en-alt="The motorbike from behind, with the girl holding on" loading="lazy" style="object-position:62% 50%">
+        <img src="media/hold-on-3.jpg" alt="La moto se inclina para girar en la plaza, con la policía detrás" data-en-alt="The motorbike leans into a turn in the square, with the police behind" loading="lazy" style="object-position:38% 50%">
+        <img src="media/hold-on-4.jpg" alt="La moto huye junto a la muralla, con la policía detrás" data-en-alt="The motorbike flees along the wall, with the police behind" loading="lazy" style="object-position:38% 50%">
+        <img src="media/hold-on-5.jpg" alt="La moto llega a lo alto de la escalinata de la Catedral" data-en-alt="The motorbike reaches the top of the Cathedral steps" loading="lazy" style="object-position:50% 50%">
+        <img src="media/hold-on-6.jpg" alt="La moto cruza la plaza de abajo hacia un arco" data-en-alt="The motorbike crosses the lower square towards an arch" loading="lazy" style="object-position:57% 50%">
+      </div>
+      <div class="via" aria-hidden="true"><span>0:01</span><span>0:06</span><span>0:10</span><span>0:12</span><span>0:14</span><span>0:21</span></div>
+    </div>
   </article>
 </section>
 
@@ -174,43 +217,88 @@ p{max-width:62ch;text-wrap:pretty}
   <div>
     <h2 data-en="Making of">Cómo se hizo</h2>
     <div class="dos">
+      <p data-en="Each episode starts with a script and a 3D scene in Blender, with the set, the characters and the timing. Claude, an AI, builds the scene for Raül Torres, and he approves the camera’s path.">Cada capítulo empieza con un guion y una escena en 3D en Blender, con el decorado, los personajes y los tiempos. La construye Claude, una IA, por encargo de Raül Torres, y él aprueba el recorrido de la cámara.</p>
       <div>
-        <p data-en="Each episode starts with a script and a 3D scene in Blender, with the set, the characters and the timing. Claude, an AI, builds the scene for Raül Torres, and he approves the camera’s path.">Cada capítulo empieza con un guion y una escena en 3D en Blender, con el decorado, los personajes y los tiempos. La construye Claude, una IA, por encargo de Raül Torres, y él aprueba el recorrido de la cámara.</p>
-        <p data-en="Then Raül Torres shoots inside that scene with his phone. He uses OnSetMobile, a Blender tool he made himself. In “15 Seconds” the camera moved along a rail and he tilted it and adjusted its turns, in one 45-second take.">Después Raül Torres rueda dentro de esa escena con el móvil. Usa OnSetMobile, una herramienta para Blender que ha hecho él mismo. En «15 Seconds», la cámara avanzaba por un raíl y él la inclinaba y ajustaba el giro, en una sola toma de 45 segundos.</p>
-      </div>
-      <div>
-        <p data-en="That take becomes the blockout, a plain video in which the framing is already decided from start to finish. HappyWan, an AI video model, follows it to generate the final image and the sound the mix is made from.">De esa toma sale la maqueta, un vídeo sencillo en el que el encuadre ya está decidido de principio a fin. HappyWan, un modelo de IA, la sigue para generar la imagen final y el sonido del que sale la mezcla.</p>
+        <p data-en="That scene becomes the blockout, a plain video in which the framing is already decided from start to finish. HappyWan, an AI video model, follows it to generate the final image, and it also generates sound for the mix.">De esa escena sale la maqueta, un vídeo sencillo en el que el encuadre ya está decidido de principio a fin. HappyWan, un modelo de IA, la sigue para generar la imagen final, y también genera sonido para la mezcla.</p>
         <p data-en="Colour, titles and sound are finished in DaVinci Resolve. The shot is never cut.">El color, los títulos y el sonido se acaban en DaVinci Resolve. El plano no se corta.</p>
       </div>
     </div>
-    <div class="compara" id="compara">
-      <img src="media/esclusa-final.jpg" alt="Imagen final: los dos astronautas en la esclusa, con luz roja" data-en-alt="Final image: the two astronauts in the red-lit airlock">
-      <img class="encima" src="media/esclusa-maqueta.jpg" alt="Maqueta de Blender: las mismas figuras, en verde y naranja" data-en-alt="Blender blockout: the same figures, in green and orange">
-      <span class="tirador" aria-hidden="true"><svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1 1 7l6 6M19 1l6 6-6 6"/></svg></span>
-      <input id="corte" type="range" min="0" max="100" value="50" aria-label="Comparar la maqueta con la imagen final" data-en-aria="Compare the blockout with the final image">
+
+    <div class="caso">
+      <h3 data-en="Episode 1 · 15 Seconds">Capítulo 1 · 15 Seconds</h3>
+      <div class="dos">
+        <p data-en="Raül Torres shot inside the scene with his phone. He used OnSetMobile, a Blender tool he made himself. The camera moved along a rail and he tilted it and adjusted its turns, in one 45-second take.">Raül Torres rodó dentro de la escena con el móvil. Usó OnSetMobile, una herramienta para Blender que ha hecho él mismo. La cámara avanzaba por un raíl y él la inclinaba y ajustaba el giro, en una sola toma de 45 segundos.</p>
+        <p data-en="The blockout comes from that take. The sound of the mix comes from the video HappyWan generated.">De esa toma sale la maqueta. El sonido de la mezcla sale del vídeo que generó HappyWan.</p>
+      </div>
+      <div class="compara">
+        <img src="media/esclusa-final.jpg" alt="Imagen final: los dos astronautas en la esclusa, con luz roja" data-en-alt="Final image: the two astronauts in the red-lit airlock">
+        <img class="encima" src="media/esclusa-maqueta.jpg" alt="Maqueta de Blender: las mismas figuras, en verde y naranja" data-en-alt="Blender blockout: the same figures, in green and orange">
+        <span class="tirador" aria-hidden="true"><svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1 1 7l6 6M19 1l6 6-6 6"/></svg></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar la maqueta con la imagen final de «15 Seconds»" data-en-aria="Compare the blockout with the final image of “15 Seconds”">
+      </div>
+      <div class="rotulos"><span data-en="Blockout">Maqueta</span><span data-en="Final image">Imagen final</span></div>
+      <p class="nota" data-en="Both are second 2.5 of the shot. Drag to compare them.">Las dos son del segundo 2,5 del plano. Arrastra para compararlas.</p>
     </div>
-    <div class="rotulos"><span data-en="Blockout">Maqueta</span><span data-en="Final image">Imagen final</span></div>
-    <p class="nota" data-en="Both are second 2.5 of the shot. Drag to compare them.">Las dos son del segundo 2,5 del plano. Arrastra para compararlas.</p>
+
+    <div class="caso">
+      <h3 data-en="Episode 2 · Hold On">Capítulo 2 · Hold On</h3>
+      <div class="dos">
+        <div>
+          <p data-en="The episode is set in Girona, but none of it was filmed there. Raül Torres chose the Cathedral steps and asked for them to be as close to the real ones as possible. Claude built the neighbourhood in Blender at full scale. The streets and the outlines of 282 buildings come from OpenStreetMap, and the heights come from an aerial laser scan by the Institut Cartogràfic i Geològic de Catalunya.">El capítulo pasa en Girona, pero nada se ha filmado allí. Raül Torres eligió la escalinata de la Catedral y pidió que se pareciera todo lo posible a la real. Claude levantó el barrio en Blender a escala real. Las calles y las plantas de 282 edificios salen de OpenStreetMap, y las alturas, de un escaneado láser aéreo del Institut Cartogràfic i Geològic de Catalunya.</p>
+        </div>
+        <div>
+          <p data-en="This time OnSetMobile wasn’t used, because of how difficult the scene is. Claude, an AI, made the camera’s path in Blender, following Raül Torres’s directions and under his supervision.">Esta vez no se usó OnSetMobile, por la dificultad de la escena. El recorrido de la cámara lo hizo Claude, una IA, en Blender, con las indicaciones y la supervisión de Raül Torres.</p>
+          <p data-en="Some of the sound comes from the HappyWan video. Other sounds were made with ElevenLabs, an AI, or created with code.">Una parte del sonido sale del vídeo de HappyWan. Otros sonidos se hicieron con ElevenLabs, una IA, o se fabricaron con código.</p>
+        </div>
+      </div>
+      <div class="compara">
+        <img src="media/plaza-final.jpg" alt="Imagen final: la moto se inclina en la plaza mojada, con un policía en moto detrás" data-en-alt="Final image: the motorbike leans over in the wet square, with a police motorbike behind">
+        <img class="encima" src="media/plaza-maqueta.jpg" alt="Maqueta de Blender: las mismas motos y la misma plaza, con volúmenes sencillos" data-en-alt="Blender blockout: the same motorbikes and the same square, as simple shapes">
+        <span class="tirador" aria-hidden="true"><svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1 1 7l6 6M19 1l6 6-6 6"/></svg></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar la maqueta con la imagen final de «Hold On»" data-en-aria="Compare the blockout with the final image of “Hold On”">
+      </div>
+      <div class="rotulos"><span data-en="Blockout">Maqueta</span><span data-en="Final image">Imagen final</span></div>
+      <p class="nota" data-en="Both are second 11.2 of the shot. Drag to compare them.">Las dos son del segundo 11,2 del plano. Arrastra para compararlas.</p>
+    </div>
   </div>
 </section>
 
-<section class="banda rojo" id="making-of" data-yt-es="4xI9oAMQgzQ" data-yt-en="BOAc2no3bFs">
-  <!-- MAKING-OF del capítulo 1. Cada idioma tiene su vídeo de YouTube: data-yt-es y data-yt-en. Los enlaces de las partes llevan el segundo en ?t= -->
+<section class="banda rojo" id="making-of">
+  <!-- MAKING-OF: un bloque .mo por capítulo. Cada idioma tiene su vídeo de YouTube: data-yt-es y data-yt-en. Los enlaces de las partes llevan el segundo en ?t= -->
   <div>
     <h2 data-en="Making-of video">Making-of</h2>
-    <p data-en="How “15 Seconds” was made, from the story to the sound mix. It lasts 2 minutes and 42 seconds, and it doesn’t show the end of the episode.">Cómo se hizo «15 Seconds», de la historia a la mezcla de sonido. Dura 2 minutos y 42 segundos, y no enseña el final del capítulo.</p>
-    <div class="pantalla"><a class="yt" href="https://youtu.be/4xI9oAMQgzQ" target="_blank" rel="noopener" aria-label="Ver el making-of de «15 Seconds»" data-en-aria="Watch the making of “15 Seconds”"><img src="media/making-of.jpg" width="1920" height="1080" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 22" fill="currentColor"><path d="M1 1.2v19.6a1 1 0 0 0 1.5.9l16.6-9.8a1 1 0 0 0 0-1.8L2.5.3A1 1 0 0 0 1 1.2z"/></svg></span></a></div>
-    <p class="enlace"><a href="https://youtu.be/4xI9oAMQgzQ" target="_blank" rel="noopener" data-en="Watch on YouTube">Ver en YouTube</a></p>
-    <ol class="paradas" aria-label="Partes del making-of" data-en-aria="Parts of the making-of">
-      <li><a class="yt" href="https://youtu.be/4xI9oAMQgzQ?t=10" target="_blank" rel="noopener"><span data-en="Story">Historia</span> <small>0:10</small></a></li>
-      <li><a class="yt" href="https://youtu.be/4xI9oAMQgzQ?t=23" target="_blank" rel="noopener"><span data-en="Scene">Escena</span> <small>0:23</small></a></li>
-      <li><a class="yt" href="https://youtu.be/4xI9oAMQgzQ?t=36" target="_blank" rel="noopener"><span data-en="Camera">Cámara</span> <small>0:36</small></a></li>
-      <li><a class="yt" href="https://youtu.be/4xI9oAMQgzQ?t=72" target="_blank" rel="noopener"><span data-en="Look">Aspecto</span> <small>1:12</small></a></li>
-      <li><a class="yt" href="https://youtu.be/4xI9oAMQgzQ?t=88" target="_blank" rel="noopener"><span data-en="Image">Imagen</span> <small>1:28</small></a></li>
-      <li><a class="yt" href="https://youtu.be/4xI9oAMQgzQ?t=110" target="_blank" rel="noopener"><span data-en="Colour and light">Color y luz</span> <small>1:50</small></a></li>
-      <li><a class="yt" href="https://youtu.be/4xI9oAMQgzQ?t=122" target="_blank" rel="noopener"><span data-en="Sound">Sonido</span> <small>2:02</small></a></li>
-      <li><a class="yt" href="https://youtu.be/4xI9oAMQgzQ?t=139" target="_blank" rel="noopener"><span data-en="The shot">El plano</span> <small>2:19</small></a></li>
-    </ol>
+    <div class="mo" id="making-of-1" data-yt-es="4xI9oAMQgzQ" data-yt-en="BOAc2no3bFs">
+      <h3 data-en="Episode 1 · 15 Seconds">Capítulo 1 · 15 Seconds</h3>
+      <p data-en="How “15 Seconds” was made, from the story to the sound mix. It lasts 2 minutes and 42 seconds, and it doesn’t show the end of the episode.">Cómo se hizo «15 Seconds», de la historia a la mezcla de sonido. Dura 2 minutos y 42 segundos, y no enseña el final del capítulo.</p>
+      <div class="pantalla"><a class="yt" href="https://youtu.be/4xI9oAMQgzQ" target="_blank" rel="noopener" aria-label="Ver el making-of de «15 Seconds»" data-en-aria="Watch the making of “15 Seconds”"><img src="media/making-of.jpg" width="1920" height="1080" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 22" fill="currentColor"><path d="M1 1.2v19.6a1 1 0 0 0 1.5.9l16.6-9.8a1 1 0 0 0 0-1.8L2.5.3A1 1 0 0 0 1 1.2z"/></svg></span></a></div>
+      <p class="enlace"><a href="https://youtu.be/4xI9oAMQgzQ" target="_blank" rel="noopener" data-en="Watch on YouTube">Ver en YouTube</a></p>
+      <ol class="paradas" aria-label="Partes del making-of de «15 Seconds»" data-en-aria="Parts of the making of “15 Seconds”">
+        <li><a class="yt" href="https://youtu.be/4xI9oAMQgzQ?t=10" target="_blank" rel="noopener"><span data-en="Story">Historia</span> <small>0:10</small></a></li>
+        <li><a class="yt" href="https://youtu.be/4xI9oAMQgzQ?t=23" target="_blank" rel="noopener"><span data-en="Scene">Escena</span> <small>0:23</small></a></li>
+        <li><a class="yt" href="https://youtu.be/4xI9oAMQgzQ?t=36" target="_blank" rel="noopener"><span data-en="Camera">Cámara</span> <small>0:36</small></a></li>
+        <li><a class="yt" href="https://youtu.be/4xI9oAMQgzQ?t=72" target="_blank" rel="noopener"><span data-en="Look">Aspecto</span> <small>1:12</small></a></li>
+        <li><a class="yt" href="https://youtu.be/4xI9oAMQgzQ?t=88" target="_blank" rel="noopener"><span data-en="Image">Imagen</span> <small>1:28</small></a></li>
+        <li><a class="yt" href="https://youtu.be/4xI9oAMQgzQ?t=110" target="_blank" rel="noopener"><span data-en="Colour and light">Color y luz</span> <small>1:50</small></a></li>
+        <li><a class="yt" href="https://youtu.be/4xI9oAMQgzQ?t=122" target="_blank" rel="noopener"><span data-en="Sound">Sonido</span> <small>2:02</small></a></li>
+        <li><a class="yt" href="https://youtu.be/4xI9oAMQgzQ?t=139" target="_blank" rel="noopener"><span data-en="The shot">El plano</span> <small>2:19</small></a></li>
+      </ol>
+    </div>
+    <div class="mo" id="making-of-2" data-yt-es="IriNeJ1OdHc" data-yt-en="9u6mODNMrSs">
+      <h3 data-en="Episode 2 · Hold On">Capítulo 2 · Hold On</h3>
+      <p data-en="How Girona was recreated for “Hold On”, from the map to the sound mix. It lasts 3 minutes and 30 seconds, and it doesn’t show the end of the episode.">Cómo se recreó Girona para «Hold On», del mapa a la mezcla de sonido. Dura 3 minutos y 30 segundos, y no enseña el final del capítulo.</p>
+      <div class="pantalla"><a class="yt" href="https://youtu.be/IriNeJ1OdHc" target="_blank" rel="noopener" aria-label="Ver el making-of de «Hold On»" data-en-aria="Watch the making of “Hold On”"><img src="media/making-of-2.jpg" width="1920" height="1080" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 22" fill="currentColor"><path d="M1 1.2v19.6a1 1 0 0 0 1.5.9l16.6-9.8a1 1 0 0 0 0-1.8L2.5.3A1 1 0 0 0 1 1.2z"/></svg></span></a></div>
+      <p class="enlace"><a href="https://youtu.be/IriNeJ1OdHc" target="_blank" rel="noopener" data-en="Watch on YouTube">Ver en YouTube</a></p>
+      <ol class="paradas" aria-label="Partes del making-of de «Hold On»" data-en-aria="Parts of the making of “Hold On”">
+        <li><a class="yt" href="https://youtu.be/IriNeJ1OdHc?t=11" target="_blank" rel="noopener"><span data-en="The place">El lugar</span> <small>0:11</small></a></li>
+        <li><a class="yt" href="https://youtu.be/IriNeJ1OdHc?t=25" target="_blank" rel="noopener"><span data-en="Map and laser scan">Mapa y láser</span> <small>0:25</small></a></li>
+        <li><a class="yt" href="https://youtu.be/IriNeJ1OdHc?t=49" target="_blank" rel="noopener"><span data-en="The city">La ciudad</span> <small>0:49</small></a></li>
+        <li><a class="yt" href="https://youtu.be/IriNeJ1OdHc?t=62" target="_blank" rel="noopener"><span data-en="The steps">La escalinata</span> <small>1:02</small></a></li>
+        <li><a class="yt" href="https://youtu.be/IriNeJ1OdHc?t=89" target="_blank" rel="noopener"><span data-en="Camera">Cámara</span> <small>1:29</small></a></li>
+        <li><a class="yt" href="https://youtu.be/IriNeJ1OdHc?t=120" target="_blank" rel="noopener"><span data-en="The video">El vídeo</span> <small>2:00</small></a></li>
+        <li><a class="yt" href="https://youtu.be/IriNeJ1OdHc?t=133" target="_blank" rel="noopener"><span data-en="Light and colour">Luz y color</span> <small>2:13</small></a></li>
+        <li><a class="yt" href="https://youtu.be/IriNeJ1OdHc?t=152" target="_blank" rel="noopener"><span data-en="Sound">Sonido</span> <small>2:32</small></a></li>
+      </ol>
+    </div>
   </div>
 </section>
 </main>
@@ -220,11 +308,22 @@ p{max-width:62ch;text-wrap:pretty}
     <svg viewBox="-8 -330 2156 358" role="img" aria-label="One Take"><path class="trazo" d="M0 0 H250 a100 100 0 0 0 0 -200 a100 100 0 0 0 0 200 H390 a34 34 0 0 0 34 -34 V-200 V-106 a92 94 0 0 1 184 0 V-34 a34 34 0 0 0 34 34 H640 C714 0 692 -104 786 -104 H911.9 A100 100 0 1 0 812 0 H1136 V-316 V-196 h-60 h126 h-66 V0 H1344 a100 100 0 0 0 0 -200 a100 100 0 0 0 0 200 a100 100 0 0 0 100 -100 V-200 V-34 a34 34 0 0 0 34 34 H1502 a34 34 0 0 0 34 -34 V-316 V-76 l124 -124 l-76 76 l50 77 C1656 -13 1668 0 1696 0 H1702 C1776 0 1754 -104 1848 -104 H1973.9 A100 100 0 1 0 1874 0 H2124"/><circle cx="2124" cy="0" r="21" fill="#ff2b20"/></svg>
     <div>
       <h2 data-en="Credits">Créditos</h2>
-      <dl style="margin-top:24px">
+      <h3 data-en="Episode 1 · 15 Seconds">Capítulo 1 · 15 Seconds</h3>
+      <dl>
         <dt data-en="Director">Dirección</dt><dd>Raül Torres</dd>
         <dt data-en="Camera">Cámara</dt><dd data-en="Raül Torres, with OnSetMobile">Raül Torres, con OnSetMobile</dd>
         <dt data-en="AI-generated images">Imágenes hechas con IA</dt><dd data-en="HappyWan, Seedream and GPT Image">HappyWan, Seedream y GPT Image</dd>
         <dt data-en="Tools">Programas</dt><dd data-en="Blender and DaVinci Resolve">Blender y DaVinci Resolve</dd>
+      </dl>
+      <h3 data-en="Episode 2 · Hold On">Capítulo 2 · Hold On</h3>
+      <dl>
+        <dt data-en="Director">Dirección</dt><dd>Raül Torres</dd>
+        <dt data-en="Camera path">Recorrido de la cámara</dt><dd data-en="Claude, directed and supervised by Raül Torres">Claude, con las indicaciones y la supervisión de Raül Torres</dd>
+        <dt data-en="Video and images generated with AI">Vídeo e imágenes hechos con IA</dt><dd data-en="HappyWan and GPT Image">HappyWan y GPT Image</dd>
+        <dt data-en="Sound effects generated with AI">Efectos de sonido hechos con IA</dt><dd>ElevenLabs</dd>
+        <dt data-en="Tools">Programas</dt><dd data-en="Blender and DaVinci Resolve">Blender y DaVinci Resolve</dd>
+        <dt data-en="Location data">Datos del lugar</dt><dd data-en="Map: © OpenStreetMap contributors, ODbL">Mapa: © OpenStreetMap contributors, ODbL</dd>
+        <dd data-en="Laser scan and aerial photo: © Institut Cartogràfic i Geològic de Catalunya, CC BY 4.0">Láser y foto aérea: © Institut Cartogràfic i Geològic de Catalunya, CC BY 4.0</dd>
       </dl>
     </div>
   </div>
@@ -238,16 +337,18 @@ p{max-width:62ch;text-wrap:pretty}
   const alt=[...document.querySelectorAll('[data-en-alt]')].map(e=>[e,'alt',e.alt,e.dataset.enAlt]);
   const aria=[...document.querySelectorAll('[data-en-aria]')].map(e=>[e,'aria-label',e.getAttribute('aria-label'),e.dataset.enAria]);
   const b=document.getElementById('idioma');
-  const mo=document.getElementById('making-of'),{ytEs,ytEn}=mo.dataset,moCaja=mo.querySelector('.pantalla'),moPortada=moCaja.firstElementChild;
-  const moEnlaces=[...mo.querySelectorAll('a[href*="youtu.be"]')];
+  const cajas=[...document.querySelectorAll('.pantalla')].map(caja=>[caja,caja.firstElementChild]);
+  const mos=[...document.querySelectorAll('.mo')].map(el=>{const caja=el.querySelector('.pantalla');return{...el.dataset,el,caja,portada:caja.firstElementChild,enlaces:[...el.querySelectorAll('a[href*="youtu.be"]')]}});
   const pon=en=>{
     txt.forEach(([e,es,i])=>e.textContent=en?i:es);
     [...alt,...aria].forEach(([e,a,es,i])=>e.setAttribute(a,en?i:es));
     document.documentElement.lang=en?'en':'es';
     document.title=en?'One Take, a series by Raül Torres':'One Take, una serie de Raül Torres';
     b.textContent=en?'Castellano':'English';b.lang=en?'es':'en';
-    moEnlaces.forEach(a=>a.href=a.href.replace(en?ytEs:ytEn,en?ytEn:ytEs));
-    moCaja.replaceChildren(moPortada);
+    mos.forEach(m=>{
+      m.enlaces.forEach(a=>a.href=a.href.replace(en?m.ytEs:m.ytEn,en?m.ytEn:m.ytEs));
+      m.caja.replaceChildren(m.portada);
+    });
   };
   let en=new URLSearchParams(location.search).get('lang')==='en';
   if(en)pon(true);
@@ -257,16 +358,16 @@ p{max-width:62ch;text-wrap:pretty}
   if(location.protocol.startsWith('http'))document.querySelectorAll('.yt').forEach(a=>a.addEventListener('click',e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey)return;
     e.preventDefault();
-    const u=new URL(a.href),caja=a.closest('.pantalla')||moCaja,f=document.createElement('iframe');
+    const u=new URL(a.href),m=mos.find(m=>m.el.contains(a)),caja=a.closest('.pantalla')||m.caja,f=document.createElement('iframe');
     f.src='https://www.youtube-nocookie.com/embed'+u.pathname+'?autoplay=1&rel=0&hl='+document.documentElement.lang+'&start='+(u.searchParams.get('t')||0);
-    f.title=(caja===moCaja?moPortada:a).getAttribute('aria-label');
+    f.title=(m?m.portada:a).getAttribute('aria-label');
     f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
     if(!a.closest('.pantalla'))caja.scrollIntoView({block:'center'});
+    cajas.forEach(([c,p])=>c.firstElementChild!==p&&c.replaceChildren(p)); // un solo vídeo a la vez
     caja.replaceChildren(f);f.focus({preventScroll:true});
   }));
 
-  const c=document.getElementById('compara'),r=document.getElementById('corte');
-  r.addEventListener('input',()=>c.style.setProperty('--p',r.value+'%'));
+  document.querySelectorAll('.compara').forEach(c=>{const r=c.querySelector('input');r.addEventListener('input',()=>c.style.setProperty('--p',r.value+'%'))});
 
   // El título se dibuja de un trazo al abrir la página. Sin animación, se ve entero desde el principio
   const t=document.getElementById('trazo'),p=document.getElementById('punto');
