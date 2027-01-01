@@ -15,6 +15,7 @@ const translations = {
     "film.close": "Close",
     "film.previous": "Previous",
     "film.next": "Next",
+    "film.interview": "Interview",
     "film.youtube": "Open on YouTube",
     "film.series": "Watch the episodes",
     "film.certificate": "Certificate",
@@ -579,6 +580,7 @@ const translations = {
     "film.close": "Cerrar",
     "film.previous": "Anterior",
     "film.next": "Siguiente",
+    "film.interview": "Entrevista",
     "film.youtube": "Abrir en YouTube",
     "film.series": "Ver los capítulos",
     "film.certificate": "Certificado",
@@ -1136,6 +1138,7 @@ const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
 const films = $$("dialog.film");
 const viewer = $("#viewer");
+const theater = $("#theater");
 const languageToggle = $("#language-toggle");
 const menuToggle = $(".menu-toggle");
 const header = $(".site-header");
@@ -1315,10 +1318,32 @@ function renderAwards() {
 const scrolls = new Map(); // Where each series was left when one of its episodes opened.
 let lastFilm;
 let openedHere = false;
-let playsHere = location.protocol.startsWith("http"); // A page opened as a file cannot embed YouTube.
+const playsHere = location.protocol.startsWith("http"); // A page opened as a file cannot embed YouTube.
+
+// A plain click plays the video in the page; with Ctrl or Shift the link opens as usual.
+function staysHere(event) {
+  if (!playsHere || event.ctrlKey || event.metaKey || event.shiftKey) return false;
+  event.preventDefault();
+  return true;
+}
+
+function makePlayer(play, title) {
+  const player = make("iframe");
+  player.title = title;
+  player.dataset.video = play.dataset.youtube;
+  player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  player.allowFullscreen = true;
+  player.referrerPolicy = "strict-origin-when-cross-origin";
+  player.src = `https://www.youtube.com/embed/${play.dataset.youtube}?autoplay=1&playsinline=1&rel=0&hl=${currentLanguage}&start=${play.dataset.start ?? 0}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+  player.addEventListener("load", () => {
+    player.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}', "https://www.youtube.com");
+  });
+  return player;
+}
 
 function stopPlayer(film) {
   $("iframe", film)?.remove();
+  $(".film-note", film)?.remove();
   $(".film-hero", film).classList.remove("has-player");
   $(".film-now", film).textContent = "";
 }
@@ -1379,24 +1404,16 @@ films.forEach((film) => {
     });
   });
 
-  // Every video of the sheet plays at the top of it: the film, the making of or one episode.
+  // Every video of the sheet plays at the top of it: the film, the making of, an interview or one episode.
   $$("[data-youtube]", film).forEach((play) => play.addEventListener("click", (event) => {
-    if (!playsHere || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    event.preventDefault();
+    if (!staysHere(event)) return;
     stopPlayer(film);
+    const now = play.closest(".episode-video") ? t("series.makingOf")
+      : play.dataset.now ? t(play.dataset.now)
+      : $(".card-title", play)?.textContent;
+    const player = makePlayer(play, [$("h2", film).textContent, now].filter(Boolean).join(", "));
     const hero = $(".film-hero", film);
-    const player = make("iframe");
-    const episode = $(".card-title", play)?.textContent;
-    const now = play.closest(".episode-video") || play.dataset.now ? t("series.makingOf") : episode;
-    player.title = [$("h2", film).textContent, now].filter(Boolean).join(", ");
     $(".film-now", film).textContent = now ?? "";
-    player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-    player.allowFullscreen = true;
-    player.referrerPolicy = "strict-origin-when-cross-origin";
-    player.src = `https://www.youtube.com/embed/${play.dataset.youtube}?autoplay=1&playsinline=1&rel=0&hl=${currentLanguage}&start=${play.dataset.start ?? 0}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
-    player.addEventListener("load", () => {
-      player.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}', "https://www.youtube.com");
-    });
     hero.classList.add("has-player");
     hero.append(player);
     film.scrollTop = 0;
@@ -1404,36 +1421,51 @@ films.forEach((film) => {
   }));
 });
 
+// The video portfolio has no sheet: it plays on top of the page.
+$("#reel").addEventListener("click", (event) => {
+  if (!staysHere(event)) return;
+  const player = makePlayer(event.currentTarget, t("hero.reel"));
+  $(".theater-screen", theater).replaceChildren(player);
+  theater.showModal();
+  player.focus({ preventScroll: true });
+});
+theater.addEventListener("close", () => $(".theater-screen", theater).replaceChildren());
+
 // Blockout and final image, one over the other
 $$(".compare input").forEach((range) => {
   range.addEventListener("input", () => range.parentElement.style.setProperty("--split", `${range.value}%`));
 });
 
-// YouTube refuses to play inside a page when the browser hides the page's address (error 153).
-// Then the film sheet comes back and its button opens YouTube instead.
-function playOnYouTube() {
-  playsHere = false;
-  $$(".film-play span").forEach((label) => {
-    label.dataset.i18n = "film.youtube";
-    label.textContent = t("film.youtube");
-  });
-  $$(".film-play + .text-link").forEach((link) => link.remove());
+// When YouTube refuses to play one video here (error 153: the browser hides the page's address),
+// a note offers the link. The other videos, and this one again, can still be tried.
+function blockedNote(id) {
+  const note = make("p", "film-note");
+  const text = make("span", "", t("film.blocked"));
+  const link = make("a", "text-link", t("film.youtube"));
+  text.dataset.i18n = "film.blocked";
+  link.dataset.i18n = "film.youtube";
+  link.href = `https://www.youtube.com/watch?v=${id}`;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  note.setAttribute("role", "status");
+  note.append(text, " ", link);
+  return note;
 }
 
 addEventListener("message", (event) => {
-  if (event.origin !== "https://www.youtube.com" || typeof event.data !== "string") return;
-  const film = films.find((item) => $("iframe", item)?.contentWindow === event.source);
-  if (!film || !event.data.includes('"onError"')) return;
-  stopPlayer(film);
-  playOnYouTube();
-  const note = make("p", "film-note", t("film.blocked"));
-  note.dataset.i18n = "film.blocked";
-  note.setAttribute("role", "status");
-  $(".film-heading", film).append(note);
-  $(".film-play", film).focus();
+  if (event.origin !== "https://www.youtube.com" || typeof event.data !== "string" || !event.data.includes('"onError"')) return;
+  const player = $$("iframe").find((frame) => frame.contentWindow === event.source);
+  if (!player) return;
+  const note = blockedNote(player.dataset.video);
+  const film = player.closest(".film");
+  if (film) {
+    stopPlayer(film);
+    $(".film-heading", film).append(note);
+  } else {
+    player.replaceWith(note);
+  }
+  $("a", note).focus();
 });
-
-if (!playsHere) playOnYouTube();
 
 addEventListener("hashchange", (event) => {
   const before = new URL(event.oldURL).hash;

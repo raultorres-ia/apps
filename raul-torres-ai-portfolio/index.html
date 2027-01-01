@@ -14,7 +14,7 @@
   <meta property="og:image" content="https://raultorres-ia.github.io/apps/raul-torres-ai-portfolio/assets/images/hero/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/lato-light.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20270101-retrato">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20270101-fichas">
   <noscript><style>dialog.film { display: block; height: auto; } .film-bar, .language-toggle, .menu-toggle, #awards { display: none !important; }</style></noscript>
 </head>
 <body>
@@ -42,14 +42,17 @@
         <p class="hero-subtitle" data-i18n="hero.subtitle">AI filmmaker, educator and film festival jury member</p>
         <p class="hero-actions">
           <a class="button" href="#works" data-i18n="hero.cta">Watch the films</a>
-          <a class="button button-quiet" href="https://www.youtube.com/watch?v=bt_ru0pTED4" target="_blank" rel="noopener noreferrer" data-i18n="hero.reel">Video portfolio</a>
+          <a class="button button-quiet" id="reel" href="https://www.youtube.com/watch?v=bt_ru0pTED4" data-youtube="bt_ru0pTED4" target="_blank" rel="noopener noreferrer" data-i18n="hero.reel">Video portfolio</a>
         </p>
       </div>
       <a class="hero-credit" href="#and-spring"><span data-i18n="hero.credit">Frame from</span> <span lang="en">… and spring</span></a>
     </section>
 
     <section class="band about" id="about" aria-labelledby="about-title">
-      <img class="portrait" src="assets/images/profile/raul-torres.webp" width="1000" height="1250" alt="Raül Torres" loading="lazy">
+      <div class="about-side">
+        <img class="portrait" src="assets/images/profile/raul-torres.webp" width="1000" height="1250" alt="Raül Torres" loading="lazy">
+        <p class="focus"><strong data-i18n="about.noteLabel">Creative Focus</strong> <span data-i18n="about.note">Visual storytelling · Human emotion · Social reflection · Atmosphere · Experimental narrative · AI-assisted filmmaking</span></p>
+      </div>
       <div class="about-copy">
         <h2 id="about-title" data-i18n="about.title">An Idea. A Story. A New Language.</h2>
         <p data-i18n-html="about.p1">I am a filmmaker exploring the intersection of <strong>cinema, artificial intelligence, and human creativity</strong>.</p>
@@ -70,7 +73,6 @@
             <p data-i18n-html="about.p12">And, above all, <strong>having something to say.</strong></p>
           </div>
         </details>
-        <p class="focus"><strong data-i18n="about.noteLabel">Creative Focus</strong> <span data-i18n="about.note">Visual storytelling · Human emotion · Social reflection · Atmosphere · Experimental narrative · AI-assisted filmmaking</span></p>
       </div>
     </section>
 
@@ -274,7 +276,6 @@
         <h2 tabindex="-1" id="buzz-title" data-i18n="buzz.title">BUZZ</h2>
         <p class="film-actions">
           <a class="button film-play" href="https://www.youtube.com/watch?v=j2XJSyWlVZ8" data-youtube="j2XJSyWlVZ8" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20 12z"/></svg><span data-i18n="film.play">Watch the film</span></a>
-          <a class="text-link" href="https://www.youtube.com/watch?v=j2XJSyWlVZ8" target="_blank" rel="noopener noreferrer" data-i18n="film.youtube">Open on YouTube</a>
           <a class="text-link" href="https://raultorres-ia.github.io/apps/buzz_making_off/" target="_blank" rel="noopener noreferrer" data-i18n="buzz.makingOf">Making of BUZZ</a>
         </p>
       </div>
@@ -344,7 +345,6 @@
         <h2 tabindex="-1" id="and-spring-title" data-i18n="andSpring.title">... AND SPRING</h2>
         <p class="film-actions">
           <a class="button film-play" href="https://www.youtube.com/watch?v=kBcQiK74A_Q" data-youtube="kBcQiK74A_Q" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20 12z"/></svg><span data-i18n="film.play">Watch the film</span></a>
-          <a class="text-link" href="https://www.youtube.com/watch?v=kBcQiK74A_Q" target="_blank" rel="noopener noreferrer" data-i18n="film.youtube">Open on YouTube</a>
         </p>
       </div>
     </div>
@@ -445,7 +445,6 @@
         <h2 tabindex="-1" id="friday-title" data-i18n="friday.title">FRIDAY</h2>
         <p class="film-actions">
           <a class="button film-play" href="https://www.youtube.com/watch?v=5u2l9l6oOAk" data-youtube="5u2l9l6oOAk" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20 12z"/></svg><span data-i18n="film.play">Watch the film</span></a>
-          <a class="text-link" href="https://www.youtube.com/watch?v=5u2l9l6oOAk" target="_blank" rel="noopener noreferrer" data-i18n="film.youtube">Open on YouTube</a>
         </p>
       </div>
     </div>
@@ -523,7 +522,6 @@
         <h2 tabindex="-1" id="unfurnished-title" data-i18n="unfurnished.title">UNFURNISHED</h2>
         <p class="film-actions">
           <a class="button film-play" href="https://www.youtube.com/watch?v=N4PK0ySBxew" data-youtube="N4PK0ySBxew" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20 12z"/></svg><span data-i18n="film.play">Watch the film</span></a>
-          <a class="text-link" href="https://www.youtube.com/watch?v=N4PK0ySBxew" target="_blank" rel="noopener noreferrer" data-i18n="film.youtube">Open on YouTube</a>
         </p>
       </div>
     </div>
@@ -591,7 +589,6 @@
         <h2 tabindex="-1" id="strange-title" data-i18n="strange.title">STRANGE</h2>
         <p class="film-actions">
           <a class="button film-play" href="https://www.youtube.com/watch?v=h93LGf_k9lo" data-youtube="h93LGf_k9lo" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20 12z"/></svg><span data-i18n="film.play">Watch the film</span></a>
-          <a class="text-link" href="https://www.youtube.com/watch?v=h93LGf_k9lo" target="_blank" rel="noopener noreferrer" data-i18n="film.youtube">Open on YouTube</a>
         </p>
       </div>
     </div>
@@ -657,7 +654,6 @@
         <h2 tabindex="-1" id="reviver-title" data-i18n="reviver.title">REVIVER</h2>
         <p class="film-actions">
           <a class="button film-play" href="https://www.youtube.com/watch?v=aNw_Zog0wLg" data-youtube="aNw_Zog0wLg" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20 12z"/></svg><span data-i18n="film.play">Watch the film</span></a>
-          <a class="text-link" href="https://www.youtube.com/watch?v=aNw_Zog0wLg" target="_blank" rel="noopener noreferrer" data-i18n="film.youtube">Open on YouTube</a>
         </p>
       </div>
     </div>
@@ -724,7 +720,6 @@
         <h2 tabindex="-1" id="elevator-title" data-i18n="elevator.title">ELEVATOR</h2>
         <p class="film-actions">
           <a class="button film-play" href="https://www.youtube.com/watch?v=49yBnh4Xd8M" data-youtube="49yBnh4Xd8M" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20 12z"/></svg><span data-i18n="film.play">Watch the film</span></a>
-          <a class="text-link" href="https://www.youtube.com/watch?v=49yBnh4Xd8M" target="_blank" rel="noopener noreferrer" data-i18n="film.youtube">Open on YouTube</a>
         </p>
       </div>
     </div>
@@ -818,7 +813,6 @@
         <h2 tabindex="-1" id="power-title" data-i18n="project.title">POWER OFF</h2>
         <p class="film-actions">
           <a class="button film-play" href="https://www.youtube.com/watch?v=49HFP6wnp_g" data-youtube="49HFP6wnp_g" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20 12z"/></svg><span data-i18n="film.play">Watch the film</span></a>
-          <a class="text-link" href="https://www.youtube.com/watch?v=49HFP6wnp_g" target="_blank" rel="noopener noreferrer" data-i18n="film.youtube">Open on YouTube</a>
         </p>
       </div>
     </div>
@@ -858,7 +852,7 @@
         <ul>
           <li>
             <span data-i18n="project.award1Text">LAAIMPA WINNERS APRIL 2026 - Los Angeles</span><a class="award-certificate-link" href="assets/images/certificates/power-off-laaimpa.png" target="_blank" rel="noopener noreferrer" data-i18n="project.award1Certificate">Certificate</a>
-            <a class="award-interview-link" href="https://www.youtube.com/watch?v=Uq1HAfBT58s" target="_blank" rel="noopener noreferrer" data-i18n="project.awardInterview">Watch the POWER OFF interview</a>
+            <a class="award-interview-link" href="https://www.youtube.com/watch?v=Uq1HAfBT58s" data-youtube="Uq1HAfBT58s" data-now="film.interview" target="_blank" rel="noopener noreferrer" data-i18n="project.awardInterview">Watch the POWER OFF interview</a>
           </li>
           <li>
             <span data-i18n="project.award2Text">Zeal International Film Festival 2026 - Paris</span><a class="award-certificate-link" href="assets/images/certificates/power-off-zeal.png" target="_blank" rel="noopener noreferrer" data-i18n="project.award2Certificate">Certificate</a>
@@ -1253,7 +1247,6 @@
         <p class="film-actions">
           <a class="button film-play" href="https://www.youtube.com/watch?v=vWiSm2VhBjY" data-youtube="vWiSm2VhBjY" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20 12z"/></svg><span data-i18n="series.watchEpisode">Watch the episode</span></a>
           <a class="button button-quiet" href="https://www.youtube.com/watch?v=BOAc2no3bFs" data-youtube="BOAc2no3bFs" data-youtube-en="BOAc2no3bFs" data-youtube-es="4xI9oAMQgzQ" target="_blank" rel="noopener noreferrer" data-now="series.makingOf"><span data-i18n="series.makingOf">Making of</span>&nbsp;<small>2:42</small></a>
-          <a class="text-link" href="https://www.youtube.com/watch?v=vWiSm2VhBjY" target="_blank" rel="noopener noreferrer" data-i18n="film.youtube">Open on YouTube</a>
         </p>
       </div>
     </div>
@@ -1338,7 +1331,6 @@
         <p class="film-actions">
           <a class="button film-play" href="https://www.youtube.com/watch?v=QKc4wDqDKwg" data-youtube="QKc4wDqDKwg" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20 12z"/></svg><span data-i18n="series.watchEpisode">Watch the episode</span></a>
           <a class="button button-quiet" href="https://www.youtube.com/watch?v=9u6mODNMrSs" data-youtube="9u6mODNMrSs" data-youtube-en="9u6mODNMrSs" data-youtube-es="IriNeJ1OdHc" target="_blank" rel="noopener noreferrer" data-now="series.makingOf"><span data-i18n="series.makingOf">Making of</span>&nbsp;<small>3:30</small></a>
-          <a class="text-link" href="https://www.youtube.com/watch?v=QKc4wDqDKwg" target="_blank" rel="noopener noreferrer" data-i18n="film.youtube">Open on YouTube</a>
         </p>
       </div>
     </div>
@@ -1428,7 +1420,6 @@
         <p class="film-actions">
           <a class="button film-play" href="https://www.youtube.com/watch?v=nSBWEU6p3OQ" data-youtube="nSBWEU6p3OQ" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20 12z"/></svg><span data-i18n="series.watchEpisode">Watch the episode</span></a>
           <a class="button button-quiet" href="https://www.youtube.com/watch?v=QAjSUGg04ZI" data-youtube="QAjSUGg04ZI" data-youtube-en="QAjSUGg04ZI" data-youtube-es="L-PZalPE6r0" target="_blank" rel="noopener noreferrer" data-now="series.makingOf"><span data-i18n="series.makingOf">Making of</span>&nbsp;<small>1:52</small></a>
-          <a class="text-link" href="https://www.youtube.com/watch?v=nSBWEU6p3OQ" target="_blank" rel="noopener noreferrer" data-i18n="film.youtube">Open on YouTube</a>
         </p>
       </div>
     </div>
@@ -1517,7 +1508,6 @@
         <p class="film-actions">
           <a class="button film-play" href="https://www.youtube.com/watch?v=RdsrFGWN-Is" data-youtube="RdsrFGWN-Is" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17L20 12z"/></svg><span data-i18n="series.watchEpisode">Watch the episode</span></a>
           <a class="button button-quiet" href="https://www.youtube.com/watch?v=U5sdfibEo-Y" data-youtube="U5sdfibEo-Y" data-youtube-en="U5sdfibEo-Y" data-youtube-es="26_WLOVUUp8" target="_blank" rel="noopener noreferrer" data-now="series.makingOf"><span data-i18n="series.makingOf">Making of</span>&nbsp;<small>1:45</small></a>
-          <a class="text-link" href="https://www.youtube.com/watch?v=RdsrFGWN-Is" target="_blank" rel="noopener noreferrer" data-i18n="film.youtube">Open on YouTube</a>
         </p>
       </div>
     </div>
@@ -1589,6 +1579,14 @@
     </a>
   </dialog>
 
+  <dialog class="viewer theater" id="theater" aria-labelledby="theater-title">
+    <div class="film-bar">
+      <p id="theater-title" data-i18n="hero.reel">Video portfolio</p>
+      <button type="button" data-close><span data-i18n="film.close">Close</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <div class="theater-screen"></div>
+  </dialog>
+
   <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
     <div class="film-bar">
       <p id="viewer-title"></p>
@@ -1597,6 +1595,6 @@
     <a target="_blank" rel="noopener noreferrer"><img alt=""></a>
   </dialog>
 
-  <script src="assets/js/script.js?v=20270101-retrato"></script>
+  <script src="assets/js/script.js?v=20270101-fichas"></script>
 </body>
 </html>
