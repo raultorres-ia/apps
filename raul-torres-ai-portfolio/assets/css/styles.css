@@ -170,6 +170,18 @@ h1 { margin-left: -0.05em; font-weight: 300; font-size: clamp(54px, 7.4vw, 124px
 .about { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 96px); align-items: center; }
 .about:has(.more[open]) { align-items: start; }
 .portrait { width: 100%; height: auto; }
+/* Discreet soft edges. The brightest pictures get a narrower fade, because it shows more on them. */
+.portrait, .cards:not(.cards-nsa) .frame {
+  --fade: 16px;
+  --down: linear-gradient(transparent 0.5px, #000 var(--fade), #000 calc(100% - 2 * var(--fade)), transparent calc(100% - 0.5px));
+  --across: linear-gradient(90deg, transparent 0.5px, #000 var(--fade), #000 calc(100% - var(--fade)), transparent calc(100% - 0.5px));
+  -webkit-mask: var(--across), var(--down);
+  -webkit-mask-composite: source-in;
+  mask: var(--across) intersect, var(--down);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.portrait, .cards li:has([href="#buzz"], [href="#and-spring"]) .frame { --fade: 7px; }
 .about-copy > p, .about-copy .more p { margin-top: 20px; color: var(--mist); }
 .about-copy strong { color: var(--ice); }
 .about-copy h2 + p { margin-top: 28px; color: var(--ice); font-size: clamp(20px, 1.7vw, 25px); line-height: 1.45; }
