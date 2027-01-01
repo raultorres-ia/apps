@@ -171,9 +171,9 @@ h1 { margin-left: -0.05em; font-weight: 300; font-size: clamp(54px, 7.4vw, 124px
 .about { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 96px); align-items: center; }
 .about:has(.more[open]) { align-items: start; }
 .portrait { width: 100%; height: auto; }
-/* Discreet soft edges. The brightest pictures get a narrower fade, because it shows more on them. */
-.portrait, .cards:not(.cards-nsa) .frame {
-  --fade: 16px;
+/* Discreet soft edges, narrow because the picture is light. */
+.portrait {
+  --fade: 7px;
   --down: linear-gradient(transparent 0.5px, #000 var(--fade), #000 calc(100% - 2 * var(--fade)), transparent calc(100% - 0.5px));
   --across: linear-gradient(90deg, transparent 0.5px, #000 var(--fade), #000 calc(100% - var(--fade)), transparent calc(100% - 0.5px));
   -webkit-mask: var(--across), var(--down);
@@ -182,7 +182,10 @@ h1 { margin-left: -0.05em; font-weight: 300; font-size: clamp(54px, 7.4vw, 124px
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
 }
-.portrait, .cards li:has([href="#buzz"], [href="#and-spring"]) .frame { --fade: 7px; }
+/* The films and series look like the top of their sheets: whole picture, soft foot and a faint glow. */
+.cards:not(.cards-nsa) .card { position: relative; isolation: isolate; }
+.cards:not(.cards-nsa) .frame { border-radius: 10px; --foot: linear-gradient(rgba(0, 0, 0, 1) calc(100% - 1 * 26%), rgba(0, 0, 0, 0.896) calc(100% - 0.8 * 26%), rgba(0, 0, 0, 0.648) calc(100% - 0.6 * 26%), rgba(0, 0, 0, 0.352) calc(100% - 0.4 * 26%), rgba(0, 0, 0, 0.104) calc(100% - 0.2 * 26%), rgba(0, 0, 0, 0) calc(100% - 0 * 26%)); -webkit-mask: var(--foot); mask: var(--foot); }
+.card-glow { position: absolute; z-index: -1; top: 0; left: 0; width: 100%; height: auto; aspect-ratio: 16 / 7; object-fit: cover; filter: blur(20px) saturate(1.1); opacity: 0.3; }
 .about-copy > p, .about-copy .more p { margin-top: 20px; color: var(--mist); }
 .about-copy strong { color: var(--ice); }
 .about-copy h2 + p { margin-top: 28px; color: var(--ice); font-size: clamp(20px, 1.7vw, 25px); line-height: 1.45; }
@@ -613,4 +616,4 @@ figcaption { margin-top: 10px; color: var(--mist); font-size: 15px; }
   .episode .film-hero > img, .episode .hero-layers { position: relative; z-index: 0; top: 0; left: 0; width: calc(100% - 2 * var(--side)); height: auto; aspect-ratio: 4 / 3; margin: 0 var(--side); overflow: hidden; }
   .episode .film-heading { padding: 18px var(--side) 0; }
 }
-@media (max-width: 760px) { .film-hero > .hero-glow { display: none; } }
+@media (max-width: 760px) { .film-hero > .hero-glow, .card-glow { display: none; } }
