@@ -141,14 +141,13 @@ h1 { margin-left: -0.05em; font-weight: 300; font-size: clamp(58px, 10vw, 176px)
 .card-awards { color: var(--dusk); }
 .card-awards:empty { display: none !important; }
 
-/* ---------- Awards: festival laurels on the dusk of the film */
-.dusk, .film-recognition { background: var(--dusk); color: var(--ink); color-scheme: light; }
-.dusk :focus-visible, .film-recognition :focus-visible { outline-color: var(--ink); }
+/* ---------- Awards: white festival laurels */
+#awards { padding-top: 0; }
 .award-filters { display: flex; flex-wrap: wrap; gap: 20px clamp(24px, 3.4vw, 60px); margin-top: 32px; }
 .award-filters button { display: grid; justify-items: start; align-content: start; padding-bottom: 8px; border-bottom: 4px solid transparent; line-height: 1.3; text-align: left; }
 .award-filters strong { font-weight: 300; font-size: clamp(44px, 4.6vw, 76px); line-height: 1; font-variant-numeric: tabular-nums; }
-.award-filters button:hover { border-color: rgba(10, 18, 32, 0.35); }
-.award-filters [aria-pressed="true"] { border-color: var(--ink); font-weight: 700; }
+.award-filters button:hover { border-color: var(--line); }
+.award-filters [aria-pressed="true"] { border-color: var(--ice); font-weight: 700; }
 .award-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: clamp(40px, 4.4vw, 68px) clamp(20px, 2.4vw, 40px); margin-top: clamp(40px, 5vw, 72px); }
 .award-list li { display: flex; flex-direction: column; text-align: center; }
 .wreath { display: grid; grid-template-columns: 62px minmax(0, 1fr) 62px; gap: 2px; align-items: center; flex: 1; width: 100%; max-width: 336px; margin: 0 auto; }
@@ -229,9 +228,9 @@ dialog::backdrop { background: rgba(3, 5, 9, 0.86); }
 .film-meta { display: flex; flex-wrap: wrap; gap: 18px clamp(28px, 3.4vw, 56px); margin-top: 34px; }
 .film-meta dt { color: var(--mist); font-size: 15px; line-height: 1.4; }
 .film-meta dd { font-size: 18px; line-height: 1.35; }
-.film-recognition { padding: clamp(24px, 3vw, 44px) var(--side); }
+.film-recognition { padding: 0 var(--side); }
 .film-recognition > section { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 8px clamp(32px, 6vw, 110px); padding: 26px 0; }
-.film-recognition > section + section { border-top: 1px solid rgba(10, 18, 32, 0.3); }
+.film-recognition > section { border-top: 1px solid var(--line); }
 .film-recognition h3 { font-weight: 300; font-size: clamp(28px, 2.7vw, 42px); line-height: 1.1; text-transform: lowercase; }
 .film-recognition h3::first-letter { text-transform: uppercase; }
 .film-recognition > section > :not(h3) { grid-column: 2; }
