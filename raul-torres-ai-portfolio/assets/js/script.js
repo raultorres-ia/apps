@@ -1,6 +1,47 @@
 // Language copy lives here so the static HTML stays simple to edit.
 const translations = {
   en: {
+    "nav.skip": "Skip to films",
+    "nav.menu": "Menu",
+    "nav.awards": "Awards",
+    "nav.credentials": "Jury and partners",
+    "hero.reel": "Video portfolio",
+    "hero.credit": "Frame from",
+    "works.series": "Web series",
+    "works.shorts": "Short films",
+    "film.close": "Close",
+    "film.previous": "Previous",
+    "film.next": "Next",
+    "film.youtube": "Open on YouTube",
+    "film.series": "Watch the episodes",
+    "film.certificate": "Certificate",
+    "buzz.makingOf": "Making of BUZZ",
+    "awards.title": "Festival recognition",
+    "awards.all": "All",
+    "awards.award": "Awards",
+    "awards.honorable": "Honorable mentions",
+    "awards.nominee": "Nominations",
+    "awards.finalist": "Finalist",
+    "awards.semifinalist": "Semi-finalist",
+    "awards.selection": "Official selection",
+    "awards.one.award": "Award",
+    "awards.one.honorable": "Honorable mention",
+    "awards.one.nominee": "Nomination",
+    "awards.one.finalist": "Finalist",
+    "awards.one.semifinalist": "Semi-finalist",
+    "awards.one.selection": "Official selection",
+    "awards.cardOne": "1 award",
+    "awards.cardMany": "{n} awards",
+    "awards.cardFestivals": "Recognized at festivals",
+    "about.more": "Read more about my work",
+    "credentials.title": "Jury and partners",
+    "credentials.laaimpa": "International jury member, 2026",
+    "credentials.dreamina": "Creative Partner Program (CPP)",
+    "credentials.kling": "Elite Creators Program",
+    "credentials.shoowai": "Founding Creator",
+    "credentials.shaike": "Certified Creator",
+    "oneTake.description1": "Each episode is a single shot, with no cuts.",
+    "oneTake.tech7": "Sound effects by ElevenLabs",
     "works.eyebrow": "WORKS",
     "buzz.title": "BUZZ",
     "buzz.description1": "A mother and her eight-year-old son cross the desert on foot and take shelter in an abandoned factory. A war-horror short with a single whispered line, shot entirely in virtual reality.",
@@ -21,16 +62,16 @@ const translations = {
     "buzz.credit1": "A film by Raül Torres",
     "oneTake.title": "ONE TAKE",
     "oneTake.meta.type": "Narrative",
-    "oneTake.meta.duration": "45s per episode",
-    "oneTake.meta.genre": "Science Fiction / Drama",
-    "oneTake.meta.year": "2026",
+    "oneTake.meta.duration": "30 to 45s per episode",
+    "oneTake.meta.genre": "Anthology / Drama",
+    "oneTake.meta.year": "2026–2027",
     "oneTake.webseriesLink": "WEB SERIES LINK",
     "oneTake.techTitle": "Technologies used",
     "oneTake.tech1": "Assisted by Claude",
     "oneTake.tech2": "Character & Environment Design by Seedream 5.5 and GPT Image",
     "oneTake.tech3": "3D Blockout & Previsualization by Blender",
     "oneTake.tech4": "Camera operated with OnSetMobile, a tool created by Raül Torres",
-    "oneTake.tech5": "AI Video Generation Model by HappyWan",
+    "oneTake.tech5": "AI Video Generation Models by HappyWan and Seedance 2.5",
     "oneTake.tech6": "Editing, Color and Sound Mix by DaVinci Resolve Studio",
     "neverSleepAgain.title": "NEVER SLEEP AGAIN",
     "neverSleepAgain.meta.type": "Narrative",
@@ -87,14 +128,14 @@ const translations = {
     "nav.home": "Home",
     "nav.about": "About",
     "nav.jury": "Jury Member",
-    "nav.works": "Works",
+    "nav.works": "Films",
     "nav.partnerships": "Creative Partnerships",
     "nav.platform": "Platform",
     "nav.contact": "Contact",
     "hero.eyebrow": "Raül Torres",
     "hero.title": "Creative Portfolio",
-    "hero.subtitle": "AI Filmmaker | AI Educator | AI Film Festival Jury Member | Dreamina Creative Partner Program | Founding Creator Shoowai | Shaike Certified Creator",
-    "hero.cta": "View my work",
+    "hero.subtitle": "AI filmmaker, educator and film festival jury member",
+    "hero.cta": "Watch the films",
     "about.eyebrow": "About",
     "about.title": "An Idea. A Story. A New Language.",
     "about.p1": "I am a filmmaker exploring the intersection of <strong>cinema, artificial intelligence, and human creativity</strong>.",
@@ -311,12 +352,53 @@ const translations = {
     "footer.tagline": "Cinema with AI, human perspective."
   },
   es: {
+    "nav.skip": "Ir a las obras",
+    "nav.menu": "Menú",
+    "nav.awards": "Premios",
+    "nav.credentials": "Jurado y colaboraciones",
+    "hero.reel": "Videoportfolio",
+    "hero.credit": "Fotograma de",
+    "works.series": "Webseries",
+    "works.shorts": "Cortometrajes",
+    "film.close": "Cerrar",
+    "film.previous": "Anterior",
+    "film.next": "Siguiente",
+    "film.youtube": "Abrir en YouTube",
+    "film.series": "Ver los capítulos",
+    "film.certificate": "Certificado",
+    "buzz.makingOf": "Cómo se hizo BUZZ",
+    "awards.title": "Reconocimientos en festivales",
+    "awards.all": "Todos",
+    "awards.award": "Premios",
+    "awards.honorable": "Menciones honoríficas",
+    "awards.nominee": "Nominaciones",
+    "awards.finalist": "Finalista",
+    "awards.semifinalist": "Semifinalista",
+    "awards.selection": "Selección oficial",
+    "awards.one.award": "Premio",
+    "awards.one.honorable": "Mención honorífica",
+    "awards.one.nominee": "Nominación",
+    "awards.one.finalist": "Finalista",
+    "awards.one.semifinalist": "Semifinalista",
+    "awards.one.selection": "Selección oficial",
+    "awards.cardOne": "1 premio",
+    "awards.cardMany": "{n} premios",
+    "awards.cardFestivals": "Reconocido en festivales",
+    "about.more": "Leer más sobre mi trabajo",
+    "credentials.title": "Jurado y colaboraciones",
+    "credentials.laaimpa": "Miembro del jurado internacional, 2026",
+    "credentials.dreamina": "Programa Creative Partner (CPP)",
+    "credentials.kling": "Programa Elite Creators",
+    "credentials.shoowai": "Creador fundador",
+    "credentials.shaike": "Creador certificado",
+    "oneTake.description1": "Cada capítulo es un único plano secuencia, sin cortes.",
+    "oneTake.tech7": "Efectos de sonido con ElevenLabs",
     "works.eyebrow": "OBRAS",
     "buzz.title": "BUZZ",
     "buzz.description1": "Una madre y su hijo de ocho años cruzan el desierto a pie y se refugian en una fábrica abandonada. Un cortometraje de terror bélico con una sola frase susurrada, rodado íntegramente en realidad virtual.",
     "buzz.watch": "VER VÍDEO",
     "buzz.meta.type": "Producción virtual",
-    "buzz.meta.duration": "3m 34s",
+    "buzz.meta.duration": "3 min 34 s",
     "buzz.meta.genre": "Terror bélico",
     "buzz.meta.year": "2026",
     "buzz.techTitle": "Tecnologías utilizadas",
@@ -331,20 +413,20 @@ const translations = {
     "buzz.credit1": "Un cortometraje de Raül Torres",
     "oneTake.title": "ONE TAKE",
     "oneTake.meta.type": "Narrativa",
-    "oneTake.meta.duration": "45 s por episodio",
-    "oneTake.meta.genre": "Ciencia ficción / Drama",
-    "oneTake.meta.year": "2026",
+    "oneTake.meta.duration": "30 a 45 s por capítulo",
+    "oneTake.meta.genre": "Antología / Drama",
+    "oneTake.meta.year": "2026-2027",
     "oneTake.webseriesLink": "ENLACE DE LA WEBSERIE",
     "oneTake.techTitle": "Tecnologías utilizadas",
     "oneTake.tech1": "Asistido por Claude",
     "oneTake.tech2": "Diseño de personajes y entornos por Seedream 5.5 y GPT Image",
     "oneTake.tech3": "Maqueta 3D y previsualización con Blender",
     "oneTake.tech4": "Cámara operada con OnSetMobile, una herramienta creada por Raül Torres",
-    "oneTake.tech5": "Modelo de generación de vídeo IA por HappyWan",
+    "oneTake.tech5": "Modelos de generación de vídeo IA: HappyWan y Seedance 2.5",
     "oneTake.tech6": "Edición, color y mezcla de sonido con DaVinci Resolve Studio",
     "neverSleepAgain.title": "NEVER SLEEP AGAIN",
     "neverSleepAgain.meta.type": "Narrativa",
-    "neverSleepAgain.meta.duration": "30s per episode",
+    "neverSleepAgain.meta.duration": "30 s por episodio",
     "neverSleepAgain.meta.genre": "Terror / Thriller psicológico",
     "neverSleepAgain.meta.year": "2026",
     "neverSleepAgain.webseriesLink": "ENLACE DE LA WEBSERIE",
@@ -397,14 +479,14 @@ const translations = {
     "nav.home": "Inicio",
     "nav.about": "Sobre mí",
     "nav.jury": "Jurado",
-    "nav.works": "Trabajos",
+    "nav.works": "Obras",
     "nav.partnerships": "Colaboraciones",
     "nav.platform": "Plataforma",
     "nav.contact": "Contacto",
     "hero.eyebrow": "Raül Torres",
     "hero.title": "Portfolio Creativo",
-    "hero.subtitle": "Filmmaker IA | Educador en IA | Jurado de festivales de cine con IA | Programa Dreamina Creative Partner | Creador fundador en Shoowai | Creador certificado en Shaike",
-    "hero.cta": "Ver mi trabajo",
+    "hero.subtitle": "Cineasta con IA, educador y jurado de festivales de cine",
+    "hero.cta": "Ver las obras",
     "about.eyebrow": "Sobre mí",
     "about.title": "Una idea. Una historia. Un nuevo lenguaje.",
     "about.p1": "Soy un cineasta que explora la intersección entre <strong>el cine, la inteligencia artificial y la creatividad humana</strong>.",
@@ -446,7 +528,7 @@ const translations = {
     "andSpring.certificate": "Certificado",
     "andSpring.finalistTitle": "FINALISTA",
     "andSpring.finalist1": "Elegant International Film Festival 2026 - India - ",
-    "andSpring.finalist2": "Zeal International Film Festival 2026 - Paris - ",
+    "andSpring.finalist2": "Zeal International Film Festival 2026 - París - ",
     "andSpring.finalist3": "Spring Time International Film Festival 2026 - India",
     "andSpring.officialSelectionTitle": "SELECCIÓN OFICIAL",
     "andSpring.officialSelection1": "Humro Cinema Film Fest 2026 - Nepal",
@@ -456,7 +538,7 @@ const translations = {
     "project.awardsTitle": "Premios",
     "project.award1Text": "LAAIMPA WINNERS APRIL 2026 - Los Ángeles - ",
     "project.award1Certificate": "Certificado",
-    "project.award2Text": "Zeal International Film Festival 2026 - Paris - ",
+    "project.award2Text": "Zeal International Film Festival 2026 - París - ",
     "project.award2Certificate": "Certificado",
     "project.award3Text": "Hollywood Hype International Film Festival - ",
     "project.award3Certificate": "Certificado",
@@ -476,18 +558,18 @@ const translations = {
     "project.finalist5Certificate": "Certificado",
     "project.finalist6Text": "Cinevista Oasis Film Awards 2026 - Mejor Película de IA - ",
     "project.finalist6Certificate": "Certificado",
-    "project.nominationTitle": "NOMINATION",
+    "project.nominationTitle": "NOMINACIONES",
     "project.nomination1": "BAIFF - Burano Artificial Intelligence Film Festival",
     "project.nomination1Certificate": "Certificado",
     "project.nomination2": "38 Girona Film Festival 2026",
     "project.nomination2Certificate": "Certificado",
-    "project.officialSelectionTitle": "OFFICIAL SELECTION",
+    "project.officialSelectionTitle": "SELECCIÓN OFICIAL",
     "project.officialSelection1": "AI Film Awards & AI Ads Awards in Cannes 2026",
     "project.officialSelection2": "TODO ES PROMPT - Chile",
     "project.officialSelection3": "IA en CORTO - Chile",
-    "project.officialSelection4": "ICJ International Film Award - Ukraine",
+    "project.officialSelection4": "ICJ International Film Award - Ucrania",
     "project.officialSelection5": "SEOUL INTERNATIONAL AI Film Festival",
-    "project.officialSelection6": "Max Sir International Film Festival 2026 - Ukraine",
+    "project.officialSelection6": "Max Sir International Film Festival 2026 - Ucrania",
     "project.officialSelection7": "AI Film 3 - AI Film and Art Festival Arizona Year III - 2026",
     "project.officialSelection8": "Future Frames: Corfu International AI & Film Fest 2026",
     "project.officialSelection9": "38 Girona Film Festival 2026",
@@ -531,7 +613,7 @@ const translations = {
     "unfurnished.description1": "Una pareja compra un apartamento sin amueblar para comenzar una nueva etapa de sus vidas juntos. A medida que el espacio vacío se llena poco a poco de muebles, recuerdos y objetos cotidianos, el hogar evoluciona junto con la vida que construyen entre sus paredes.",
     "unfurnished.watch": "VER VÍDEO",
     "unfurnished.semiFinalistTitle": "SEMIFINALISTA",
-    "unfurnished.semiFinalist1Text": "Zeal International Film Festival 2026 - Paris - ",
+    "unfurnished.semiFinalist1Text": "Zeal International Film Festival 2026 - París - ",
     "unfurnished.semiFinalist1Certificate": "Certificado",
     "unfurnished.techTitle": "Tecnologías utilizadas",
     "unfurnished.tech1": "Asistido por ChatGPT 5.5",
@@ -567,7 +649,7 @@ const translations = {
     "elevator.finalistTitle": "Finalista",
     "elevator.finalist1": "SEOUL INTERNATIONAL AI Film Festival 2026",
     "elevator.finalist2": "Finalista en AI London Film Festival 2026",
-    "elevator.finalist3Text": "Zeal International Film Festival 2026 - Paris - ",
+    "elevator.finalist3Text": "Zeal International Film Festival 2026 - París - ",
     "elevator.finalist3Certificate": "Certificado",
     "elevator.finalist4Text": "FilmNest International Film Festival - 2026 - ",
     "elevator.finalist4Certificate": "Certificado",
@@ -575,7 +657,7 @@ const translations = {
     "elevator.finalist6": "Filmovia International Film Festival 2026 - India",
     "elevator.finalist7Text": "Script Symphony Award 2026 - India - ",
     "elevator.finalist7Certificate": "Certificado",
-    "elevator.nomineeTitle": "Nomination",
+    "elevator.nomineeTitle": "Nominación",
     "elevator.nominee1Link": "Mejor terror",
     "elevator.nominee1Rest": ": LAAIMPA JUNIO 2026 - Los Ángeles",
     "elevator.techTitle": "Tecnologías utilizadas",
@@ -622,70 +704,318 @@ const translations = {
   }
 };
 
-// DOM references
-const languageToggle = document.querySelector("#language-toggle");
-const languageCodes = document.querySelectorAll("[data-lang-label]");
-const menuToggle = document.querySelector(".menu-toggle");
-const navigation = document.querySelector("#primary-navigation");
-const navigationLinks = navigation.querySelectorAll("a");
+// ---------------------------------------------------------------- Setup
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+const films = $$("dialog.film");
+const viewer = $("#viewer");
+const languageToggle = $("#language-toggle");
+const menuToggle = $(".menu-toggle");
+const header = $(".site-header");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || Boolean(navigator.connection?.saveData);
+
+// Recognition blocks inside each film, in the order the filters show them.
+const categories = [
+  ["award", ".project-awards"],
+  ["honorable", ".project-honorable-mention"],
+  ["nominee", ".project-nominee, .project-nomination"],
+  ["finalist", ".project-finalist"],
+  ["semifinalist", ".project-semi-finalist"],
+  ["selection", ".project-official-selection"]
+];
 
 let currentLanguage = "en";
+let currentCategory = "award";
 
-// Swap every element marked with data-i18n without reloading the page.
+const t = (key) => translations[currentLanguage][key] ?? key;
+
+// ---------------------------------------------------------------- Language
+function readLanguage() {
+  const asked = new URLSearchParams(location.search).get("lang");
+  if (asked === "en" || asked === "es") return asked;
+  try {
+    return localStorage.getItem("portfolio-language") === "es" ? "es" : "en";
+  } catch {
+    return "en";
+  }
+}
+
 function applyLanguage(language) {
+  currentLanguage = language;
   document.documentElement.lang = language;
 
-  document.querySelectorAll("[data-i18n]").forEach((element) => {
-    const key = element.dataset.i18n;
-    const translatedText = translations[language][key];
-    if (translatedText !== undefined) {
-      element.textContent = translatedText;
-    }
+  $$("[data-i18n]").forEach((element) => {
+    const text = translations[language][element.dataset.i18n];
+    if (text !== undefined) element.textContent = text;
   });
-
-  document.querySelectorAll("[data-i18n-html]").forEach((element) => {
-    const key = element.dataset.i18nHtml;
-    const translatedHtml = translations[language][key];
-    if (translatedHtml !== undefined) {
-      element.innerHTML = translatedHtml;
-    }
+  $$("[data-i18n-html]").forEach((element) => {
+    const text = translations[language][element.dataset.i18nHtml];
+    if (text !== undefined) element.innerHTML = text;
   });
 
   // Linked pages that open in English with ?lang=en and in Spanish without it.
-  document.querySelectorAll("[data-lang-link]").forEach((link) => {
+  $$("[data-lang-link]").forEach((link) => {
     link.href = link.dataset.langLink + (language === "en" ? "?lang=en" : "");
   });
 
-  languageCodes.forEach((code) => {
-    code.classList.toggle("is-active", code.dataset.langLabel === language);
-  });
+  // The button names the language it switches to.
+  languageToggle.textContent = language === "en" ? "Español" : "English";
+  languageToggle.lang = language === "en" ? "es" : "en";
 
-  const nextLanguage = language === "en" ? "Spanish" : "English";
-  languageToggle.setAttribute("aria-label", `Switch language to ${nextLanguage}`);
-}
-
-// Mobile navigation closes after selecting an anchor link.
-function closeNavigation() {
-  document.body.classList.remove("nav-open");
-  navigation.classList.remove("is-open");
-  menuToggle.classList.remove("is-open");
-  menuToggle.setAttribute("aria-expanded", "false");
+  renderAwards();
 }
 
 languageToggle.addEventListener("click", () => {
-  currentLanguage = currentLanguage === "en" ? "es" : "en";
-  applyLanguage(currentLanguage);
+  const next = currentLanguage === "en" ? "es" : "en";
+  try {
+    localStorage.setItem("portfolio-language", next);
+  } catch { /* Private mode: the choice lasts until the page closes. */ }
+  applyLanguage(next);
 });
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = navigation.classList.toggle("is-open");
-  document.body.classList.toggle("nav-open", isOpen);
-  menuToggle.classList.toggle("is-open", isOpen);
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
+// ---------------------------------------------------------------- Awards, read from the films
+function awardName(item) {
+  const copy = item.cloneNode(true);
+  // "Certificate" and the interview are links about the award, not part of its name.
+  $$("a", copy).forEach((link) => {
+    if (/certificate|interview/i.test(link.dataset.i18n)) link.remove();
+  });
+  return copy.textContent.replace(/\s+/g, " ").replace(/[\s-]+$/, "").trim();
+}
+
+function readAwards() {
+  return films.flatMap((film) =>
+    categories.flatMap(([category, selector]) =>
+      $$(selector, film).flatMap((block) =>
+        $$("li", block).map((item) => {
+          const certificate = $(".award-certificate-link", item);
+          return {
+            category,
+            film,
+            name: awardName(item),
+            certificate: certificate?.getAttribute("href")
+          };
+        })
+      )
+    )
+  );
+}
+
+function renderAwards() {
+  const awards = readAwards();
+  const present = categories.map(([id]) => id).filter((id) => awards.some((award) => award.category === id));
+
+  const filters = $("#award-filters");
+  const hadFocus = filters.contains(document.activeElement);
+  filters.replaceChildren(
+    ...[...present, "all"].map((id) => {
+      const button = document.createElement("button");
+      const count = document.createElement("span");
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(id === currentCategory));
+      count.textContent = id === "all" ? awards.length : awards.filter((award) => award.category === id).length;
+      button.append(t(`awards.${id}`), " ", count);
+      button.addEventListener("click", () => {
+        currentCategory = id;
+        renderAwards();
+      });
+      return button;
+    })
+  );
+  if (hadFocus) $('[aria-pressed="true"]', filters).focus();
+
+  $("#award-list").replaceChildren(
+    ...awards
+      .filter((award) => currentCategory === "all" || award.category === currentCategory)
+      .map((award) => {
+        const row = document.createElement("li");
+        const name = document.createElement("span");
+        const film = document.createElement("a");
+        name.className = "award-name";
+        name.textContent = award.name;
+        if (currentCategory === "all") {
+          const kind = document.createElement("small");
+          kind.textContent = t(`awards.one.${award.category}`);
+          name.append(kind);
+        }
+        film.href = `#${award.film.id}`;
+        film.textContent = $("h2", award.film).textContent;
+        row.append(name, film);
+        if (award.certificate) {
+          const link = document.createElement("a");
+          link.href = award.certificate;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = t("film.certificate");
+          link.setAttribute("aria-label", `${t("film.certificate")}: ${award.name}`);
+          row.append(link);
+        }
+        return row;
+      })
+  );
+
+  $$("[data-recognition]").forEach((label) => {
+    const own = awards.filter((award) => award.film.id === label.dataset.recognition);
+    const won = own.filter((award) => award.category === "award").length;
+    label.textContent =
+      won > 1 ? t("awards.cardMany").replace("{n}", won)
+      : won === 1 ? t("awards.cardOne")
+      : own.length ? t("awards.cardFestivals")
+      : "";
+  });
+}
+
+// ---------------------------------------------------------------- Films: the address (#buzz) decides which one is open
+let openedHere = false;
+
+function stopPlayer(film) {
+  const player = $("iframe", film);
+  if (!player) return;
+  player.replaceWith(film.screen);
+}
+
+function showFilmFromAddress() {
+  const wanted = films.find((film) => `#${film.id}` === location.hash);
+  films.forEach((film) => {
+    if (film !== wanted && film.open) film.close();
+  });
+  if (wanted && !wanted.open) {
+    wanted.showModal();
+    wanted.scrollTop = 0;
+    $("h2", wanted).focus({ preventScroll: true });
+  }
+  document.body.classList.toggle("locked", Boolean(wanted));
+}
+
+films.forEach((film, index) => {
+  film.screen = $(".film-screen", film);
+
+  film.addEventListener("close", () => {
+    stopPlayer(film);
+    if (location.hash !== `#${film.id}`) return;
+    if (openedHere) {
+      history.back();
+    } else {
+      history.replaceState(null, "", location.pathname + location.search);
+      showFilmFromAddress();
+    }
+  });
+
+  $$("[data-step]", film).forEach((button) => {
+    button.addEventListener("click", () => {
+      const next = films[(index + Number(button.dataset.step) + films.length) % films.length];
+      location.replace(`#${next.id}`);
+    });
+  });
+
+  film.screen.addEventListener("click", (event) => {
+    const id = film.screen.dataset.youtube;
+    if (!id || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    const player = document.createElement("iframe");
+    player.className = "film-screen";
+    player.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&hl=${currentLanguage}`;
+    player.title = $("h2", film).textContent;
+    player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    player.allowFullscreen = true;
+    player.referrerPolicy = "strict-origin-when-cross-origin";
+    film.screen.replaceWith(player);
+    player.focus();
+  });
 });
 
-navigationLinks.forEach((link) => {
-  link.addEventListener("click", closeNavigation);
+addEventListener("hashchange", (event) => {
+  const before = new URL(event.oldURL).hash;
+  const wasFilm = films.some((film) => `#${film.id}` === before);
+  if (!wasFilm) openedHere = true;
+  showFilmFromAddress();
 });
 
-applyLanguage(currentLanguage);
+$$("dialog").forEach((dialog) => {
+  $("[data-close]", dialog).addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+});
+
+// ---------------------------------------------------------------- Certificates open on top of the page
+document.addEventListener("click", (event) => {
+  const link = event.target.closest('a[href^="assets/images/certificates/"], a[href^="assets/images/partnerships/"]');
+  if (!link || viewer.contains(link) || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+
+  const original = link.getAttribute("href");
+  const name = original.split("/").pop().replace(/\.\w+$/, "");
+  const image = $("img", viewer);
+  const item = link.closest(".film-info li:not(.platform-list li)");
+  const title = link.getAttribute("aria-label") ?? (item ? awardName(item) : link.textContent);
+
+  // A lighter copy lives in certificates/web; without one, the original is shown.
+  image.onerror = () => {
+    image.onerror = null;
+    image.src = original;
+  };
+  image.src = `assets/images/certificates/web/${name}.webp`;
+  image.alt = title;
+  $("a", viewer).href = original;
+  $("#viewer-title").textContent = title;
+  viewer.showModal();
+});
+
+viewer.addEventListener("close", () => $("img", viewer).removeAttribute("src"));
+
+// ---------------------------------------------------------------- Moving previews on the cards
+function playPreview(card) {
+  const video = $("video", card);
+  if (!video.src) video.src = video.dataset.src;
+  video.play().then(() => card.classList.add("is-playing")).catch(() => {});
+}
+
+function stopPreview(card) {
+  const video = $("video", card);
+  card.classList.remove("is-playing");
+  video.pause();
+  if (video.readyState) video.currentTime = 0;
+}
+
+if (!calm) {
+  const cards = $$(".card");
+  if (matchMedia("(hover: hover)").matches) {
+    cards.forEach((card) => {
+      $("video", card).loop = true;
+      card.addEventListener("pointerenter", () => playPreview(card));
+      card.addEventListener("pointerleave", () => stopPreview(card));
+      card.addEventListener("focus", () => playPreview(card));
+      card.addEventListener("blur", () => stopPreview(card));
+    });
+  } else {
+    // On touch screens each preview plays once, when its card is centred.
+    const watcher = new IntersectionObserver(
+      (entries) => entries.forEach(({ target, isIntersecting }) => (isIntersecting ? playPreview(target) : stopPreview(target))),
+      { rootMargin: "-38% 0px -38% 0px" }
+    );
+    cards.forEach((card) => {
+      $("video", card).addEventListener("ended", () => stopPreview(card));
+      watcher.observe(card);
+    });
+  }
+}
+
+// ---------------------------------------------------------------- Header
+function setMenu(open) {
+  header.classList.toggle("menu-open", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+}
+
+menuToggle.addEventListener("click", () => setMenu(!header.classList.contains("menu-open")));
+$$("#primary-navigation a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") setMenu(false);
+});
+new IntersectionObserver(([entry]) => header.classList.toggle("is-solid", !entry.isIntersecting), {
+  rootMargin: "-80px 0px 0px 0px"
+}).observe($(".hero-content"));
+
+applyLanguage(readLanguage());
+showFilmFromAddress();

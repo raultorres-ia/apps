@@ -6,995 +6,251 @@
   <meta name="description" content="Creative portfolio of Raül Torres, AI filmmaker focused on storytelling, education and generative AI.">
   <title>Raül Torres | Creative Portfolio</title>
   <meta name="author" content="Raül Torres">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261027-portfolio-spacing">
+  <meta name="theme-color" content="#070b13">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Raül Torres | Creative Portfolio">
+  <meta property="og:description" content="Short films and web series by Raül Torres, AI filmmaker, educator and festival jury member.">
+  <meta property="og:url" content="https://raultorres-ia.github.io/apps/raul-torres-ai-portfolio/">
+  <meta property="og:image" content="https://raultorres-ia.github.io/apps/raul-torres-ai-portfolio/assets/images/hero/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/lato-light.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20270101-redisenyo">
+  <noscript><style>dialog.film { display: block; height: auto; } .film-bar, .language-toggle, .menu-toggle, #awards { display: none !important; }</style></noscript>
 </head>
 <body>
-  <!-- Header and language controls -->
+  <a class="skip" href="#works" data-i18n="nav.skip">Skip to films</a>
+
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="Raül Torres home">Raül Torres</a>
-
-    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-
-    <nav class="primary-navigation" id="primary-navigation" aria-label="Primary navigation">
-      <a href="#home" data-i18n="nav.home">Home</a>
+    <a class="brand" href="#home">Raül Torres</a>
+    <nav id="primary-navigation" aria-label="Primary navigation">
+      <a href="#works" data-i18n="nav.works">Films</a>
+      <a href="#awards" data-i18n="nav.awards">Awards</a>
       <a href="#about" data-i18n="nav.about">About</a>
-      <a href="#jury-member" data-i18n="nav.jury">Jury Member</a>
-      <a href="#works" data-i18n="nav.works">Works</a>
-      <a href="#creative-partnerships" data-i18n="nav.partnerships">Creative Partnerships</a>
-      <a href="#platform" data-i18n="nav.platform">Platform</a>
+      <a href="#credentials" data-i18n="nav.credentials">Jury and partners</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
-
-    <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language to Spanish">
-      <span class="language-code is-active" data-lang-label="en">EN</span>
-      <span class="language-divider">/</span>
-      <span class="language-code" data-lang-label="es">ES</span>
-    </button>
+    <button class="language-toggle" id="language-toggle" type="button"></button>
+    <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" data-i18n="nav.menu">Menu</button>
   </header>
 
   <main>
-    <!-- Hero -->
-    <section class="hero section-panel" id="home" aria-labelledby="hero-title">
-      <div class="hero-overlay"></div>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <img class="hero-image" src="assets/images/hero/and-spring-winter-2560.webp" srcset="assets/images/hero/and-spring-winter-1280.webp 1280w, assets/images/hero/and-spring-winter-2560.webp 2560w" sizes="(max-aspect-ratio: 3/2) 155vh, 100vw" alt="" fetchpriority="high">
       <div class="hero-content">
-        <p class="eyebrow" data-i18n="hero.eyebrow">Raül Torres</p>
-        <h1 id="hero-title" data-i18n="hero.title">Creative Portfolio</h1>
-        <p class="hero-subtitle" data-i18n="hero.subtitle">AI Filmmaker | AI Educator | AI Film Festival Jury Member | Dreamina Creative Partner Program | Founding Creator Shoowai | Shaike Certified Creator</p>
-        <a class="button-link" href="#works" data-i18n="hero.cta">View my work</a>
+        <h1 id="hero-title">Raül Torres</h1>
+        <p class="hero-subtitle" data-i18n="hero.subtitle">AI filmmaker, educator and film festival jury member</p>
+        <p class="hero-actions">
+          <a class="button" href="#works" data-i18n="hero.cta">Watch the films</a>
+          <a class="button button-quiet" href="https://www.youtube.com/watch?v=bt_ru0pTED4" target="_blank" rel="noopener noreferrer" data-i18n="hero.reel">Video portfolio</a>
+        </p>
       </div>
+      <a class="hero-credit" href="#and-spring"><span data-i18n="hero.credit">Frame from</span> <span lang="en">… and spring</span></a>
     </section>
 
-    <!-- Biography -->
-    <section class="about section-panel" id="about" aria-labelledby="about-title">
-      <div class="section-heading">
-        <p class="eyebrow" data-i18n="about.eyebrow">About</p>
+    <section class="band" id="works" aria-labelledby="series-title">
+      <h2 id="series-title" data-i18n="works.series">Web series</h2>
+      <ul class="cards cards-series">
+        <li>
+          <a class="card" href="#one-take">
+            <span class="frame">
+              <img src="assets/images/stills/one-take-800.webp" srcset="assets/images/stills/one-take-800.webp 800w, assets/images/stills/one-take-1600.webp 1600w" sizes="(max-width: 700px) 92vw, 46vw" width="800" height="450" alt="" loading="lazy">
+              <video data-src="assets/video/one-take.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            </span>
+            <span class="card-title" data-i18n="oneTake.title">ONE TAKE</span>
+            <span class="card-facts"><span data-i18n="oneTake.meta.genre">Anthology / Drama</span>, <span data-i18n="oneTake.meta.duration">30 to 45s per episode</span></span>
+            <span class="card-awards" data-recognition="one-take"></span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="#never-sleep-again">
+            <span class="frame">
+              <img src="assets/images/stills/never-sleep-again-800.webp" srcset="assets/images/stills/never-sleep-again-800.webp 800w, assets/images/stills/never-sleep-again-1600.webp 1600w" sizes="(max-width: 700px) 92vw, 46vw" width="800" height="450" alt="" loading="lazy">
+              <video data-src="assets/video/never-sleep-again.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            </span>
+            <span class="card-title" data-i18n="neverSleepAgain.title">NEVER SLEEP AGAIN</span>
+            <span class="card-facts"><span data-i18n="neverSleepAgain.meta.genre">Horror / Psychological Thriller</span>, <span data-i18n="neverSleepAgain.meta.duration">30s per episode</span></span>
+            <span class="card-awards" data-recognition="never-sleep-again"></span>
+          </a>
+        </li>
+      </ul>
+      <h2 id="shorts-title" data-i18n="works.shorts">Short films</h2>
+      <ul class="cards">
+        <li>
+          <a class="card" href="#buzz">
+            <span class="frame">
+              <img src="assets/images/stills/buzz-800.webp" srcset="assets/images/stills/buzz-800.webp 800w, assets/images/stills/buzz-1600.webp 1600w" sizes="(max-width: 560px) 92vw, (max-width: 1000px) 46vw, 24vw" width="800" height="450" alt="" loading="lazy">
+              <video data-src="assets/video/buzz.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            </span>
+            <span class="card-title" data-i18n="buzz.title">BUZZ</span>
+            <span class="card-facts"><span data-i18n="buzz.meta.genre">War Horror</span>, <span data-i18n="buzz.meta.duration">3m 34s</span></span>
+            <span class="card-awards" data-recognition="buzz"></span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="#and-spring">
+            <span class="frame">
+              <img src="assets/images/stills/and-spring-800.webp" srcset="assets/images/stills/and-spring-800.webp 800w, assets/images/stills/and-spring-1600.webp 1600w" sizes="(max-width: 560px) 92vw, (max-width: 1000px) 46vw, 24vw" width="800" height="450" alt="" loading="lazy">
+              <video data-src="assets/video/and-spring.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            </span>
+            <span class="card-title" data-i18n="andSpring.title">... AND SPRING</span>
+            <span class="card-facts"><span data-i18n="andSpring.meta.genre">Dance Drama / Experimental</span>, <span data-i18n="andSpring.meta.duration">8m 8s</span></span>
+            <span class="card-awards" data-recognition="and-spring"></span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="#friday">
+            <span class="frame">
+              <img src="assets/images/stills/friday-800.webp" srcset="assets/images/stills/friday-800.webp 800w, assets/images/stills/friday-1600.webp 1600w" sizes="(max-width: 560px) 92vw, (max-width: 1000px) 46vw, 24vw" width="800" height="450" alt="" loading="lazy">
+              <video data-src="assets/video/friday.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            </span>
+            <span class="card-title" data-i18n="friday.title">FRIDAY</span>
+            <span class="card-facts"><span data-i18n="friday.meta.genre">Nostalgic Drama</span>, <span data-i18n="friday.meta.duration">2m 12s</span></span>
+            <span class="card-awards" data-recognition="friday"></span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="#unfurnished">
+            <span class="frame">
+              <img src="assets/images/stills/unfurnished-800.webp" srcset="assets/images/stills/unfurnished-800.webp 800w, assets/images/stills/unfurnished-1600.webp 1600w" sizes="(max-width: 560px) 92vw, (max-width: 1000px) 46vw, 24vw" width="800" height="450" alt="" loading="lazy">
+              <video data-src="assets/video/unfurnished.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            </span>
+            <span class="card-title" data-i18n="unfurnished.title">UNFURNISHED</span>
+            <span class="card-facts"><span data-i18n="unfurnished.meta.genre">Romantic Drama</span>, <span data-i18n="unfurnished.meta.duration">1m 30s</span></span>
+            <span class="card-awards" data-recognition="unfurnished"></span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="#strange">
+            <span class="frame">
+              <img src="assets/images/stills/strange-800.webp" srcset="assets/images/stills/strange-800.webp 800w, assets/images/stills/strange-1600.webp 1600w" sizes="(max-width: 560px) 92vw, (max-width: 1000px) 46vw, 24vw" width="800" height="450" alt="" loading="lazy">
+              <video data-src="assets/video/strange.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            </span>
+            <span class="card-title" data-i18n="strange.title">STRANGE</span>
+            <span class="card-facts"><span data-i18n="strange.meta.genre">Thriller</span>, <span data-i18n="strange.meta.duration">1m 30s</span></span>
+            <span class="card-awards" data-recognition="strange"></span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="#reviver">
+            <span class="frame">
+              <img src="assets/images/stills/reviver-800.webp" srcset="assets/images/stills/reviver-800.webp 800w, assets/images/stills/reviver-1600.webp 1600w" sizes="(max-width: 560px) 92vw, (max-width: 1000px) 46vw, 24vw" width="800" height="450" alt="" loading="lazy">
+              <video data-src="assets/video/reviver.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            </span>
+            <span class="card-title" data-i18n="reviver.title">REVIVER</span>
+            <span class="card-facts"><span data-i18n="reviver.meta.genre">Drama</span>, <span data-i18n="reviver.meta.duration">1m</span></span>
+            <span class="card-awards" data-recognition="reviver"></span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="#elevator">
+            <span class="frame">
+              <img src="assets/images/stills/elevator-800.webp" srcset="assets/images/stills/elevator-800.webp 800w, assets/images/stills/elevator-1600.webp 1600w" sizes="(max-width: 560px) 92vw, (max-width: 1000px) 46vw, 24vw" width="800" height="450" alt="" loading="lazy">
+              <video data-src="assets/video/elevator.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            </span>
+            <span class="card-title" data-i18n="elevator.title">ELEVATOR</span>
+            <span class="card-facts"><span data-i18n="elevator.meta.genre">Horror</span>, <span data-i18n="elevator.meta.duration">4m</span></span>
+            <span class="card-awards" data-recognition="elevator"></span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="#power-off">
+            <span class="frame">
+              <img src="assets/images/stills/power-off-800.webp" srcset="assets/images/stills/power-off-800.webp 800w, assets/images/stills/power-off-1600.webp 1600w" sizes="(max-width: 560px) 92vw, (max-width: 1000px) 46vw, 24vw" width="800" height="450" alt="" loading="lazy">
+              <video data-src="assets/video/power-off.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            </span>
+            <span class="card-title" data-i18n="project.title">POWER OFF</span>
+            <span class="card-facts"><span data-i18n="project.meta.genre">Drama</span>, <span data-i18n="project.meta.duration">2m</span></span>
+            <span class="card-awards" data-recognition="power-off"></span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- This list is built by script.js from the recognitions inside each film below. Do not write awards here. -->
+    <section class="band light" id="awards" aria-labelledby="awards-heading">
+      <h2 id="awards-heading" data-i18n="awards.title">Festival recognition</h2>
+      <div class="award-filters" id="award-filters" role="group" aria-labelledby="awards-heading"></div>
+      <ul class="award-list" id="award-list" aria-live="polite"></ul>
+    </section>
+
+    <section class="band about" id="about" aria-labelledby="about-title">
+      <img class="portrait" src="assets/images/profile/raul-torres.webp" width="1000" height="1250" alt="Raül Torres" loading="lazy">
+      <div class="about-copy">
         <h2 id="about-title" data-i18n="about.title">An Idea. A Story. A New Language.</h2>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-copy">
-          <p data-i18n-html="about.p1">I am a filmmaker exploring the intersection of <strong>cinema, artificial intelligence, and human creativity</strong>.</p>
-          <p data-i18n-html="about.p2">My relationship with filmmaking began more than two decades ago, creating <strong>independent, low-budget productions</strong> driven by a conviction that remains at the heart of my work today: <strong>ideas, emotion, and storytelling should always come before technology.</strong></p>
-          <p data-i18n-html="about.p3">After years of working with traditional filmmaking and audiovisual creation, generative artificial intelligence has opened a new chapter in that journey. It has given me new creative and production tools to bring to the screen stories, worlds, and images that once could exist only in my imagination.</p>
-          <p data-i18n-html="about.p4">My work is particularly focused on <strong>visual storytelling, atmosphere, and emotion</strong>. Through my films, I explore themes such as human behavior, loneliness, identity, social disconnection, memory, love, loss, transformation, and the contradictions of contemporary society.</p>
-          <p data-i18n-html="about.p5">Projects such as <strong>“… and spring”</strong>, one of my most personal and intimate films, reflect this approach by combining visual storytelling, dance, music, symbolism, and emotion to explore human relationships and the process of accepting change and loss.</p>
-          <p data-i18n-html="about.p6">I am interested in AI not as the source of creativity, but as a tool that can expand the possibilities of filmmaking while remaining in service of a distinctly human vision.</p>
-          <p data-i18n-html="about.p7">My short films have been <strong>selected, nominated, and awarded at international film festivals and AI film festivals</strong>, receiving Best AI Film awards, official selections, nominations, and finalist recognition in international competitions.</p>
-          <p data-i18n-html="about.p8">Beyond my work as a filmmaker, I am actively involved in the emerging AI filmmaking community as a <strong>Film Festival Jury Member, Dreamina Creative Partner, Kling AI Elite Creator, Shaike Certified Creator, and Founding Creator at Shoowai</strong>.</p>
-          <p data-i18n-html="about.p9">Alongside my filmmaking practice, I bring more than <strong>20 years of experience in education and teacher training</strong>. This dual perspective allows me not only to create with emerging technologies, but also to research, teach, and critically reflect on how they are transforming creativity, audiovisual language, and the filmmaking process itself.</p>
-          <p data-i18n-html="about.p10">For me, <strong>AI filmmaking is not about pressing a button and generating content.</strong></p>
-          <p data-i18n-html="about.p11">It is about imagining and writing.<br>Directing and making choices.<br>Experimenting and discovering.<br>Editing, sound, rhythm, and silence.<br>Failing, iterating, and starting again.</p>
-          <p data-i18n-html="about.p12">And, above all, <strong>having something to say.</strong></p>
-          <blockquote class="about-quote" data-i18n="about.quote">"GenAI tools expire quickly, but storytelling lasts forever"</blockquote>
-          <a class="watch-button" href="https://www.youtube.com/watch?v=bt_ru0pTED4" target="_blank" rel="noopener noreferrer">
-            <img src="assets/images/icons/youtube.png" alt="" aria-hidden="true">
-            <span>WATCH VIDEO PORTFOLIO</span>
-          </a>
-        </div>
-
-        <aside class="about-side" aria-label="About Raül Torres">
-          <figure class="about-profile">
-            <img src="assets/images/profile/raul-torres.png" alt="Raül Torres" loading="lazy">
-          </figure>
-
-          <div class="about-note">
-            <span data-i18n="about.noteLabel">Creative Focus</span>
-            <p data-i18n="about.note">Visual storytelling · Human emotion · Social reflection · Atmosphere · Experimental narrative · AI-assisted filmmaking</p>
+        <p data-i18n-html="about.p1">I am a filmmaker exploring the intersection of <strong>cinema, artificial intelligence, and human creativity</strong>.</p>
+        <p data-i18n-html="about.p2">My relationship with filmmaking began more than two decades ago, creating <strong>independent, low-budget productions</strong> driven by a conviction that remains at the heart of my work today: <strong>ideas, emotion, and storytelling should always come before technology.</strong></p>
+        <blockquote data-i18n="about.quote">"GenAI tools expire quickly, but storytelling lasts forever"</blockquote>
+        <details class="more">
+          <summary data-i18n="about.more">Read more about my work</summary>
+          <div>
+            <p data-i18n-html="about.p3">After years of working with traditional filmmaking and audiovisual creation, generative artificial intelligence has opened a new chapter in that journey. It has given me new creative and production tools to bring to the screen stories, worlds, and images that once could exist only in my imagination.</p>
+            <p data-i18n-html="about.p4">My work is particularly focused on <strong>visual storytelling, atmosphere, and emotion</strong>. Through my films, I explore themes such as human behavior, loneliness, identity, social disconnection, memory, love, loss, transformation, and the contradictions of contemporary society.</p>
+            <p data-i18n-html="about.p5">Projects such as <strong>“… and spring”</strong>, one of my most personal and intimate films, reflect this approach by combining visual storytelling, dance, music, symbolism, and emotion to explore human relationships and the process of accepting change and loss.</p>
+            <p data-i18n-html="about.p6">I am interested in AI not as the source of creativity, but as a tool that can expand the possibilities of filmmaking while remaining in service of a distinctly human vision.</p>
+            <p data-i18n-html="about.p7">My short films have been <strong>selected, nominated, and awarded at international film festivals and AI film festivals</strong>, receiving Best AI Film awards, official selections, nominations, and finalist recognition in international competitions.</p>
+            <p data-i18n-html="about.p8">Beyond my work as a filmmaker, I am actively involved in the emerging AI filmmaking community as a <strong>Film Festival Jury Member, Dreamina Creative Partner, Kling AI Elite Creator, Shaike Certified Creator, and Founding Creator at Shoowai</strong>.</p>
+            <p data-i18n-html="about.p9">Alongside my filmmaking practice, I bring more than <strong>20 years of experience in education and teacher training</strong>. This dual perspective allows me not only to create with emerging technologies, but also to research, teach, and critically reflect on how they are transforming creativity, audiovisual language, and the filmmaking process itself.</p>
+            <p data-i18n-html="about.p10">For me, <strong>AI filmmaking is not about pressing a button and generating content.</strong></p>
+            <p data-i18n-html="about.p11">It is about imagining and writing.<br>Directing and making choices.<br>Experimenting and discovering.<br>Editing, sound, rhythm, and silence.<br>Failing, iterating, and starting again.</p>
+            <p data-i18n-html="about.p12">And, above all, <strong>having something to say.</strong></p>
           </div>
-        </aside>
+        </details>
+        <p class="focus"><strong data-i18n="about.noteLabel">Creative Focus</strong> <span data-i18n="about.note">Visual storytelling · Human emotion · Social reflection · Atmosphere · Experimental narrative · AI-assisted filmmaking</span></p>
       </div>
     </section>
 
-    <!-- Jury member -->
-    <section class="recognition-section section-panel" id="jury-member" aria-labelledby="jury-member-title">
-      <div class="section-heading">
-        <p class="eyebrow" data-i18n="jury.eyebrow">Jury Member</p>
-        <h2 id="jury-member-title" data-i18n="jury.title">Jury Member - LAAIMPA Festival 2026</h2>
-      </div>
-
-      <div class="recognition-content">
-        <div class="recognition-copy">
-          <p data-i18n="jury.description">Served as an international jury member for the 2026 edition of the festival, contributing to the evaluation and selection of AI-generated films alongside industry professionals.</p>
-          <p class="recognition-note">
-            <a class="recognition-inline-link" href="assets/images/certificates/laaimpa-jury-raul-torres-2026.png" target="_blank" rel="noopener noreferrer" data-i18n="jury.certificate">Official certificate issued by the LAAIMPA Festival Organizing Committee (May 2026).</a>
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Episodic series -->
-    <section class="featured-project project-followup section-panel" id="works" aria-labelledby="one-take-title">
-      <div id="one-take" class="section-anchor" aria-hidden="true"></div>
-      <div class="project-layout">
-        <figure class="project-poster">
-          <img src="assets/images/posters/one-take.jpg" alt="ONE TAKE poster artwork" loading="lazy" style="aspect-ratio: 2 / 3;">
-        </figure>
-
-        <div class="project-content">
-          <h2 id="one-take-title" data-i18n="oneTake.title">ONE TAKE</h2>
-          <section class="project-meta" aria-labelledby="one-take-meta-title">
-            <h3 id="one-take-meta-title" data-i18n="meta.title">Film details</h3>
-            <dl class="film-meta">
-              <div>
-                <dt data-i18n="meta.filmType">Film type</dt>
-                <dd data-i18n="oneTake.meta.type">Narrative</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.duration">Duration</dt>
-                <dd data-i18n="oneTake.meta.duration">45s per episode</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.genre">Genre</dt>
-                <dd data-i18n="oneTake.meta.genre">Science Fiction / Drama</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.year">Year</dt>
-                <dd data-i18n="oneTake.meta.year">2026</dd>
-              </div>
-            </dl>
-          </section>
-
-          <a class="watch-button" href="https://raultorres-ia.github.io/apps/one_take/?lang=en" data-lang-link="https://raultorres-ia.github.io/apps/one_take/" target="_blank" rel="noopener noreferrer">
-            <span data-i18n="oneTake.webseriesLink">WEB SERIES LINK</span>
-          </a>
-
-          <div class="project-details">
-            <section class="project-tech" aria-labelledby="one-take-tech-title">
-              <h3 id="one-take-tech-title" data-i18n="oneTake.techTitle">Technologies used</h3>
-              <ul>
-                <li data-i18n="oneTake.tech1">Assisted by Claude</li>
-                <li data-i18n="oneTake.tech2">Character &amp; Environment Design by Seedream 5.5 and GPT Image</li>
-                <li data-i18n="oneTake.tech3">3D Blockout &amp; Previsualization by Blender</li>
-                <li data-i18n="oneTake.tech4">Camera operated with OnSetMobile, a tool created by Raül Torres</li>
-                <li data-i18n="oneTake.tech5">AI Video Generation Model by HappyWan</li>
-                <li data-i18n="oneTake.tech6">Editing, Color and Sound Mix by DaVinci Resolve Studio</li>
-              </ul>
-            </section>
+    <section class="band" id="credentials" aria-labelledby="credentials-title">
+      <span id="creative-partnerships"></span><span id="platform"></span>
+      <h2 id="credentials-title" data-i18n="credentials.title">Jury and partners</h2>
+      <div class="credentials">
+        <details id="jury-member">
+          <summary><span class="cred-name">LAAIMPA</span> <span class="cred-role" data-i18n="credentials.laaimpa">International jury member, 2026</span></summary>
+          <div class="cred-body">
+            <p data-i18n="jury.description">Served as an international jury member for the 2026 edition of the festival, contributing to the evaluation and selection of AI-generated films alongside industry professionals.</p>
+            <p><a class="text-link" href="assets/images/certificates/laaimpa-jury-raul-torres-2026.png" target="_blank" rel="noopener noreferrer" data-i18n="jury.certificate">Official certificate issued by the LAAIMPA Festival Organizing Committee (May 2026).</a></p>
           </div>
-        </div>
+        </details>
+        <details>
+          <summary><span class="cred-name">Dreamina</span> <span class="cred-role" data-i18n="credentials.dreamina">Creative Partner Program (CPP)</span></summary>
+          <div class="cred-body">
+            <p><span data-i18n="partnerships.p1Start">Selected as an official</span> <a class="text-link" href="assets/images/partnerships/dreamina-creative-partner.png" target="_blank" rel="noopener noreferrer" data-i18n="partnerships.linkText">Dreamina Creative Partner</a> <span data-i18n="partnerships.p1Rest">in recognition of my creative portfolio and work in AI filmmaking. This partnership provides access to advanced tools, early releases and new opportunities for creative collaboration.</span></p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="cred-name">Kling AI</span> <span class="cred-role" data-i18n="credentials.kling">Elite Creators Program</span></summary>
+          <div class="cred-body">
+            <p><span data-i18n="partnerships.klingP1Start">Selected by</span> <a class="text-link" href="assets/images/partnerships/kling-elite-creators-program.jpeg" target="_blank" rel="noopener noreferrer" data-i18n="partnerships.klingBrand">Kling AI</a> <span data-i18n="partnerships.klingP1Rest">in recognition of my creative work in AI filmmaking. As an Elite Creator, I have access to exclusive creator benefits, early access to new features, direct communication with the Kling team, and opportunities to collaborate within a global community of creators.</span></p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="cred-name">Shoowai</span> <span class="cred-role" data-i18n="credentials.shoowai">Founding Creator</span></summary>
+          <div class="cred-body">
+            <p data-i18n="platform.p1">I have been invited to join Shoowai as a Founding Creator, an international platform dedicated to creators and filmmakers working with artificial intelligence.</p>
+            <p data-i18n="platform.p2">Shoowai is designed as a curated and professional space where creators can showcase their projects, connect with other professionals, offer creative services, and share digital assets within a community focused on quality, innovation, and the new possibilities of AI filmmaking.</p>
+            <p><a class="text-link" href="https://shoowai.com/" target="_blank" rel="noopener noreferrer" data-i18n="platform.cta">Visit Shoowai</a></p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="cred-name">Shaike</span> <span class="cred-role" data-i18n="credentials.shaike">Certified Creator</span></summary>
+          <div class="cred-body">
+            <p><span data-i18n="platform.shaikeP1Start">I have been officially recognized as a </span><a class="text-link" href="assets/images/partnerships/shaike-certified-creator.png" target="_blank" rel="noopener noreferrer" data-i18n="platform.shaikeP1Link">Shaike Certified Creator</a><span data-i18n="platform.shaikeP1End">, joining a curated community of AI filmmakers, visual artists, and creative storytellers whose work has been selected for its quality, originality, and innovation in AI-generated content.</span></p>
+            <p data-i18n="platform.shaikeP2">Shaike is a platform dedicated to showcasing outstanding AI films and visual storytelling projects, connecting creators with a global audience interested in the future of artificial intelligence and creative expression.</p>
+            <p data-i18n="platform.shaikeP3">Through this recognition, I share my work alongside other creators exploring the boundaries of generative filmmaking, AI-assisted storytelling, digital art, and emerging creative technologies.</p>
+            <p><a class="text-link" href="https://shaike.ai/shaiker/raul-torres/" target="_blank" rel="noopener noreferrer" data-i18n="platform.shaikeCta">Visit Shaike</a></p>
+          </div>
+        </details>
       </div>
     </section>
 
-    <!-- Short film -->
-    <section class="featured-project project-followup section-panel" aria-labelledby="buzz-title">
-      <div id="buzz" class="section-anchor" aria-hidden="true"></div>
-      <div class="section-heading">
-        <p class="eyebrow" data-i18n="works.eyebrow">WORKS</p>
-      </div>
-      <div class="project-layout">
-        <figure class="project-poster">
-          <img src="assets/images/posters/buzz.png" alt="BUZZ – short film poster" loading="lazy" style="aspect-ratio: 2 / 3;">
-        </figure>
-
-        <div class="project-content">
-          <h2 id="buzz-title" data-i18n="buzz.title">BUZZ</h2>
-          <div class="project-description">
-            <p data-i18n="buzz.description1">A mother and her eight-year-old son cross the desert on foot and take shelter in an abandoned factory. A war-horror short with a single whispered line, shot entirely in virtual reality.</p>
-          </div>
-
-          <a class="watch-button" href="https://www.youtube.com/watch?v=j2XJSyWlVZ8" target="_blank" rel="noopener noreferrer">
-            <img src="assets/images/icons/youtube.png" alt="" aria-hidden="true">
-            <span data-i18n="buzz.watch">WATCH VIDEO</span>
-          </a>
-
-          <section class="project-meta" aria-labelledby="buzz-meta-title">
-            <h3 id="buzz-meta-title" data-i18n="meta.title">Film details</h3>
-            <dl class="film-meta">
-              <div>
-                <dt data-i18n="meta.filmType">Film type</dt>
-                <dd data-i18n="buzz.meta.type">Virtual Production</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.duration">Duration</dt>
-                <dd data-i18n="buzz.meta.duration">3m 34s</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.genre">Genre</dt>
-                <dd data-i18n="buzz.meta.genre">War Horror</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.year">Year</dt>
-                <dd data-i18n="buzz.meta.year">2026</dd>
-              </div>
-            </dl>
-          </section>
-
-          <a class="watch-button" href="https://raultorres-ia.github.io/apps/buzz_making_off/" target="_blank" rel="noopener noreferrer">
-            <span>MAKING OF BUZZ</span>
-          </a>
-
-          <div class="project-details">
-            <section class="project-tech" aria-labelledby="buzz-tech-title">
-              <h3 id="buzz-tech-title" data-i18n="buzz.techTitle">Technologies used</h3>
-              <ul>
-                <li data-i18n="buzz.tech1">Virtual Production by Blender, Meta Quest 3 &amp; OnSetVR</li>
-                <li data-i18n="buzz.tech2">AI Video Generation Model by Seedance 2.5</li>
-                <li data-i18n="buzz.tech3">Character &amp; Environment Design by GPT 2.6, Seedream 5.5, Nano Banana 2.1 &amp; Ideogram 4.5</li>
-                <li data-i18n="buzz.tech4">AI Generation Platform: Magnific</li>
-                <li data-i18n="buzz.tech5">Sound by ElevenLabs</li>
-                <li data-i18n="buzz.tech6">Editing &amp; Color by DaVinci Resolve</li>
-                <li data-i18n="buzz.tech7">AI Production Assistant: Claude by Anthropic</li>
-              </ul>
-            </section>
-
-            <section class="project-credits" aria-labelledby="buzz-credits-title">
-              <h3 id="buzz-credits-title" data-i18n="buzz.creditsTitle">Credits</h3>
-              <ul>
-                <li data-i18n="buzz.credit1">A film by Raül Torres</li>
-              </ul>
-            </section>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Episodic series -->
-    <section class="featured-project project-followup section-panel" aria-labelledby="never-sleep-again-title">
-      <div id="never-sleep-again" class="section-anchor" aria-hidden="true"></div>
-      <div class="project-layout">
-        <figure class="project-poster">
-          <img src="assets/images/posters/never-sleep-again.png" alt="NEVER SLEEP AGAIN poster artwork" loading="lazy" style="aspect-ratio: 2 / 3;">
-        </figure>
-
-        <div class="project-content">
-          <h2 id="never-sleep-again-title" data-i18n="neverSleepAgain.title">NEVER SLEEP AGAIN</h2>
-          <section class="project-meta" aria-labelledby="never-sleep-again-meta-title">
-            <h3 id="never-sleep-again-meta-title" data-i18n="meta.title">Film details</h3>
-            <dl class="film-meta">
-              <div>
-                <dt data-i18n="meta.filmType">Film type</dt>
-                <dd data-i18n="neverSleepAgain.meta.type">Narrative</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.duration">Duration</dt>
-                <dd data-i18n="neverSleepAgain.meta.duration">30s per episode</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.genre">Genre</dt>
-                <dd data-i18n="neverSleepAgain.meta.genre">Horror / Psychological Thriller</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.year">Year</dt>
-                <dd data-i18n="neverSleepAgain.meta.year">2026</dd>
-              </div>
-            </dl>
-          </section>
-
-          <a class="watch-button" href="https://raultorres-ia.github.io/apps/never_sleep_again/" target="_blank" rel="noopener noreferrer">
-            <span data-i18n="neverSleepAgain.webseriesLink">WEB SERIES LINK</span>
-          </a>
-
-          <div class="project-details">
-            <section class="project-tech" aria-labelledby="never-sleep-again-tech-title">
-              <h3 id="never-sleep-again-tech-title" data-i18n="neverSleepAgain.techTitle">Technologies used</h3>
-              <ul>
-                <li data-i18n="neverSleepAgain.tech1">Assisted by Claude Opus 5.5</li>
-                <li data-i18n="neverSleepAgain.tech2">Character &amp; Environment Design by Midjourney 8.2</li>
-                <li data-i18n="neverSleepAgain.tech3">Character &amp; Environment Consistency by GPT Image 2.5</li>
-                <li data-i18n="neverSleepAgain.tech4">3D Blockouts &amp; Previsualization by Blender</li>
-                <li data-i18n="neverSleepAgain.tech5">AI Video Generation Model by Seedance 2.5</li>
-                <li data-i18n="neverSleepAgain.tech6">Music and Sound by ElevenLabs</li>
-                <li data-i18n="neverSleepAgain.tech7">Editing by DaVinci Resolve Studio</li>
-              </ul>
-            </section>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Short film -->
-    <section class="featured-project project-followup section-panel" aria-labelledby="and-spring-title">
-      <div id="and-spring" class="section-anchor" aria-hidden="true"></div>
-      <div class="project-layout">
-        <figure class="project-poster">
-          <img src="assets/images/posters/and-spring.png" alt="... AND SPRING poster artwork" loading="lazy">
-        </figure>
-
-        <div class="project-content">
-          <h2 id="and-spring-title" data-i18n="andSpring.title">... AND SPRING</h2>
-          <div class="project-description">
-            <p data-i18n="andSpring.description1">Through the body, dance, and the changing seasons, a woman journeys through an emotional landscape in constant transformation. Each season leaves a mark, each movement, a memory. And after winter, spring always returns.</p>
-          </div>
-
-          <a class="watch-button" href="https://www.youtube.com/watch?v=kBcQiK74A_Q" target="_blank" rel="noopener noreferrer">
-            <img src="assets/images/icons/youtube.png" alt="" aria-hidden="true">
-            <span data-i18n="andSpring.watch">WATCH VIDEO</span>
-          </a>
-
-          <section class="project-meta" aria-labelledby="and-spring-meta-title">
-            <h3 id="and-spring-meta-title" data-i18n="meta.title">Film details</h3>
-            <dl class="film-meta">
-              <div>
-                <dt data-i18n="meta.filmType">Film type</dt>
-                <dd data-i18n="andSpring.meta.type">Narrative</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.duration">Duration</dt>
-                <dd data-i18n="andSpring.meta.duration">8m 8s</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.genre">Genre</dt>
-                <dd data-i18n="andSpring.meta.genre">Dance Drama / Experimental</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.year">Year</dt>
-                <dd data-i18n="andSpring.meta.year">2026</dd>
-              </div>
-            </dl>
-          </section>
-
-          <div class="project-details">
-            <section class="project-awards" aria-labelledby="and-spring-awards-title">
-              <h3 id="and-spring-awards-title" data-i18n="andSpring.awardsTitle">AWARDS</h3>
-              <ul>
-                <li><span data-i18n="andSpring.award1">Clown International Film Festival 2026 - Paris - </span><a class="award-certificate-link" href="assets/images/certificates/and-spring-clown-winner.webp" target="_blank" rel="noopener noreferrer" data-i18n="andSpring.certificate">Certificate</a></li>
-                <li data-i18n="andSpring.award2">Los Angeles Film and Documentary Awards 2026</li>
-                <li data-i18n="andSpring.award3">Hollywood Stage Script Film Competition 2026</li>
-              </ul>
-            </section>
-
-            <section class="project-honorable-mention" aria-labelledby="and-spring-honorable-mention-title">
-              <h3 id="and-spring-honorable-mention-title" data-i18n="andSpring.honorableMentionTitle">HONORABLE MENTION</h3>
-              <ul>
-                <li data-i18n="andSpring.honorableMention1">Athens International Monthly Art Film Festival 2026</li>
-                <li data-i18n="andSpring.honorableMention2">Los Angeles Short Film Awards 2026</li>
-                <li data-i18n="andSpring.honorableMention3">Tokyo Film and Screenplay Awards 2026</li>
-              </ul>
-            </section>
-
-            <section class="project-nominee" aria-labelledby="and-spring-nominee-title">
-              <h3 id="and-spring-nominee-title" data-i18n="andSpring.nomineeTitle">NOMINEE</h3>
-              <ul>
-                <li><span data-i18n="andSpring.nominee1">LAAIMPA 2026 - Los Angeles - </span><a class="award-certificate-link" href="assets/images/certificates/and-spring-laaimpa-nomination.webp" target="_blank" rel="noopener noreferrer" data-i18n="andSpring.certificate">Certificate</a></li>
-                <li data-i18n="andSpring.nominee2">The North Film Festival Madrid 2027 - Spain</li>
-              </ul>
-            </section>
-
-            <section class="project-finalist" aria-labelledby="and-spring-finalist-title">
-              <h3 id="and-spring-finalist-title" data-i18n="andSpring.finalistTitle">FINALIST</h3>
-              <ul>
-                <li><span data-i18n="andSpring.finalist1">Elegant International Film Festival 2026 - India - </span><a class="award-certificate-link" href="assets/images/certificates/and-spring-elegantiff.png" target="_blank" rel="noopener noreferrer" data-i18n="andSpring.certificate">Certificate</a></li>
-                <li><span data-i18n="andSpring.finalist2">Zeal International Film Festival 2026 - Paris - </span><a class="award-certificate-link" href="assets/images/certificates/and-spring-zeal-finalist.webp" target="_blank" rel="noopener noreferrer" data-i18n="andSpring.certificate">Certificate</a></li>
-                <li data-i18n="andSpring.finalist3">Spring Time International Film Festival 2026 - India</li>
-              </ul>
-            </section>
-
-            <section class="project-official-selection" aria-labelledby="and-spring-official-selection-title">
-              <h3 id="and-spring-official-selection-title" data-i18n="andSpring.officialSelectionTitle">OFFICIAL SELECTION</h3>
-              <ul>
-                <li data-i18n="andSpring.officialSelection1">Humro Cinema Film Fest 2026 - Nepal</li>
-              </ul>
-            </section>
-
-            <section class="project-tech" aria-labelledby="and-spring-tech-title">
-              <h3 id="and-spring-tech-title" data-i18n="andSpring.techTitle">Technologies used</h3>
-              <ul>
-                <li data-i18n="andSpring.tech1">Assisted by ChatGPT 5.6 Sol</li>
-                <li data-i18n="andSpring.tech2">Character &amp; Environment Design by Midjourney 8.2</li>
-                <li data-i18n="andSpring.tech3">Character &amp; Environment Consistency by GPT Image 2.5</li>
-                <li data-i18n="andSpring.tech4">AI Video Generation Model by Seedance 2.5</li>
-                <li data-i18n="andSpring.tech5">Music by Suno</li>
-                <li data-i18n="andSpring.tech6">Editing by DaVinci Resolve Studio</li>
-              </ul>
-            </section>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Short film -->
-    <section class="featured-project project-followup section-panel" aria-labelledby="friday-title">
-      <div id="friday" class="section-anchor" aria-hidden="true"></div>
-      <div class="project-layout">
-        <figure class="project-poster">
-          <img src="assets/images/posters/friday.png" alt="FRIDAY poster artwork" loading="lazy">
-        </figure>
-
-        <div class="project-content">
-          <h2 id="friday-title" data-i18n="friday.title">FRIDAY</h2>
-          <div class="project-description">
-            <p data-i18n="friday.description1">On an ordinary Friday, a teenager leaves home following an old routine. But something has changed. The streets are still there, the places feel familiar… and yet, things are not the way they used to be.</p>
-          </div>
-
-          <a class="watch-button" href="https://www.youtube.com/watch?v=5u2l9l6oOAk" target="_blank" rel="noopener noreferrer">
-            <img src="assets/images/icons/youtube.png" alt="" aria-hidden="true">
-            <span data-i18n="friday.watch">WATCH VIDEO</span>
-          </a>
-
-          <section class="project-meta" aria-labelledby="friday-meta-title">
-            <h3 id="friday-meta-title" data-i18n="meta.title">Film details</h3>
-            <dl class="film-meta">
-              <div>
-                <dt data-i18n="meta.filmType">Film type</dt>
-                <dd data-i18n="friday.meta.type">Animation</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.duration">Duration</dt>
-                <dd data-i18n="friday.meta.duration">2m 12s</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.genre">Genre</dt>
-                <dd data-i18n="friday.meta.genre">Nostalgic Drama</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.year">Year</dt>
-                <dd data-i18n="friday.meta.year">2026</dd>
-              </div>
-            </dl>
-          </section>
-
-          <div class="project-details">
-            <section class="project-official-selection" aria-labelledby="friday-official-selection-title">
-              <h3 id="friday-official-selection-title" data-i18n="friday.officialSelectionTitle">OFFICIAL SELECTION</h3>
-              <ul>
-                <li><span data-i18n="friday.officialSelection1Prefix">LAAIMPA Los Angeles AI Motion Pictures Awards September 2026 - </span><a class="award-certificate-link" href="assets/images/certificates/friday-laaimpa-nomination.png" target="_blank" rel="noopener noreferrer" data-i18n="friday.officialSelection1Certificate">Certificate</a></li>
-              </ul>
-            </section>
-
-            <section class="project-tech" aria-labelledby="friday-tech-title">
-              <h3 id="friday-tech-title" data-i18n="friday.techTitle">Technologies used</h3>
-              <ul>
-                <li data-i18n="friday.tech1">Assisted by ChatGPT 5.5</li>
-                <li data-i18n="friday.tech2">Character &amp; Environment Design by Midjourney 8.1</li>
-                <li data-i18n="friday.tech3">Character &amp; Environment Consistency by GPT Image 2.0</li>
-                <li data-i18n="friday.tech4">AI Video Generation Model by Seedance 2.0</li>
-                <li data-i18n="friday.tech5">Music by Suno</li>
-                <li data-i18n="friday.tech6">Editing by DaVinci Resolve</li>
-                <li data-i18n="friday.tech7">Post-Production &amp; Visual Effects by Adobe Photoshop &amp; After Effects</li>
-              </ul>
-            </section>
-
-            <section class="project-credits" aria-labelledby="friday-credits-title">
-              <h3 id="friday-credits-title" data-i18n="friday.creditsTitle">Credits</h3>
-              <ul>
-                <li data-i18n="friday.credit1">Concept, script, &amp; direction: Raül Torres</li>
-                <li data-i18n="friday.credit2">Character &amp; Environment: Jordi Serra</li>
-              </ul>
-            </section>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Short film -->
-    <section class="featured-project project-followup section-panel" aria-labelledby="unfurnished-title">
-      <div id="unfurnished" class="section-anchor" aria-hidden="true"></div>
-      <div class="project-layout">
-        <figure class="project-poster">
-          <img src="assets/images/posters/unfurnished.png" alt="UNFURNISHED poster artwork" loading="lazy">
-        </figure>
-
-        <div class="project-content">
-          <h2 id="unfurnished-title" data-i18n="unfurnished.title">UNFURNISHED</h2>
-          <div class="project-description">
-            <p data-i18n="unfurnished.description1">A couple buys an unfurnished apartment to begin a new chapter of their lives together. As the empty space gradually fills with furniture, memories, and everyday objects, the home evolves alongside the life they build within its walls.</p>
-          </div>
-
-          <a class="watch-button" href="https://www.youtube.com/watch?v=N4PK0ySBxew" target="_blank" rel="noopener noreferrer">
-            <img src="assets/images/icons/youtube.png" alt="" aria-hidden="true">
-            <span data-i18n="unfurnished.watch">WATCH VIDEO</span>
-          </a>
-
-          <section class="project-meta" aria-labelledby="unfurnished-meta-title">
-            <h3 id="unfurnished-meta-title" data-i18n="meta.title">Film details</h3>
-            <dl class="film-meta">
-              <div>
-                <dt data-i18n="meta.filmType">Film type</dt>
-                <dd data-i18n="unfurnished.meta.type">Narrative</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.duration">Duration</dt>
-                <dd data-i18n="unfurnished.meta.duration">1m 30s</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.genre">Genre</dt>
-                <dd data-i18n="unfurnished.meta.genre">Romantic Drama</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.year">Year</dt>
-                <dd data-i18n="unfurnished.meta.year">2026</dd>
-              </div>
-            </dl>
-          </section>
-
-          <div class="project-details">
-            <section class="project-semi-finalist" aria-labelledby="unfurnished-semi-finalist-title">
-              <h3 id="unfurnished-semi-finalist-title" data-i18n="unfurnished.semiFinalistTitle">SEMI-FINALIST</h3>
-              <ul>
-                <li><span data-i18n="unfurnished.semiFinalist1Text">Zeal International Film Festival 2026 - Paris - </span><a class="award-certificate-link" href="assets/images/certificates/unfurnished-zeal.png" target="_blank" rel="noopener noreferrer" data-i18n="unfurnished.semiFinalist1Certificate">Certificate</a></li>
-              </ul>
-            </section>
-
-            <section class="project-tech" aria-labelledby="unfurnished-tech-title">
-              <h3 id="unfurnished-tech-title" data-i18n="unfurnished.techTitle">Technologies used</h3>
-              <ul>
-                <li data-i18n="unfurnished.tech1">Assisted by ChatGPT 5.5</li>
-                <li data-i18n="unfurnished.tech2">Character &amp; Environment Consistency by GPT Image 2.0</li>
-                <li data-i18n="unfurnished.tech3">AI Video Generation Model by Seedance 2.0 (Dreamina AI)</li>
-                <li data-i18n="unfurnished.tech4">Editing by DaVinci Resolve</li>
-              </ul>
-            </section>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Short film -->
-    <section class="featured-project project-followup section-panel" aria-labelledby="strange-title">
-      <div id="strange" class="section-anchor" aria-hidden="true"></div>
-      <div class="project-layout">
-        <figure class="project-poster">
-          <img src="assets/images/posters/strange.png" alt="STRANGE poster artwork" loading="lazy">
-        </figure>
-
-        <div class="project-content">
-          <h2 id="strange-title" data-i18n="strange.title">STRANGE</h2>
-          <div class="project-description">
-            <p data-i18n="strange.description1">In an abandoned factory, an unknown presence flees relentlessly to avoid capture. A relentless pursuit where fear and uncertainty shadow every step.</p>
-          </div>
-
-          <a class="watch-button" href="https://www.youtube.com/watch?v=h93LGf_k9lo" target="_blank" rel="noopener noreferrer">
-            <img src="assets/images/icons/youtube.png" alt="" aria-hidden="true">
-            <span data-i18n="strange.watch">WATCH VIDEO</span>
-          </a>
-
-          <section class="project-meta" aria-labelledby="strange-meta-title">
-            <h3 id="strange-meta-title" data-i18n="meta.title">Film details</h3>
-            <dl class="film-meta">
-              <div>
-                <dt data-i18n="meta.filmType">Film type</dt>
-                <dd data-i18n="strange.meta.type">Narrative</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.duration">Duration</dt>
-                <dd data-i18n="strange.meta.duration">1m 30s</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.genre">Genre</dt>
-                <dd data-i18n="strange.meta.genre">Thriller</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.subGenre">Sub-Genre</dt>
-                <dd data-i18n="strange.meta.subGenre">Suspense</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.year">Year</dt>
-                <dd data-i18n="strange.meta.year">2026</dd>
-              </div>
-            </dl>
-          </section>
-
-          <div class="project-details">
-            <section class="project-tech" aria-labelledby="strange-tech-title">
-              <h3 id="strange-tech-title" data-i18n="strange.techTitle">Technologies used</h3>
-              <ul>
-                <li data-i18n="strange.tech1">Assisted by ChatGPT 5.5</li>
-                <li data-i18n="strange.tech2">Character &amp; Environment Design by Midjourney 8.1</li>
-                <li data-i18n="strange.tech3">Character &amp; Environment Consistency by GPT Image 2.0</li>
-                <li data-i18n="strange.tech4">AI Video Generation Model by Seedance 2.0</li>
-                <li data-i18n="strange.tech5">Music by Suno AI</li>
-                <li data-i18n="strange.tech6">Editing by DaVinci Resolve</li>
-              </ul>
-            </section>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Short film -->
-    <section class="featured-project project-followup section-panel" aria-labelledby="reviver-title">
-      <div id="reviver" class="section-anchor" aria-hidden="true"></div>
-      <div class="project-layout">
-        <figure class="project-poster">
-          <img src="assets/images/posters/reviver.png" alt="REVIVER poster artwork" loading="lazy">
-        </figure>
-
-        <div class="project-content">
-          <h2 id="reviver-title" data-i18n="reviver.title">REVIVER</h2>
-          <div class="project-description">
-            <p data-i18n="reviver.description1">REVIVEЯ is a reflection on the fragility of human decisions, the weight of fate, and the profound impact of those fleeting moments that can change a life forever.</p>
-            <p data-i18n="reviver.description2">An intimate story about hope, second chances, and the thin line between an ordinary moment and an irreversible turning point.</p>
-          </div>
-
-          <a class="watch-button" href="https://www.youtube.com/watch?v=aNw_Zog0wLg" target="_blank" rel="noopener noreferrer">
-            <img src="assets/images/icons/youtube.png" alt="" aria-hidden="true">
-            <span data-i18n="reviver.watch">WATCH VIDEO</span>
-          </a>
-
-          <section class="project-meta" aria-labelledby="reviver-meta-title">
-            <h3 id="reviver-meta-title" data-i18n="meta.title">Film details</h3>
-            <dl class="film-meta">
-              <div>
-                <dt data-i18n="meta.filmType">Film type</dt>
-                <dd data-i18n="reviver.meta.type">Narrative</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.duration">Duration</dt>
-                <dd data-i18n="reviver.meta.duration">1m</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.genre">Genre</dt>
-                <dd data-i18n="reviver.meta.genre">Drama</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.subGenre">Sub-Genre</dt>
-                <dd data-i18n="reviver.meta.subGenre">Existential Drama</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.year">Year</dt>
-                <dd data-i18n="reviver.meta.year">2026</dd>
-              </div>
-            </dl>
-          </section>
-
-          <div class="project-details">
-            <section class="project-tech" aria-labelledby="reviver-tech-title">
-              <h3 id="reviver-tech-title" data-i18n="reviver.techTitle">Technologies used</h3>
-              <ul>
-                <li data-i18n="reviver.tech1">Assisted by ChatGPT 5.5</li>
-                <li data-i18n="reviver.tech2">Character & Environment Design by Midjourney 8.1</li>
-                <li data-i18n="reviver.tech3">Character & Environment Consistency by GPT Image 2.0</li>
-                <li data-i18n="reviver.tech4">AI Video Generation Model by Seedance 2.0</li>
-                <li data-i18n="reviver.tech5">Music by Suno AI</li>
-                <li data-i18n="reviver.tech6">Editing by Filmora 14</li>
-              </ul>
-            </section>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Short film -->
-    <section class="featured-project project-followup section-panel" aria-labelledby="elevator-title">
-      <div id="elevator" class="section-anchor" aria-hidden="true"></div>
-      <div class="project-layout">
-        <figure class="project-poster">
-          <img src="assets/images/posters/elevator.png" alt="ELEVATOR poster artwork" loading="lazy">
-        </figure>
-
-        <div class="project-content">
-          <h2 id="elevator-title" data-i18n="elevator.title">ELEVATOR</h2>
-          <div class="project-description">
-            <p data-i18n="elevator.description1">A man enters an old elevator on a rainy night.</p>
-            <p data-i18n="elevator.description2">As it descends, an unsettling sense of strangeness begins to take hold of him.</p>
-            <p data-i18n="elevator.description3">Through silence, lingering glances, and an increasingly oppressive atmosphere, the journey leads him toward a place where nothing is quite as familiar as it seems.</p>
-          </div>
-
-          <a class="watch-button" href="https://www.youtube.com/watch?v=49yBnh4Xd8M" target="_blank" rel="noopener noreferrer">
-            <img src="assets/images/icons/youtube.png" alt="" aria-hidden="true">
-            <span data-i18n="elevator.watch">WATCH VIDEO</span>
-          </a>
-
-          <section class="project-meta" aria-labelledby="elevator-meta-title">
-            <h3 id="elevator-meta-title" data-i18n="meta.title">Film details</h3>
-            <dl class="film-meta">
-              <div>
-                <dt data-i18n="meta.filmType">Film type</dt>
-                <dd data-i18n="elevator.meta.type">Narrative</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.duration">Duration</dt>
-                <dd data-i18n="elevator.meta.duration">4m</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.genre">Genre</dt>
-                <dd data-i18n="elevator.meta.genre">Horror</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.subGenre">Sub-Genre</dt>
-                <dd data-i18n="elevator.meta.subGenre">Psychological Horror</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.year">Year</dt>
-                <dd data-i18n="elevator.meta.year">2026</dd>
-              </div>
-            </dl>
-          </section>
-
-          <div class="project-details elevator-details">
-            <section class="project-nominee" aria-labelledby="elevator-nominee-title">
-              <h3 id="elevator-nominee-title" data-i18n="elevator.nomineeTitle">Nomination</h3>
-              <ul>
-                <li>
-                  <a class="award-certificate-link" href="assets/images/certificates/elevator-laaimpa-nomination.png" target="_blank" rel="noopener noreferrer" data-i18n="elevator.nominee1Link">Best Horror</a><span data-i18n="elevator.nominee1Rest">: LAAIMPA JUNE 2026 - Los Angeles</span>
-                </li>
-              </ul>
-            </section>
-
-            <section class="project-finalist" aria-labelledby="elevator-finalist-title">
-              <h3 id="elevator-finalist-title" data-i18n="elevator.finalistTitle">Finalist</h3>
-              <ul>
-                <li data-i18n="elevator.finalist1">SEOUL INTERNATIONAL AI Film Festival 2026</li>
-                <li data-i18n="elevator.finalist2">Finalist AI London Film Festival 2026</li>
-                <li>
-                  <span data-i18n="elevator.finalist3Text">Zeal International Film Festival 2026 - Paris - </span><a class="award-certificate-link" href="assets/images/certificates/elevator-zeal.png" target="_blank" rel="noopener noreferrer" data-i18n="elevator.finalist3Certificate">Certificate</a>
-                </li>
-                <li>
-                  <span data-i18n="elevator.finalist4Text">FilmNest International Film Festival - 2026 - </span><a class="award-certificate-link" href="assets/images/certificates/elevator-filmnest.png" target="_blank" rel="noopener noreferrer" data-i18n="elevator.finalist4Certificate">Certificate</a>
-                </li>
-                <li data-i18n="elevator.finalist5">Future Frames: Corfu International AI &amp; Film Fest 2026</li>
-                <li data-i18n="elevator.finalist6">Filmovia International Film Festival 2026 - India</li>
-                <li><span data-i18n="elevator.finalist7Text">Script Symphony Award 2026 - India - </span><a class="award-certificate-link" href="assets/images/certificates/elevator-script-symphony.png" target="_blank" rel="noopener noreferrer" data-i18n="elevator.finalist7Certificate">Certificate</a></li>
-              </ul>
-            </section>
-
-            <section class="project-tech" aria-labelledby="elevator-tech-title">
-              <h3 id="elevator-tech-title" data-i18n="elevator.techTitle">Technologies used</h3>
-              <ul>
-                <li data-i18n="elevator.tech1">Assisted by ChatGPT 5.5</li>
-                <li data-i18n="elevator.tech2">Character and Environment Design by Midjourney 8.1</li>
-                <li data-i18n="elevator.tech3">Character and Environment Consistency by GPT Image 2.0</li>
-                <li data-i18n="elevator.tech4">AI Video Generation Model by Seedance 2.0</li>
-                <li data-i18n="elevator.tech5">Music by Suno AI</li>
-                <li data-i18n="elevator.tech6">Editing by Filmora 14</li>
-              </ul>
-            </section>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Featured short film -->
-    <section class="featured-project project-followup section-panel" aria-labelledby="power-title">
-      <div id="power-off" class="section-anchor" aria-hidden="true"></div>
-      <div class="project-layout">
-        <figure class="project-poster">
-          <img src="assets/images/posters/power-off.png" alt="POWER OFF poster artwork" loading="lazy">
-        </figure>
-
-        <div class="project-content">
-          <h2 id="power-title" data-i18n="project.title">POWER OFF</h2>
-          <div class="project-description">
-            <p data-i18n="project.description1">On one side, a mother and daughter survive war. On the other, they live in peace, unaware. Same moments. Two realities in sync… until everything breaks.</p>
-          </div>
-
-          <a class="watch-button" href="https://www.youtube.com/watch?v=49HFP6wnp_g" target="_blank" rel="noopener noreferrer">
-            <img src="assets/images/icons/youtube.png" alt="" aria-hidden="true">
-            <span data-i18n="project.watch">WATCH VIDEO</span>
-          </a>
-
-          <section class="project-meta" aria-labelledby="power-meta-title">
-            <h3 id="power-meta-title" data-i18n="meta.title">Film details</h3>
-            <dl class="film-meta">
-              <div>
-                <dt data-i18n="meta.filmType">Film type</dt>
-                <dd data-i18n="project.meta.type">Narrative</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.duration">Duration</dt>
-                <dd data-i18n="project.meta.duration">2m</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.genre">Genre</dt>
-                <dd data-i18n="project.meta.genre">Drama</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.subGenre">Sub-Genre</dt>
-                <dd data-i18n="project.meta.subGenre">Social Impact</dd>
-              </div>
-              <div>
-                <dt data-i18n="meta.year">Year</dt>
-                <dd data-i18n="project.meta.year">2026</dd>
-              </div>
-            </dl>
-          </section>
-
-          <div class="project-details">
-            <section class="project-awards" aria-labelledby="awards-title">
-              <h3 id="awards-title" data-i18n="project.awardsTitle">Awards</h3>
-              <ul>
-                <li>
-                  <span data-i18n="project.award1Text">LAAIMPA WINNERS APRIL 2026 - Los Angeles - </span><a class="award-certificate-link" href="assets/images/certificates/power-off-laaimpa.png" target="_blank" rel="noopener noreferrer" data-i18n="project.award1Certificate">Certificate</a>
-                  <a class="award-interview-link" href="https://www.youtube.com/watch?v=Uq1HAfBT58s" target="_blank" rel="noopener noreferrer" data-i18n="project.awardInterview">Watch the POWER OFF interview</a>
-                </li>
-                <li>
-                  <span data-i18n="project.award2Text">Zeal International Film Festival 2026 - Paris - </span><a class="award-certificate-link" href="assets/images/certificates/power-off-zeal.png" target="_blank" rel="noopener noreferrer" data-i18n="project.award2Certificate">Certificate</a>
-                </li>
-                <li>
-                  <span data-i18n="project.award3Text">Hollywood Hype International Film Festival - </span><a class="award-certificate-link" href="assets/images/certificates/power-off-hollywood-hype.png" target="_blank" rel="noopener noreferrer" data-i18n="project.award3Certificate">Certificate</a>
-                </li>
-                <li>
-                  <span data-i18n="project.award4Text">FilmNest International Film Festival - 2026 - India - </span><a class="award-certificate-link" href="assets/images/certificates/power-off-filmnest.png" target="_blank" rel="noopener noreferrer" data-i18n="project.award4Certificate">Certificate</a>
-                </li>
-                <li><span data-i18n="project.award5Text">Script Symphony Award 2026 - India - </span><a class="award-certificate-link" href="assets/images/certificates/power-off-script-symphony.png" target="_blank" rel="noopener noreferrer" data-i18n="project.award5Certificate">Certificate</a></li>
-                <li><span data-i18n="project.award6">Berlin Short Film Awards 2026</span> - <a class="award-certificate-link" href="assets/images/certificates/power_off_berlin.png" target="_blank" rel="noopener noreferrer" data-i18n="project.award6Certificate">Certificate</a></li>
-              </ul>
-            </section>
-
-            <section class="project-nomination" aria-labelledby="nomination-title">
-              <h3 id="nomination-title" data-i18n="project.nominationTitle">NOMINATION</h3>
-              <ul>
-                <li><span data-i18n="project.nomination1">BAIFF - Burano Artificial Intelligence Film Festival</span> - <a class="award-certificate-link" href="assets/images/certificates/power-off-baiff.png" target="_blank" rel="noopener noreferrer" data-i18n="project.nomination1Certificate">Certificate</a></li>
-                <li><span data-i18n="project.nomination2">38th Girona Film Festival 2026</span> - <a class="award-certificate-link" href="assets/images/certificates/power-off-girona.png" target="_blank" rel="noopener noreferrer" data-i18n="project.nomination2Certificate">Certificate</a></li>
-              </ul>
-            </section>
-
-            <section class="project-finalist" aria-labelledby="finalist-title">
-              <h3 id="finalist-title" data-i18n="project.finalistTitle">Finalist</h3>
-              <ul>
-                <li data-i18n="project.finalist1">Finalist AI Movie Awards - Mallorca</li>
-                <li data-i18n="project.finalist2">Quarter-Finalist AI Film Awards INDIA</li>
-                <li data-i18n="project.finalist3">Finalist AI London Film Festival 2026</li>
-                <li data-i18n="project.finalist4">Filmovia International Film Festival 2026 - India</li>
-                <li><span data-i18n="project.finalist5Text">Humro Cinema Film Fest 2026 - Nepal - Best AI Film - </span><a class="award-certificate-link" href="assets/images/certificates/power-off-humro.png" target="_blank" rel="noopener noreferrer" data-i18n="project.finalist5Certificate">Certificate</a></li>
-                <li><span data-i18n="project.finalist6Text">Cinevista Oasis Film Awards 2026 - Best AI Film - </span><a class="award-certificate-link" href="assets/images/certificates/power-off-cinevista-oasis.png" target="_blank" rel="noopener noreferrer" data-i18n="project.finalist6Certificate">Certificate</a></li>
-              </ul>
-            </section>
-
-            <section class="project-semi-finalist" aria-labelledby="semi-finalist-title">
-              <h3 id="semi-finalist-title" data-i18n="project.semiFinalistTitle">SEMI-FINALIST</h3>
-              <ul>
-                <li data-i18n="project.semiFinalist1">Cine Vista Oasis Film Awards 2026 - Indonesia</li>
-              </ul>
-            </section>
-
-            <section class="project-official-selection" aria-labelledby="official-selection-title">
-              <h3 id="official-selection-title" data-i18n="project.officialSelectionTitle">OFFICIAL SELECTION</h3>
-              <ul>
-                <li data-i18n="project.officialSelection1">AI Film Awards &amp; AI Ads Awards in Cannes 2026</li>
-                <li data-i18n="project.officialSelection2">TODO ES PROMPT - Chile</li>
-                <li data-i18n="project.officialSelection3">IA en CORTO - Chile</li>
-                <li data-i18n="project.officialSelection4">ICJ International Film Award - Ukraine</li>
-                <li data-i18n="project.officialSelection5">SEOUL INTERNATIONAL AI Film Festival</li>
-                <li data-i18n="project.officialSelection6">Max Sir International Film Festival 2026 - Ukraine</li>
-                <li data-i18n="project.officialSelection7">AI Film 3 - AI Film and Art Festival Arizona Year III - 2026</li>
-                <li data-i18n="project.officialSelection8">Future Frames: Corfu International AI &amp; Film Fest 2026</li>
-                <li data-i18n="project.officialSelection9">38th Girona Film Festival 2026</li>
-              </ul>
-            </section>
-
-            <section class="project-platforms" aria-labelledby="platforms-title">
-              <h3 id="platforms-title" data-i18n="project.platformsTitle">Platforms where POWER OFF is featured</h3>
-              <ul class="platform-list">
-                <li>
-                  <strong class="platform-name" data-i18n="project.platform1Name">JAMESDRAKE TV</strong>
-                  <p data-i18n="project.platform1Description">James Drake TV (JDTV) is a creative platform and YouTube channel focused on the dissemination of art, history, and science through the use of artificial intelligence to create cinematic narratives.</p>
-                  <div class="platform-links">
-                    <a href="https://www.youtube.com/@JAMESDRAKETV" target="_blank" rel="noopener noreferrer">YouTube</a>
-                    <a href="https://www.instagram.com/jamesdrake_tv/" target="_blank" rel="noopener noreferrer">Instagram</a>
-                  </div>
-                </li>
-                <li>
-                  <strong class="platform-name" data-i18n="project.platform2Name">Cinferno</strong>
-                  <p data-i18n="project.platform2Description">Selected to be part of the showcase of the year's top 100 AI films.</p>
-                  <div class="platform-links">
-                    <a href="https://cinferno.com/" target="_blank" rel="noopener noreferrer">cinferno.com</a>
-                  </div>
-                </li>
-              </ul>
-            </section>
-
-            <section class="project-cultural-recognition" aria-labelledby="cultural-recognition-title">
-              <h3 id="cultural-recognition-title" data-i18n="project.culturalRecognitionTitle">Cultural &amp; Educational Recognition</h3>
-              <ul class="platform-list">
-                <li>
-                  <strong class="platform-name" data-i18n="project.culturalRecognitionFestival">Max Sir International Film Festival — Ukraine</strong>
-                  <p class="cultural-recognition-certificate" data-i18n="project.culturalRecognitionCertificate">Certificate for Significant Cultural Contribution</p>
-                  <p data-i18n-html="project.culturalRecognitionDescription1"><em>POWER OFF</em> was recognized by the Max Sir International Film Festival for its contribution to cinema and its support of the festival’s educational initiative.</p>
-                  <p data-i18n-html="project.culturalRecognitionDescription2">As part of this project, <em>POWER OFF</em> will have the opportunity to be screened within cultural and educational programs across Ukraine, bringing cinema to young audiences in cities, towns, and villages and encouraging critical thinking, creativity, and interest in art and culture.</p>
-                  <div class="platform-links">
-                    <a href="assets/images/certificates/power-off-cultural-recognition.png" target="_blank" rel="noopener noreferrer" data-i18n="project.culturalRecognitionLink">View certificate</a>
-                  </div>
-                </li>
-              </ul>
-            </section>
-
-            <section class="project-tech" aria-labelledby="tech-title">
-              <h3 id="tech-title" data-i18n="project.techTitle">Technologies used</h3>
-              <ul>
-                <li data-i18n="project.tech1">Character and Environment Consistency by Nano Banana Pro</li>
-                <li data-i18n="project.tech2">AI Video Generation Model by Kling 3.0</li>
-                <li data-i18n="project.tech3">Sound by ElevenLabs</li>
-                <li data-i18n="project.tech4">Music by Suno AI</li>
-                <li data-i18n="project.tech5">Editing by Filmora 14</li>
-              </ul>
-            </section>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Creative partnerships -->
-    <section class="recognition-section recognition-followup section-panel" id="creative-partnerships" aria-labelledby="creative-partnerships-title">
-      <article class="partnership-entry">
-        <div class="section-heading">
-          <p class="eyebrow" data-i18n="partnerships.eyebrow">Creative Partnerships</p>
-          <h2 id="creative-partnerships-title" data-i18n="partnerships.title">Official member of the Dreamina Creative Partner Program (CPP)</h2>
-        </div>
-
-        <div class="recognition-content">
-          <div class="recognition-copy">
-            <p>
-              <span data-i18n="partnerships.p1Start">Selected as an official</span>
-              <a class="recognition-inline-link" href="assets/images/partnerships/dreamina-creative-partner.png" target="_blank" rel="noopener noreferrer" data-i18n="partnerships.linkText">Dreamina Creative Partner</a>
-              <span data-i18n="partnerships.p1Rest">in recognition of my creative portfolio and work in AI filmmaking. This partnership provides access to advanced tools, early releases and new opportunities for creative collaboration.</span>
-            </p>
-          </div>
-        </div>
-      </article>
-
-      <article class="partnership-entry partnership-entry-secondary" aria-labelledby="kling-ai-elite-creators-title">
-        <div class="section-heading">
-          <h2 id="kling-ai-elite-creators-title" data-i18n="partnerships.klingTitle">Official member of the Kling AI Elite Creators Program</h2>
-        </div>
-
-        <div class="recognition-content">
-          <div class="recognition-copy">
-            <p>
-              <span data-i18n="partnerships.klingP1Start">Selected by</span>
-              <a class="recognition-inline-link" href="assets/images/partnerships/kling-elite-creators-program.jpeg" target="_blank" rel="noopener noreferrer" data-i18n="partnerships.klingBrand">Kling AI</a>
-              <span data-i18n="partnerships.klingP1Rest">in recognition of my creative work in AI filmmaking. As an Elite Creator, I have access to exclusive creator benefits, early access to new features, direct communication with the Kling team, and opportunities to collaborate within a global community of creators.</span>
-            </p>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- Platform -->
-    <section class="platform-section section-panel" id="platform" aria-labelledby="platform-title">
-      <div class="section-heading">
-        <p class="eyebrow" data-i18n="platform.eyebrow">Platform</p>
-        <h2 id="platform-title" data-i18n="platform.title">Shoowai Founding Creator</h2>
-      </div>
-
-      <div class="platform-content">
-        <div class="platform-copy">
-          <p data-i18n="platform.p1">I have been invited to join Shoowai as a Founding Creator, an international platform dedicated to creators and filmmakers working with artificial intelligence.</p>
-          <p data-i18n="platform.p2">Shoowai is designed as a curated and professional space where creators can showcase their projects, connect with other professionals, offer creative services, and share digital assets within a community focused on quality, innovation, and the new possibilities of AI filmmaking.</p>
-        </div>
-
-        <a class="button-link platform-link" href="https://shoowai.com/" target="_blank" rel="noopener noreferrer" data-i18n="platform.cta">Visit Shoowai</a>
-      </div>
-
-      <div class="section-heading platform-heading-secondary">
-        <h2 id="shaike-title" data-i18n="platform.shaikeTitle">Shaike Certified Creator</h2>
-      </div>
-
-      <div class="platform-content">
-        <div class="platform-copy">
-          <p><span data-i18n="platform.shaikeP1Start">I have been officially recognized as a </span><a class="platform-proof-link" href="assets/images/partnerships/shaike-certified-creator.png" target="_blank" rel="noopener noreferrer" data-i18n="platform.shaikeP1Link">Shaike Certified Creator</a><span data-i18n="platform.shaikeP1End">, joining a curated community of AI filmmakers, visual artists, and creative storytellers whose work has been selected for its quality, originality, and innovation in AI-generated content.</span></p>
-          <p data-i18n="platform.shaikeP2">Shaike is a platform dedicated to showcasing outstanding AI films and visual storytelling projects, connecting creators with a global audience interested in the future of artificial intelligence and creative expression.</p>
-          <p data-i18n="platform.shaikeP3">Through this recognition, I share my work alongside other creators exploring the boundaries of generative filmmaking, AI-assisted storytelling, digital art, and emerging creative technologies.</p>
-        </div>
-
-        <a class="button-link platform-link" href="https://shaike.ai/shaiker/raul-torres/" target="_blank" rel="noopener noreferrer" data-i18n="platform.shaikeCta">Visit Shaike</a>
-      </div>
-    </section>
-
-    <!-- Social links -->
-    <section class="contact section-panel" id="contact" aria-labelledby="contact-title">
-      <div class="section-heading">
-        <p class="eyebrow" data-i18n="contact.eyebrow">Contact</p>
-        <h2 id="contact-title" data-i18n="contact.title">Follow my work</h2>
-      </div>
-
-      <div class="social-links" aria-label="Social links">
-        <a href="https://linkedin.com/in/raul-torres-ia" target="_blank" rel="noopener noreferrer">
-          <img src="assets/images/icons/linkedin.png" alt="" aria-hidden="true">
-          <span data-i18n="contact.linkedin">LinkedIn</span>
-        </a>
-        <a href="https://instagram.com/raul_torres_ia" target="_blank" rel="noopener noreferrer">
-          <img src="assets/images/icons/instagram.png" alt="" aria-hidden="true">
-          <span data-i18n="contact.instagram">Instagram</span>
-        </a>
-        <a href="https://x.com/raul_torres_ia" target="_blank" rel="noopener noreferrer">
-          <img src="assets/images/icons/x.png" alt="" aria-hidden="true">
-          <span data-i18n="contact.x">X</span>
-        </a>
-        <a href="https://www.tiktok.com/@raul_torres_ia" target="_blank" rel="noopener noreferrer">
-          <img src="assets/images/icons/tiktok.png" alt="" aria-hidden="true">
-          <span data-i18n="contact.tiktok">TikTok</span>
-        </a>
-        <a href="https://www.youtube.com/@raul_torres_ia" target="_blank" rel="noopener noreferrer">
-          <img src="assets/images/icons/youtube.png" alt="" aria-hidden="true">
-          <span data-i18n="contact.youtube">YouTube</span>
-        </a>
-      </div>
-
+    <section class="band contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" data-i18n="contact.title">Follow my work</h2>
+      <ul>
+        <li><a href="https://www.youtube.com/@raul_torres_ia" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+        <li><a href="https://instagram.com/raul_torres_ia" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@raul_torres_ia" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+        <li><a href="https://linkedin.com/in/raul-torres-ia" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://x.com/raul_torres_ia" target="_blank" rel="noopener noreferrer">X</a></li>
+      </ul>
     </section>
   </main>
 
@@ -1003,6 +259,768 @@
     <p data-i18n="footer.tagline">Cinema with AI, human perspective.</p>
   </footer>
 
-  <script src="assets/js/script.js?v=20270101-pie"></script>
+  <!-- One dialog per film. Each opens from its card, or directly with its address: #buzz, #power-off… -->
+  <dialog class="film" id="one-take" aria-labelledby="one-take-title">
+    <div class="film-bar">
+      <button type="button" data-step="-1" data-i18n="film.previous">Previous</button>
+      <button type="button" data-step="1" data-i18n="film.next">Next</button>
+      <button type="button" class="film-close" data-close data-i18n="film.close">Close</button>
+    </div>
+    <a class="film-screen" href="https://raultorres-ia.github.io/apps/one_take/?lang=en" data-lang-link="https://raultorres-ia.github.io/apps/one_take/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+      <img src="assets/images/stills/one-take-1600.webp" width="1600" height="900" alt="" loading="lazy">
+    </a>
+    <div class="film-body">
+      <div class="film-main">
+        <h2 tabindex="-1" id="one-take-title" data-i18n="oneTake.title">ONE TAKE</h2>
+        <div class="project-description">
+          <p data-i18n="oneTake.description1">Each episode is a single shot, with no cuts.</p>
+        </div>
+        <dl class="film-meta">
+          <div>
+            <dt data-i18n="meta.filmType">Film type</dt>
+            <dd data-i18n="oneTake.meta.type">Narrative</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.duration">Duration</dt>
+            <dd data-i18n="oneTake.meta.duration">30 to 45s per episode</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.genre">Genre</dt>
+            <dd data-i18n="oneTake.meta.genre">Anthology / Drama</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.year">Year</dt>
+            <dd data-i18n="oneTake.meta.year">2026–2027</dd>
+          </div>
+        </dl>
+        <p class="film-actions">
+          <a class="button" href="https://raultorres-ia.github.io/apps/one_take/?lang=en" data-lang-link="https://raultorres-ia.github.io/apps/one_take/" target="_blank" rel="noopener noreferrer" data-i18n="film.series">Watch the episodes</a>
+        </p>
+        <img class="film-poster" src="assets/images/posters/web/one-take.webp" alt="ONE TAKE poster artwork" loading="lazy">
+      </div>
+      <div class="film-info">
+        <section class="project-tech" aria-labelledby="one-take-tech-title">
+          <h3 id="one-take-tech-title" data-i18n="oneTake.techTitle">Technologies used</h3>
+          <ul>
+            <li data-i18n="oneTake.tech1">Assisted by Claude</li>
+            <li data-i18n="oneTake.tech2">Character &amp; Environment Design by Seedream 5.5 and GPT Image</li>
+            <li data-i18n="oneTake.tech3">3D Blockout &amp; Previsualization by Blender</li>
+            <li data-i18n="oneTake.tech4">Camera operated with OnSetMobile, a tool created by Raül Torres</li>
+            <li data-i18n="oneTake.tech5">AI Video Generation Models by HappyWan and Seedance 2.5</li>
+            <li data-i18n="oneTake.tech6">Editing, Color and Sound Mix by DaVinci Resolve Studio</li>
+            <li data-i18n="oneTake.tech7">Sound effects by ElevenLabs</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="film" id="never-sleep-again" aria-labelledby="never-sleep-again-title">
+    <div class="film-bar">
+      <button type="button" data-step="-1" data-i18n="film.previous">Previous</button>
+      <button type="button" data-step="1" data-i18n="film.next">Next</button>
+      <button type="button" class="film-close" data-close data-i18n="film.close">Close</button>
+    </div>
+    <a class="film-screen" href="https://raultorres-ia.github.io/apps/never_sleep_again/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+      <img src="assets/images/stills/never-sleep-again-1600.webp" width="1600" height="900" alt="" loading="lazy">
+    </a>
+    <div class="film-body">
+      <div class="film-main">
+        <h2 tabindex="-1" id="never-sleep-again-title" data-i18n="neverSleepAgain.title">NEVER SLEEP AGAIN</h2>
+        
+        <dl class="film-meta">
+          <div>
+            <dt data-i18n="meta.filmType">Film type</dt>
+            <dd data-i18n="neverSleepAgain.meta.type">Narrative</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.duration">Duration</dt>
+            <dd data-i18n="neverSleepAgain.meta.duration">30s per episode</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.genre">Genre</dt>
+            <dd data-i18n="neverSleepAgain.meta.genre">Horror / Psychological Thriller</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.year">Year</dt>
+            <dd data-i18n="neverSleepAgain.meta.year">2026</dd>
+          </div>
+        </dl>
+        <p class="film-actions">
+          <a class="button" href="https://raultorres-ia.github.io/apps/never_sleep_again/" target="_blank" rel="noopener noreferrer" data-i18n="film.series">Watch the episodes</a>
+        </p>
+        <img class="film-poster" src="assets/images/posters/web/never-sleep-again.webp" alt="NEVER SLEEP AGAIN poster artwork" loading="lazy">
+      </div>
+      <div class="film-info">
+        <section class="project-tech" aria-labelledby="never-sleep-again-tech-title">
+          <h3 id="never-sleep-again-tech-title" data-i18n="neverSleepAgain.techTitle">Technologies used</h3>
+          <ul>
+            <li data-i18n="neverSleepAgain.tech1">Assisted by Claude Opus 5.5</li>
+            <li data-i18n="neverSleepAgain.tech2">Character &amp; Environment Design by Midjourney 8.2</li>
+            <li data-i18n="neverSleepAgain.tech3">Character &amp; Environment Consistency by GPT Image 2.5</li>
+            <li data-i18n="neverSleepAgain.tech4">3D Blockouts &amp; Previsualization by Blender</li>
+            <li data-i18n="neverSleepAgain.tech5">AI Video Generation Model by Seedance 2.5</li>
+            <li data-i18n="neverSleepAgain.tech6">Music and Sound by ElevenLabs</li>
+            <li data-i18n="neverSleepAgain.tech7">Editing by DaVinci Resolve Studio</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="film" id="buzz" aria-labelledby="buzz-title">
+    <div class="film-bar">
+      <button type="button" data-step="-1" data-i18n="film.previous">Previous</button>
+      <button type="button" data-step="1" data-i18n="film.next">Next</button>
+      <button type="button" class="film-close" data-close data-i18n="film.close">Close</button>
+    </div>
+    <a class="film-screen" href="https://www.youtube.com/watch?v=j2XJSyWlVZ8" data-youtube="j2XJSyWlVZ8" target="_blank" rel="noopener noreferrer">
+      <img src="assets/images/stills/buzz-1600.webp" width="1600" height="900" alt="" loading="lazy">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+      <span class="visually-hidden" data-i18n="buzz.watch">WATCH VIDEO</span>
+    </a>
+    <div class="film-body">
+      <div class="film-main">
+        <h2 tabindex="-1" id="buzz-title" data-i18n="buzz.title">BUZZ</h2>
+        <div class="project-description">
+          <p data-i18n="buzz.description1">A mother and her eight-year-old son cross the desert on foot and take shelter in an abandoned factory. A war-horror short with a single whispered line, shot entirely in virtual reality.</p>
+        </div>
+        <dl class="film-meta">
+          <div>
+            <dt data-i18n="meta.filmType">Film type</dt>
+            <dd data-i18n="buzz.meta.type">Virtual Production</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.duration">Duration</dt>
+            <dd data-i18n="buzz.meta.duration">3m 34s</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.genre">Genre</dt>
+            <dd data-i18n="buzz.meta.genre">War Horror</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.year">Year</dt>
+            <dd data-i18n="buzz.meta.year">2026</dd>
+          </div>
+        </dl>
+        <p class="film-actions">
+          <a class="text-link" href="https://www.youtube.com/watch?v=j2XJSyWlVZ8" target="_blank" rel="noopener noreferrer" data-i18n="film.youtube">Open on YouTube</a>
+          <a class="text-link" href="https://raultorres-ia.github.io/apps/buzz_making_off/" target="_blank" rel="noopener noreferrer" data-i18n="buzz.makingOf">Making of BUZZ</a>
+        </p>
+        <img class="film-poster" src="assets/images/posters/web/buzz.webp" alt="BUZZ – short film poster" loading="lazy">
+      </div>
+      <div class="film-info">
+        <section class="project-tech" aria-labelledby="buzz-tech-title">
+          <h3 id="buzz-tech-title" data-i18n="buzz.techTitle">Technologies used</h3>
+          <ul>
+            <li data-i18n="buzz.tech1">Virtual Production by Blender, Meta Quest 3 &amp; OnSetVR</li>
+            <li data-i18n="buzz.tech2">AI Video Generation Model by Seedance 2.5</li>
+            <li data-i18n="buzz.tech3">Character &amp; Environment Design by GPT 2.6, Seedream 5.5, Nano Banana 2.1 &amp; Ideogram 4.5</li>
+            <li data-i18n="buzz.tech4">AI Generation Platform: Magnific</li>
+            <li data-i18n="buzz.tech5">Sound by ElevenLabs</li>
+            <li data-i18n="buzz.tech6">Editing &amp; Color by DaVinci Resolve</li>
+            <li data-i18n="buzz.tech7">AI Production Assistant: Claude by Anthropic</li>
+          </ul>
+        </section>
+        <section class="project-credits" aria-labelledby="buzz-credits-title">
+          <h3 id="buzz-credits-title" data-i18n="buzz.creditsTitle">Credits</h3>
+          <ul>
+            <li data-i18n="buzz.credit1">A film by Raül Torres</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="film" id="and-spring" aria-labelledby="and-spring-title">
+    <div class="film-bar">
+      <button type="button" data-step="-1" data-i18n="film.previous">Previous</button>
+      <button type="button" data-step="1" data-i18n="film.next">Next</button>
+      <button type="button" class="film-close" data-close data-i18n="film.close">Close</button>
+    </div>
+    <a class="film-screen" href="https://www.youtube.com/watch?v=kBcQiK74A_Q" data-youtube="kBcQiK74A_Q" target="_blank" rel="noopener noreferrer">
+      <img src="assets/images/stills/and-spring-1600.webp" width="1600" height="900" alt="" loading="lazy">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+      <span class="visually-hidden" data-i18n="andSpring.watch">WATCH VIDEO</span>
+    </a>
+    <div class="film-body">
+      <div class="film-main">
+        <h2 tabindex="-1" id="and-spring-title" data-i18n="andSpring.title">... AND SPRING</h2>
+        <div class="project-description">
+          <p data-i18n="andSpring.description1">Through the body, dance, and the changing seasons, a woman journeys through an emotional landscape in constant transformation. Each season leaves a mark, each movement, a memory. And after winter, spring always returns.</p>
+        </div>
+        <dl class="film-meta">
+          <div>
+            <dt data-i18n="meta.filmType">Film type</dt>
+            <dd data-i18n="andSpring.meta.type">Narrative</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.duration">Duration</dt>
+            <dd data-i18n="andSpring.meta.duration">8m 8s</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.genre">Genre</dt>
+            <dd data-i18n="andSpring.meta.genre">Dance Drama / Experimental</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.year">Year</dt>
+            <dd data-i18n="andSpring.meta.year">2026</dd>
+          </div>
+        </dl>
+        <p class="film-actions">
+          <a class="text-link" href="https://www.youtube.com/watch?v=kBcQiK74A_Q" target="_blank" rel="noopener noreferrer" data-i18n="film.youtube">Open on YouTube</a>
+        </p>
+        <img class="film-poster" src="assets/images/posters/web/and-spring.webp" alt="... AND SPRING poster artwork" loading="lazy">
+      </div>
+      <div class="film-info">
+        <section class="project-awards" aria-labelledby="and-spring-awards-title">
+          <h3 id="and-spring-awards-title" data-i18n="andSpring.awardsTitle">AWARDS</h3>
+          <ul>
+            <li><span data-i18n="andSpring.award1">Clown International Film Festival 2026 - Paris - </span><a class="award-certificate-link" href="assets/images/certificates/and-spring-clown-winner.webp" target="_blank" rel="noopener noreferrer" data-i18n="andSpring.certificate">Certificate</a></li>
+            <li data-i18n="andSpring.award2">Los Angeles Film and Documentary Awards 2026</li>
+            <li data-i18n="andSpring.award3">Hollywood Stage Script Film Competition 2026</li>
+          </ul>
+        </section>
+        <section class="project-honorable-mention" aria-labelledby="and-spring-honorable-mention-title">
+          <h3 id="and-spring-honorable-mention-title" data-i18n="andSpring.honorableMentionTitle">HONORABLE MENTION</h3>
+          <ul>
+            <li data-i18n="andSpring.honorableMention1">Athens International Monthly Art Film Festival 2026</li>
+            <li data-i18n="andSpring.honorableMention2">Los Angeles Short Film Awards 2026</li>
+            <li data-i18n="andSpring.honorableMention3">Tokyo Film and Screenplay Awards 2026</li>
+          </ul>
+        </section>
+        <section class="project-nominee" aria-labelledby="and-spring-nominee-title">
+          <h3 id="and-spring-nominee-title" data-i18n="andSpring.nomineeTitle">NOMINEE</h3>
+          <ul>
+            <li><span data-i18n="andSpring.nominee1">LAAIMPA 2026 - Los Angeles - </span><a class="award-certificate-link" href="assets/images/certificates/and-spring-laaimpa-nomination.webp" target="_blank" rel="noopener noreferrer" data-i18n="andSpring.certificate">Certificate</a></li>
+            <li data-i18n="andSpring.nominee2">The North Film Festival Madrid 2027 - Spain</li>
+          </ul>
+        </section>
+        <section class="project-finalist" aria-labelledby="and-spring-finalist-title">
+          <h3 id="and-spring-finalist-title" data-i18n="andSpring.finalistTitle">FINALIST</h3>
+          <ul>
+            <li><span data-i18n="andSpring.finalist1">Elegant International Film Festival 2026 - India - </span><a class="award-certificate-link" href="assets/images/certificates/and-spring-elegantiff.png" target="_blank" rel="noopener noreferrer" data-i18n="andSpring.certificate">Certificate</a></li>
+            <li><span data-i18n="andSpring.finalist2">Zeal International Film Festival 2026 - Paris - </span><a class="award-certificate-link" href="assets/images/certificates/and-spring-zeal-finalist.webp" target="_blank" rel="noopener noreferrer" data-i18n="andSpring.certificate">Certificate</a></li>
+            <li data-i18n="andSpring.finalist3">Spring Time International Film Festival 2026 - India</li>
+          </ul>
+        </section>
+        <section class="project-official-selection" aria-labelledby="and-spring-official-selection-title">
+          <h3 id="and-spring-official-selection-title" data-i18n="andSpring.officialSelectionTitle">OFFICIAL SELECTION</h3>
+          <ul>
+            <li data-i18n="andSpring.officialSelection1">Humro Cinema Film Fest 2026 - Nepal</li>
+          </ul>
+        </section>
+        <section class="project-tech" aria-labelledby="and-spring-tech-title">
+          <h3 id="and-spring-tech-title" data-i18n="andSpring.techTitle">Technologies used</h3>
+          <ul>
+            <li data-i18n="andSpring.tech1">Assisted by ChatGPT 5.6 Sol</li>
+            <li data-i18n="andSpring.tech2">Character &amp; Environment Design by Midjourney 8.2</li>
+            <li data-i18n="andSpring.tech3">Character &amp; Environment Consistency by GPT Image 2.5</li>
+            <li data-i18n="andSpring.tech4">AI Video Generation Model by Seedance 2.5</li>
+            <li data-i18n="andSpring.tech5">Music by Suno</li>
+            <li data-i18n="andSpring.tech6">Editing by DaVinci Resolve Studio</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="film" id="friday" aria-labelledby="friday-title">
+    <div class="film-bar">
+      <button type="button" data-step="-1" data-i18n="film.previous">Previous</button>
+      <button type="button" data-step="1" data-i18n="film.next">Next</button>
+      <button type="button" class="film-close" data-close data-i18n="film.close">Close</button>
+    </div>
+    <a class="film-screen" href="https://www.youtube.com/watch?v=5u2l9l6oOAk" data-youtube="5u2l9l6oOAk" target="_blank" rel="noopener noreferrer">
+      <img src="assets/images/stills/friday-1600.webp" width="1600" height="900" alt="" loading="lazy">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+      <span class="visually-hidden" data-i18n="friday.watch">WATCH VIDEO</span>
+    </a>
+    <div class="film-body">
+      <div class="film-main">
+        <h2 tabindex="-1" id="friday-title" data-i18n="friday.title">FRIDAY</h2>
+        <div class="project-description">
+          <p data-i18n="friday.description1">On an ordinary Friday, a teenager leaves home following an old routine. But something has changed. The streets are still there, the places feel familiar… and yet, things are not the way they used to be.</p>
+        </div>
+        <dl class="film-meta">
+          <div>
+            <dt data-i18n="meta.filmType">Film type</dt>
+            <dd data-i18n="friday.meta.type">Animation</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.duration">Duration</dt>
+            <dd data-i18n="friday.meta.duration">2m 12s</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.genre">Genre</dt>
+            <dd data-i18n="friday.meta.genre">Nostalgic Drama</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.year">Year</dt>
+            <dd data-i18n="friday.meta.year">2026</dd>
+          </div>
+        </dl>
+        <p class="film-actions">
+          <a class="text-link" href="https://www.youtube.com/watch?v=5u2l9l6oOAk" target="_blank" rel="noopener noreferrer" data-i18n="film.youtube">Open on YouTube</a>
+        </p>
+        <img class="film-poster" src="assets/images/posters/web/friday.webp" alt="FRIDAY poster artwork" loading="lazy">
+      </div>
+      <div class="film-info">
+        <section class="project-official-selection" aria-labelledby="friday-official-selection-title">
+          <h3 id="friday-official-selection-title" data-i18n="friday.officialSelectionTitle">OFFICIAL SELECTION</h3>
+          <ul>
+            <li><span data-i18n="friday.officialSelection1Prefix">LAAIMPA Los Angeles AI Motion Pictures Awards September 2026 - </span><a class="award-certificate-link" href="assets/images/certificates/friday-laaimpa-nomination.png" target="_blank" rel="noopener noreferrer" data-i18n="friday.officialSelection1Certificate">Certificate</a></li>
+          </ul>
+        </section>
+        <section class="project-tech" aria-labelledby="friday-tech-title">
+          <h3 id="friday-tech-title" data-i18n="friday.techTitle">Technologies used</h3>
+          <ul>
+            <li data-i18n="friday.tech1">Assisted by ChatGPT 5.5</li>
+            <li data-i18n="friday.tech2">Character &amp; Environment Design by Midjourney 8.1</li>
+            <li data-i18n="friday.tech3">Character &amp; Environment Consistency by GPT Image 2.0</li>
+            <li data-i18n="friday.tech4">AI Video Generation Model by Seedance 2.0</li>
+            <li data-i18n="friday.tech5">Music by Suno</li>
+            <li data-i18n="friday.tech6">Editing by DaVinci Resolve</li>
+            <li data-i18n="friday.tech7">Post-Production &amp; Visual Effects by Adobe Photoshop &amp; After Effects</li>
+          </ul>
+        </section>
+        <section class="project-credits" aria-labelledby="friday-credits-title">
+          <h3 id="friday-credits-title" data-i18n="friday.creditsTitle">Credits</h3>
+          <ul>
+            <li data-i18n="friday.credit1">Concept, script, &amp; direction: Raül Torres</li>
+            <li data-i18n="friday.credit2">Character &amp; Environment: Jordi Serra</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="film" id="unfurnished" aria-labelledby="unfurnished-title">
+    <div class="film-bar">
+      <button type="button" data-step="-1" data-i18n="film.previous">Previous</button>
+      <button type="button" data-step="1" data-i18n="film.next">Next</button>
+      <button type="button" class="film-close" data-close data-i18n="film.close">Close</button>
+    </div>
+    <a class="film-screen" href="https://www.youtube.com/watch?v=N4PK0ySBxew" data-youtube="N4PK0ySBxew" target="_blank" rel="noopener noreferrer">
+      <img src="assets/images/stills/unfurnished-1600.webp" width="1600" height="900" alt="" loading="lazy">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+      <span class="visually-hidden" data-i18n="unfurnished.watch">WATCH VIDEO</span>
+    </a>
+    <div class="film-body">
+      <div class="film-main">
+        <h2 tabindex="-1" id="unfurnished-title" data-i18n="unfurnished.title">UNFURNISHED</h2>
+        <div class="project-description">
+          <p data-i18n="unfurnished.description1">A couple buys an unfurnished apartment to begin a new chapter of their lives together. As the empty space gradually fills with furniture, memories, and everyday objects, the home evolves alongside the life they build within its walls.</p>
+        </div>
+        <dl class="film-meta">
+          <div>
+            <dt data-i18n="meta.filmType">Film type</dt>
+            <dd data-i18n="unfurnished.meta.type">Narrative</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.duration">Duration</dt>
+            <dd data-i18n="unfurnished.meta.duration">1m 30s</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.genre">Genre</dt>
+            <dd data-i18n="unfurnished.meta.genre">Romantic Drama</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.year">Year</dt>
+            <dd data-i18n="unfurnished.meta.year">2026</dd>
+          </div>
+        </dl>
+        <p class="film-actions">
+          <a class="text-link" href="https://www.youtube.com/watch?v=N4PK0ySBxew" target="_blank" rel="noopener noreferrer" data-i18n="film.youtube">Open on YouTube</a>
+        </p>
+        <img class="film-poster" src="assets/images/posters/web/unfurnished.webp" alt="UNFURNISHED poster artwork" loading="lazy">
+      </div>
+      <div class="film-info">
+        <section class="project-semi-finalist" aria-labelledby="unfurnished-semi-finalist-title">
+          <h3 id="unfurnished-semi-finalist-title" data-i18n="unfurnished.semiFinalistTitle">SEMI-FINALIST</h3>
+          <ul>
+            <li><span data-i18n="unfurnished.semiFinalist1Text">Zeal International Film Festival 2026 - Paris - </span><a class="award-certificate-link" href="assets/images/certificates/unfurnished-zeal.png" target="_blank" rel="noopener noreferrer" data-i18n="unfurnished.semiFinalist1Certificate">Certificate</a></li>
+          </ul>
+        </section>
+        <section class="project-tech" aria-labelledby="unfurnished-tech-title">
+          <h3 id="unfurnished-tech-title" data-i18n="unfurnished.techTitle">Technologies used</h3>
+          <ul>
+            <li data-i18n="unfurnished.tech1">Assisted by ChatGPT 5.5</li>
+            <li data-i18n="unfurnished.tech2">Character &amp; Environment Consistency by GPT Image 2.0</li>
+            <li data-i18n="unfurnished.tech3">AI Video Generation Model by Seedance 2.0 (Dreamina AI)</li>
+            <li data-i18n="unfurnished.tech4">Editing by DaVinci Resolve</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="film" id="strange" aria-labelledby="strange-title">
+    <div class="film-bar">
+      <button type="button" data-step="-1" data-i18n="film.previous">Previous</button>
+      <button type="button" data-step="1" data-i18n="film.next">Next</button>
+      <button type="button" class="film-close" data-close data-i18n="film.close">Close</button>
+    </div>
+    <a class="film-screen" href="https://www.youtube.com/watch?v=h93LGf_k9lo" data-youtube="h93LGf_k9lo" target="_blank" rel="noopener noreferrer">
+      <img src="assets/images/stills/strange-1600.webp" width="1600" height="900" alt="" loading="lazy">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+      <span class="visually-hidden" data-i18n="strange.watch">WATCH VIDEO</span>
+    </a>
+    <div class="film-body">
+      <div class="film-main">
+        <h2 tabindex="-1" id="strange-title" data-i18n="strange.title">STRANGE</h2>
+        <div class="project-description">
+          <p data-i18n="strange.description1">In an abandoned factory, an unknown presence flees relentlessly to avoid capture. A relentless pursuit where fear and uncertainty shadow every step.</p>
+        </div>
+        <dl class="film-meta">
+          <div>
+            <dt data-i18n="meta.filmType">Film type</dt>
+            <dd data-i18n="strange.meta.type">Narrative</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.duration">Duration</dt>
+            <dd data-i18n="strange.meta.duration">1m 30s</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.genre">Genre</dt>
+            <dd data-i18n="strange.meta.genre">Thriller</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.subGenre">Sub-Genre</dt>
+            <dd data-i18n="strange.meta.subGenre">Suspense</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.year">Year</dt>
+            <dd data-i18n="strange.meta.year">2026</dd>
+          </div>
+        </dl>
+        <p class="film-actions">
+          <a class="text-link" href="https://www.youtube.com/watch?v=h93LGf_k9lo" target="_blank" rel="noopener noreferrer" data-i18n="film.youtube">Open on YouTube</a>
+        </p>
+        <img class="film-poster" src="assets/images/posters/web/strange.webp" alt="STRANGE poster artwork" loading="lazy">
+      </div>
+      <div class="film-info">
+        <section class="project-tech" aria-labelledby="strange-tech-title">
+          <h3 id="strange-tech-title" data-i18n="strange.techTitle">Technologies used</h3>
+          <ul>
+            <li data-i18n="strange.tech1">Assisted by ChatGPT 5.5</li>
+            <li data-i18n="strange.tech2">Character &amp; Environment Design by Midjourney 8.1</li>
+            <li data-i18n="strange.tech3">Character &amp; Environment Consistency by GPT Image 2.0</li>
+            <li data-i18n="strange.tech4">AI Video Generation Model by Seedance 2.0</li>
+            <li data-i18n="strange.tech5">Music by Suno AI</li>
+            <li data-i18n="strange.tech6">Editing by DaVinci Resolve</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="film" id="reviver" aria-labelledby="reviver-title">
+    <div class="film-bar">
+      <button type="button" data-step="-1" data-i18n="film.previous">Previous</button>
+      <button type="button" data-step="1" data-i18n="film.next">Next</button>
+      <button type="button" class="film-close" data-close data-i18n="film.close">Close</button>
+    </div>
+    <a class="film-screen" href="https://www.youtube.com/watch?v=aNw_Zog0wLg" data-youtube="aNw_Zog0wLg" target="_blank" rel="noopener noreferrer">
+      <img src="assets/images/stills/reviver-1600.webp" width="1600" height="900" alt="" loading="lazy">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+      <span class="visually-hidden" data-i18n="reviver.watch">WATCH VIDEO</span>
+    </a>
+    <div class="film-body">
+      <div class="film-main">
+        <h2 tabindex="-1" id="reviver-title" data-i18n="reviver.title">REVIVER</h2>
+        <div class="project-description">
+          <p data-i18n="reviver.description1">REVIVEЯ is a reflection on the fragility of human decisions, the weight of fate, and the profound impact of those fleeting moments that can change a life forever.</p>
+          <p data-i18n="reviver.description2">An intimate story about hope, second chances, and the thin line between an ordinary moment and an irreversible turning point.</p>
+        </div>
+        <dl class="film-meta">
+          <div>
+            <dt data-i18n="meta.filmType">Film type</dt>
+            <dd data-i18n="reviver.meta.type">Narrative</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.duration">Duration</dt>
+            <dd data-i18n="reviver.meta.duration">1m</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.genre">Genre</dt>
+            <dd data-i18n="reviver.meta.genre">Drama</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.subGenre">Sub-Genre</dt>
+            <dd data-i18n="reviver.meta.subGenre">Existential Drama</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.year">Year</dt>
+            <dd data-i18n="reviver.meta.year">2026</dd>
+          </div>
+        </dl>
+        <p class="film-actions">
+          <a class="text-link" href="https://www.youtube.com/watch?v=aNw_Zog0wLg" target="_blank" rel="noopener noreferrer" data-i18n="film.youtube">Open on YouTube</a>
+        </p>
+        <img class="film-poster" src="assets/images/posters/web/reviver.webp" alt="REVIVER poster artwork" loading="lazy">
+      </div>
+      <div class="film-info">
+        <section class="project-tech" aria-labelledby="reviver-tech-title">
+          <h3 id="reviver-tech-title" data-i18n="reviver.techTitle">Technologies used</h3>
+          <ul>
+            <li data-i18n="reviver.tech1">Assisted by ChatGPT 5.5</li>
+            <li data-i18n="reviver.tech2">Character &amp; Environment Design by Midjourney 8.1</li>
+            <li data-i18n="reviver.tech3">Character &amp; Environment Consistency by GPT Image 2.0</li>
+            <li data-i18n="reviver.tech4">AI Video Generation Model by Seedance 2.0</li>
+            <li data-i18n="reviver.tech5">Music by Suno AI</li>
+            <li data-i18n="reviver.tech6">Editing by Filmora 14</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="film" id="elevator" aria-labelledby="elevator-title">
+    <div class="film-bar">
+      <button type="button" data-step="-1" data-i18n="film.previous">Previous</button>
+      <button type="button" data-step="1" data-i18n="film.next">Next</button>
+      <button type="button" class="film-close" data-close data-i18n="film.close">Close</button>
+    </div>
+    <a class="film-screen" href="https://www.youtube.com/watch?v=49yBnh4Xd8M" data-youtube="49yBnh4Xd8M" target="_blank" rel="noopener noreferrer">
+      <img src="assets/images/stills/elevator-1600.webp" width="1600" height="900" alt="" loading="lazy">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+      <span class="visually-hidden" data-i18n="elevator.watch">WATCH VIDEO</span>
+    </a>
+    <div class="film-body">
+      <div class="film-main">
+        <h2 tabindex="-1" id="elevator-title" data-i18n="elevator.title">ELEVATOR</h2>
+        <div class="project-description">
+          <p data-i18n="elevator.description1">A man enters an old elevator on a rainy night.</p>
+          <p data-i18n="elevator.description2">As it descends, an unsettling sense of strangeness begins to take hold of him.</p>
+          <p data-i18n="elevator.description3">Through silence, lingering glances, and an increasingly oppressive atmosphere, the journey leads him toward a place where nothing is quite as familiar as it seems.</p>
+        </div>
+        <dl class="film-meta">
+          <div>
+            <dt data-i18n="meta.filmType">Film type</dt>
+            <dd data-i18n="elevator.meta.type">Narrative</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.duration">Duration</dt>
+            <dd data-i18n="elevator.meta.duration">4m</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.genre">Genre</dt>
+            <dd data-i18n="elevator.meta.genre">Horror</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.subGenre">Sub-Genre</dt>
+            <dd data-i18n="elevator.meta.subGenre">Psychological Horror</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.year">Year</dt>
+            <dd data-i18n="elevator.meta.year">2026</dd>
+          </div>
+        </dl>
+        <p class="film-actions">
+          <a class="text-link" href="https://www.youtube.com/watch?v=49yBnh4Xd8M" target="_blank" rel="noopener noreferrer" data-i18n="film.youtube">Open on YouTube</a>
+        </p>
+        <img class="film-poster" src="assets/images/posters/web/elevator.webp" alt="ELEVATOR poster artwork" loading="lazy">
+      </div>
+      <div class="film-info">
+        <section class="project-nominee" aria-labelledby="elevator-nominee-title">
+          <h3 id="elevator-nominee-title" data-i18n="elevator.nomineeTitle">Nomination</h3>
+          <ul>
+            <li>
+              <a class="award-certificate-link" href="assets/images/certificates/elevator-laaimpa-nomination.png" target="_blank" rel="noopener noreferrer" data-i18n="elevator.nominee1Link">Best Horror</a><span data-i18n="elevator.nominee1Rest">: LAAIMPA JUNE 2026 - Los Angeles</span>
+            </li>
+          </ul>
+        </section>
+        <section class="project-finalist" aria-labelledby="elevator-finalist-title">
+          <h3 id="elevator-finalist-title" data-i18n="elevator.finalistTitle">Finalist</h3>
+          <ul>
+            <li data-i18n="elevator.finalist1">SEOUL INTERNATIONAL AI Film Festival 2026</li>
+            <li data-i18n="elevator.finalist2">Finalist AI London Film Festival 2026</li>
+            <li>
+              <span data-i18n="elevator.finalist3Text">Zeal International Film Festival 2026 - Paris - </span><a class="award-certificate-link" href="assets/images/certificates/elevator-zeal.png" target="_blank" rel="noopener noreferrer" data-i18n="elevator.finalist3Certificate">Certificate</a>
+            </li>
+            <li>
+              <span data-i18n="elevator.finalist4Text">FilmNest International Film Festival - 2026 - </span><a class="award-certificate-link" href="assets/images/certificates/elevator-filmnest.png" target="_blank" rel="noopener noreferrer" data-i18n="elevator.finalist4Certificate">Certificate</a>
+            </li>
+            <li data-i18n="elevator.finalist5">Future Frames: Corfu International AI &amp; Film Fest 2026</li>
+            <li data-i18n="elevator.finalist6">Filmovia International Film Festival 2026 - India</li>
+            <li><span data-i18n="elevator.finalist7Text">Script Symphony Award 2026 - India - </span><a class="award-certificate-link" href="assets/images/certificates/elevator-script-symphony.png" target="_blank" rel="noopener noreferrer" data-i18n="elevator.finalist7Certificate">Certificate</a></li>
+          </ul>
+        </section>
+        <section class="project-tech" aria-labelledby="elevator-tech-title">
+          <h3 id="elevator-tech-title" data-i18n="elevator.techTitle">Technologies used</h3>
+          <ul>
+            <li data-i18n="elevator.tech1">Assisted by ChatGPT 5.5</li>
+            <li data-i18n="elevator.tech2">Character and Environment Design by Midjourney 8.1</li>
+            <li data-i18n="elevator.tech3">Character and Environment Consistency by GPT Image 2.0</li>
+            <li data-i18n="elevator.tech4">AI Video Generation Model by Seedance 2.0</li>
+            <li data-i18n="elevator.tech5">Music by Suno AI</li>
+            <li data-i18n="elevator.tech6">Editing by Filmora 14</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="film" id="power-off" aria-labelledby="power-title">
+    <div class="film-bar">
+      <button type="button" data-step="-1" data-i18n="film.previous">Previous</button>
+      <button type="button" data-step="1" data-i18n="film.next">Next</button>
+      <button type="button" class="film-close" data-close data-i18n="film.close">Close</button>
+    </div>
+    <a class="film-screen" href="https://www.youtube.com/watch?v=49HFP6wnp_g" data-youtube="49HFP6wnp_g" target="_blank" rel="noopener noreferrer">
+      <img src="assets/images/stills/power-off-1600.webp" width="1600" height="900" alt="" loading="lazy">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>
+      <span class="visually-hidden" data-i18n="project.watch">WATCH VIDEO</span>
+    </a>
+    <div class="film-body">
+      <div class="film-main">
+        <h2 tabindex="-1" id="power-title" data-i18n="project.title">POWER OFF</h2>
+        <div class="project-description">
+          <p data-i18n="project.description1">On one side, a mother and daughter survive war. On the other, they live in peace, unaware. Same moments. Two realities in sync… until everything breaks.</p>
+        </div>
+        <dl class="film-meta">
+          <div>
+            <dt data-i18n="meta.filmType">Film type</dt>
+            <dd data-i18n="project.meta.type">Narrative</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.duration">Duration</dt>
+            <dd data-i18n="project.meta.duration">2m</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.genre">Genre</dt>
+            <dd data-i18n="project.meta.genre">Drama</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.subGenre">Sub-Genre</dt>
+            <dd data-i18n="project.meta.subGenre">Social Impact</dd>
+          </div>
+          <div>
+            <dt data-i18n="meta.year">Year</dt>
+            <dd data-i18n="project.meta.year">2026</dd>
+          </div>
+        </dl>
+        <p class="film-actions">
+          <a class="text-link" href="https://www.youtube.com/watch?v=49HFP6wnp_g" target="_blank" rel="noopener noreferrer" data-i18n="film.youtube">Open on YouTube</a>
+        </p>
+        <img class="film-poster" src="assets/images/posters/web/power-off.webp" alt="POWER OFF poster artwork" loading="lazy">
+      </div>
+      <div class="film-info">
+        <section class="project-awards" aria-labelledby="awards-title">
+          <h3 id="awards-title" data-i18n="project.awardsTitle">Awards</h3>
+          <ul>
+            <li>
+              <span data-i18n="project.award1Text">LAAIMPA WINNERS APRIL 2026 - Los Angeles - </span><a class="award-certificate-link" href="assets/images/certificates/power-off-laaimpa.png" target="_blank" rel="noopener noreferrer" data-i18n="project.award1Certificate">Certificate</a>
+              <a class="award-interview-link" href="https://www.youtube.com/watch?v=Uq1HAfBT58s" target="_blank" rel="noopener noreferrer" data-i18n="project.awardInterview">Watch the POWER OFF interview</a>
+            </li>
+            <li>
+              <span data-i18n="project.award2Text">Zeal International Film Festival 2026 - Paris - </span><a class="award-certificate-link" href="assets/images/certificates/power-off-zeal.png" target="_blank" rel="noopener noreferrer" data-i18n="project.award2Certificate">Certificate</a>
+            </li>
+            <li>
+              <span data-i18n="project.award3Text">Hollywood Hype International Film Festival - </span><a class="award-certificate-link" href="assets/images/certificates/power-off-hollywood-hype.png" target="_blank" rel="noopener noreferrer" data-i18n="project.award3Certificate">Certificate</a>
+            </li>
+            <li>
+              <span data-i18n="project.award4Text">FilmNest International Film Festival - 2026 - India - </span><a class="award-certificate-link" href="assets/images/certificates/power-off-filmnest.png" target="_blank" rel="noopener noreferrer" data-i18n="project.award4Certificate">Certificate</a>
+            </li>
+            <li><span data-i18n="project.award5Text">Script Symphony Award 2026 - India - </span><a class="award-certificate-link" href="assets/images/certificates/power-off-script-symphony.png" target="_blank" rel="noopener noreferrer" data-i18n="project.award5Certificate">Certificate</a></li>
+            <li><span data-i18n="project.award6">Berlin Short Film Awards 2026</span> - <a class="award-certificate-link" href="assets/images/certificates/power_off_berlin.png" target="_blank" rel="noopener noreferrer" data-i18n="project.award6Certificate">Certificate</a></li>
+          </ul>
+        </section>
+        <section class="project-nomination" aria-labelledby="nomination-title">
+          <h3 id="nomination-title" data-i18n="project.nominationTitle">NOMINATION</h3>
+          <ul>
+            <li><span data-i18n="project.nomination1">BAIFF - Burano Artificial Intelligence Film Festival</span> - <a class="award-certificate-link" href="assets/images/certificates/power-off-baiff.png" target="_blank" rel="noopener noreferrer" data-i18n="project.nomination1Certificate">Certificate</a></li>
+            <li><span data-i18n="project.nomination2">38th Girona Film Festival 2026</span> - <a class="award-certificate-link" href="assets/images/certificates/power-off-girona.png" target="_blank" rel="noopener noreferrer" data-i18n="project.nomination2Certificate">Certificate</a></li>
+          </ul>
+        </section>
+        <section class="project-finalist" aria-labelledby="finalist-title">
+          <h3 id="finalist-title" data-i18n="project.finalistTitle">Finalist</h3>
+          <ul>
+            <li data-i18n="project.finalist1">Finalist AI Movie Awards - Mallorca</li>
+            <li data-i18n="project.finalist2">Quarter-Finalist AI Film Awards INDIA</li>
+            <li data-i18n="project.finalist3">Finalist AI London Film Festival 2026</li>
+            <li data-i18n="project.finalist4">Filmovia International Film Festival 2026 - India</li>
+            <li><span data-i18n="project.finalist5Text">Humro Cinema Film Fest 2026 - Nepal - Best AI Film - </span><a class="award-certificate-link" href="assets/images/certificates/power-off-humro.png" target="_blank" rel="noopener noreferrer" data-i18n="project.finalist5Certificate">Certificate</a></li>
+            <li><span data-i18n="project.finalist6Text">Cinevista Oasis Film Awards 2026 - Best AI Film - </span><a class="award-certificate-link" href="assets/images/certificates/power-off-cinevista-oasis.png" target="_blank" rel="noopener noreferrer" data-i18n="project.finalist6Certificate">Certificate</a></li>
+          </ul>
+        </section>
+        <section class="project-semi-finalist" aria-labelledby="semi-finalist-title">
+          <h3 id="semi-finalist-title" data-i18n="project.semiFinalistTitle">SEMI-FINALIST</h3>
+          <ul>
+            <li data-i18n="project.semiFinalist1">Cine Vista Oasis Film Awards 2026 - Indonesia</li>
+          </ul>
+        </section>
+        <section class="project-official-selection" aria-labelledby="official-selection-title">
+          <h3 id="official-selection-title" data-i18n="project.officialSelectionTitle">OFFICIAL SELECTION</h3>
+          <ul>
+            <li data-i18n="project.officialSelection1">AI Film Awards &amp; AI Ads Awards in Cannes 2026</li>
+            <li data-i18n="project.officialSelection2">TODO ES PROMPT - Chile</li>
+            <li data-i18n="project.officialSelection3">IA en CORTO - Chile</li>
+            <li data-i18n="project.officialSelection4">ICJ International Film Award - Ukraine</li>
+            <li data-i18n="project.officialSelection5">SEOUL INTERNATIONAL AI Film Festival</li>
+            <li data-i18n="project.officialSelection6">Max Sir International Film Festival 2026 - Ukraine</li>
+            <li data-i18n="project.officialSelection7">AI Film 3 - AI Film and Art Festival Arizona Year III - 2026</li>
+            <li data-i18n="project.officialSelection8">Future Frames: Corfu International AI &amp; Film Fest 2026</li>
+            <li data-i18n="project.officialSelection9">38th Girona Film Festival 2026</li>
+          </ul>
+        </section>
+        <section class="project-platforms" aria-labelledby="platforms-title">
+          <h3 id="platforms-title" data-i18n="project.platformsTitle">Platforms where POWER OFF is featured</h3>
+          <ul class="platform-list">
+            <li>
+              <strong class="platform-name" data-i18n="project.platform1Name">JAMESDRAKE TV</strong>
+              <p data-i18n="project.platform1Description">James Drake TV (JDTV) is a creative platform and YouTube channel focused on the dissemination of art, history, and science through the use of artificial intelligence to create cinematic narratives.</p>
+              <div class="platform-links">
+                <a href="https://www.youtube.com/@JAMESDRAKETV" target="_blank" rel="noopener noreferrer">YouTube</a>
+                <a href="https://www.instagram.com/jamesdrake_tv/" target="_blank" rel="noopener noreferrer">Instagram</a>
+              </div>
+            </li>
+            <li>
+              <strong class="platform-name" data-i18n="project.platform2Name">Cinferno</strong>
+              <p data-i18n="project.platform2Description">Selected to be part of the showcase of the year's top 100 AI films.</p>
+              <div class="platform-links">
+                <a href="https://cinferno.com/" target="_blank" rel="noopener noreferrer">cinferno.com</a>
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section class="project-cultural-recognition" aria-labelledby="cultural-recognition-title">
+          <h3 id="cultural-recognition-title" data-i18n="project.culturalRecognitionTitle">Cultural &amp; Educational Recognition</h3>
+          <ul class="platform-list">
+            <li>
+              <strong class="platform-name" data-i18n="project.culturalRecognitionFestival">Max Sir International Film Festival — Ukraine</strong>
+              <p class="cultural-recognition-certificate" data-i18n="project.culturalRecognitionCertificate">Certificate for Significant Cultural Contribution</p>
+              <p data-i18n-html="project.culturalRecognitionDescription1"><em>POWER OFF</em> was recognized by the Max Sir International Film Festival for its contribution to cinema and its support of the festival’s educational initiative.</p>
+              <p data-i18n-html="project.culturalRecognitionDescription2">As part of this project, <em>POWER OFF</em> will have the opportunity to be screened within cultural and educational programs across Ukraine, bringing cinema to young audiences in cities, towns, and villages and encouraging critical thinking, creativity, and interest in art and culture.</p>
+              <div class="platform-links">
+                <a href="assets/images/certificates/power-off-cultural-recognition.png" target="_blank" rel="noopener noreferrer" data-i18n="project.culturalRecognitionLink">View certificate</a>
+              </div>
+            </li>
+          </ul>
+        </section>
+        <section class="project-tech" aria-labelledby="tech-title">
+          <h3 id="tech-title" data-i18n="project.techTitle">Technologies used</h3>
+          <ul>
+            <li data-i18n="project.tech1">Character and Environment Consistency by Nano Banana Pro</li>
+            <li data-i18n="project.tech2">AI Video Generation Model by Kling 3.0</li>
+            <li data-i18n="project.tech3">Sound by ElevenLabs</li>
+            <li data-i18n="project.tech4">Music by Suno AI</li>
+            <li data-i18n="project.tech5">Editing by Filmora 14</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <div class="film-bar">
+      <p id="viewer-title"></p>
+      <button type="button" class="film-close" data-close data-i18n="film.close">Close</button>
+    </div>
+    <a target="_blank" rel="noopener noreferrer"><img alt=""></a>
+  </dialog>
+
+  <script src="assets/js/script.js?v=20270101-redisenyo"></script>
 </body>
 </html>
