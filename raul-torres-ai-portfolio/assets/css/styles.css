@@ -131,8 +131,7 @@ h1 { margin-left: -0.05em; font-weight: 300; font-size: clamp(54px, 7.4vw, 124px
 #works { padding-top: 0; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(36px, 4vw, 64px) clamp(16px, 2vw, 32px); margin-top: 28px; }
 .cards-series { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.series-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 32px); margin-top: clamp(64px, 8vw, 120px); }
-.series-row .cards { margin-top: 0; }
+.series-row { margin-top: clamp(64px, 8vw, 120px); }
 .card { display: block; text-decoration: none; }
 .card > span { display: block; }
 .frame { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: var(--deep); }
@@ -140,7 +139,7 @@ h1 { margin-left: -0.05em; font-weight: 300; font-size: clamp(54px, 7.4vw, 124px
 .frame video { opacity: 0; transition: opacity 260ms; }
 .is-playing video { opacity: 1; }
 .card-title { margin-top: 16px; font-weight: 300; font-size: clamp(25px, 2.1vw, 34px); line-height: 1.15; }
-.cards-series .card-title { font-size: clamp(16px, 1.3vw, 21px); }
+.cards-series .card-title { font-size: clamp(24px, 2.5vw, 40px); }
 .card:hover .card-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .card-facts { margin-top: 4px; color: var(--mist); line-height: 1.45; }
 .card-facts span { display: inline; }
@@ -362,7 +361,7 @@ figcaption { margin-top: 10px; color: var(--mist); font-size: 15px; }
 /* ---------- ONE TAKE: the title is a single line that goes on through the episodes */
 .take-mark { display: block; width: 132px; height: auto; color: var(--ice); stroke-width: 19; overflow: visible; }
 .film-bar .take-mark { width: 112px; height: auto; stroke-width: 21; }
-.card-title .take-mark { width: min(170px, 80%); margin: 14px 0 8px; stroke-width: 15; }
+.card-title .take-mark { width: min(280px, 75%); margin: 14px 0 8px; stroke-width: 15; }
 #one-take { overflow-x: clip; }
 #one-take .film-hero:not(.has-player) { height: auto; padding-top: 72px; overflow: visible; }
 #one-take .film-hero::before { display: none; }
@@ -539,7 +538,7 @@ figcaption { margin-top: 10px; color: var(--mist); font-size: 15px; }
   .contact ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
   .award-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 16px; }
   .portrait { max-width: 220px; }
-  .series-row { grid-template-columns: minmax(0, 1fr); }
+  .cards-series { grid-template-columns: minmax(0, 1fr); }
   .about-side { justify-self: center; max-width: 320px; }
   .portrait { margin: 0 auto; }
   .making-figures.two, .making-figures.three { grid-template-columns: minmax(0, 1fr); }
