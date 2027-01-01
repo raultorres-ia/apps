@@ -15,10 +15,12 @@ const translations = {
     "film.close": "Close",
     "film.previous": "Previous",
     "film.next": "Next",
+    "neverSleepAgain.eyebrow": "An episodic series by Raül Torres",
     "film.interview": "Interview",
     "film.youtube": "Open on YouTube",
     "film.series": "Watch the episodes",
     "film.certificate": "Certificate",
+    "works.film": "Short film",
     "buzz.makingOf": "Making of BUZZ",
     "awards.title": "Festival recognition",
     "awards.all": "All",
@@ -54,6 +56,7 @@ const translations = {
     "series.credits": "Credits",
     "series.back": "Back to",
     "oneTake.e1.number": "Episode 1",
+    "series.watchEpisode": "Watch the episode",
     "oneTake.fact11": "Shot",
     "oneTake.e1.fact1": "45 seconds",
     "oneTake.fact12": "With credits",
@@ -83,7 +86,6 @@ const translations = {
     "oneTake.e1.credit6": "HappyWan, Seedream and GPT Image",
     "oneTake.e1.credit7": "Tools",
     "oneTake.e1.credit8": "Blender and DaVinci Resolve",
-    "series.watchEpisode": "Watch the episode",
     "oneTake.e1.synopsis": "Two astronauts, a couple, lose their ship and are left alone in space, joined by a cable. When the light in her helmet turns red, they have to decide what to do with the time they have left.",
     "oneTake.e1.path": "The camera’s path",
     "oneTake.e1.pathText": "It starts squeezed between the two of them inside the airlock, follows them out into space, circles her helmet and finds them together again. These six moments belong to the first 30 seconds of the shot.",
@@ -184,6 +186,141 @@ const translations = {
     "oneTake.e4.makingVideo": "How “New Year, New Us” was made, from the roller coaster in Blender to the sound. It lasts 1 minute and 45 seconds, and it doesn’t show the end of the episode.",
     "oneTake.thanks": "Special thanks to Dreamina AI and its Partner Program for making it possible to explore and create this kind of AI-driven short film.",
     "oneTake.rights": "All rights reserved",
+    "buzzMaking.d1.h": "Far",
+    "buzzMaking.d1.p": "Out of sight, high up. Barely there, never gone.",
+    "buzzMaking.d2.h": "Mid",
+    "buzzMaking.d2.p": "Close, but off-screen: behind a wall, behind her back.",
+    "buzzMaking.d3.h": "Near",
+    "buzzMaking.d3.p": "In the shot. Loud, with the echo of the factory.",
+    "buzzMaking.d4.h": "On board",
+    "buzzMaking.d4.p": "The drone's own point of view.",
+    "buzzMaking.pp.1s": "8 scenes",
+    "buzzMaking.pp.1": "Script",
+    "buzzMaking.pp.3": "VR shoot",
+    "buzzMaking.pp.4": "AI video",
+    "buzzMaking.pp.6": "Edit & colour",
+    "buzzMaking.st.0": "Layer 1 · Blender blockout",
+    "buzzMaking.st.1": "Layer 2 · Seedance 2.5",
+    "buzzMaking.st.2": "Layer 3 · Finished film",
+    "buzzMaking.s2.p1": "The treatment splits the film into eight scenes, one per shooting file. Its most useful page is a plain table: how each scene ends. Where the two characters are, which hand holds what, where each object was left. AI video forgets everything between one clip and the next; that table is the memory.",
+    "buzzMaking.s2.p2": "The script stayed alive during the shoot. When a blockout or a generated shot exposed a problem, the text changed first, and the change then travelled in a fixed order to the blockouts, the prompts, the sound plan and the edit. Only the director changes the script.",
+    "buzzMaking.s2.h": "A script built for continuity",
+    "buzzMaking.s3.p1": "The whole location exists in Blender: a brick factory with its chimney and silos, a fenced yard, a boulder, dunes. The cast is as simple as it can be. The mother is a blue cylinder, the boy a yellow one, the backpack a green box and the drone a red quadcopter. A dark visor shows where each figure is looking.",
+    "buzzMaking.s3.p2": "Only what has a position is modelled. Gestures, dust and small props are left to the prompt. The figures are animated in real time at 24 fps, with believable speeds (nobody runs faster than 5 m/s), and each scene starts exactly where the previous one ends. Everything is measured before shooting: feet on the ground, continuity at the cuts, nothing passing through anything.",
+    "buzzMaking.alt.set_exterior": "Blender view of the factory in the desert",
+    "buzzMaking.s3.c1": "The set: factory, yard and desert.",
+    "buzzMaking.alt.set_cast": "Blender line-up: blue cylinder, yellow cylinder, red drone, green box",
+    "buzzMaking.s3.c2": "The cast: mother, son, drone, backpack.",
+    "buzzMaking.alt.set_interior": "Blender view inside the factory",
+    "buzzMaking.s3.c3": "Inside the factory, from the main door.",
+    "buzzMaking.s3.h": "The blockout: a factory, two cylinders and a red drone",
+    "buzzMaking.s4.p1": "The director puts on a Quest 3 headset and walks into the blockout with OnSetVR, a VR shooting add-on for Blender. The controller becomes a camera: he picks a lens, crouches, follows the run, waits for the characters to come to him. Each take is a blockout video of 4 to 30 seconds with real handheld camera movement.",
+    "buzzMaking.s4.p3": "OnSetVR is a tool built by Raül Torres, the director himself, who kept refining it while the film was being shot. It puts you inside the Blender 3D set, fully immersed, to shoot handheld, with plenty of options to fine-tune each take. Every shot is truly yours, which strengthens both the authorship and the traceability of the project.",
+    "buzzMaking.s4.p2": "Before every session there is a short guide: what happens on camera, at which second, and where to stand. The scene plays in real time, so a take is shot the way it would be on a set.",
+    "buzzMaking.vrVideo": "Four views of the same moment: the room, the headset, the blockout and the final shot",
+    "buzzMaking.s4.c": "The same instant four times: the room, what the headset shows, the recorded blockout take and the final shot.",
+    "buzzMaking.s4.h": "Shooting inside the blockout",
+    "buzzMaking.s5.p1": "Each blockout take goes to Seedance 2.5 as the motion reference. With it travel the reference sheets for the characters and places, and a prompt that translates the colours of the blockout (blue is the mother, yellow is the boy) and describes light, gestures and dust. The position of the sun is calculated from the actual take, so the shadows fall where they should.",
+    "buzzMaking.s5.p2": "Drag the bar on each image. Left is what was shot in VR; right is the same frame of the generated clip.",
+    "buzzMaking.alt.walk_b": "Final shot: mother and son walk hand in hand across the dunes",
+    "buzzMaking.alt.block": "Blockout of the same frame",
+    "buzzMaking.compare.block": "Compare blockout and final shot",
+    "buzzMaking.t.final": "Final shot",
+    "buzzMaking.s5.c1": "Scene 1. The walk across the desert.",
+    "buzzMaking.alt.window_b": "Final shot: two figures cross a yard, seen through a round window",
+    "buzzMaking.s5.c2": "Scene 2. The yard, from the round window.",
+    "buzzMaking.alt.hide_b": "Final shot: the two run through the factory",
+    "buzzMaking.s5.c3": "Scene 3. Crossing the factory floor.",
+    "buzzMaking.alt.drone_b": "Final shot: a small drone flies under the factory roof",
+    "buzzMaking.s5.c4": "Scene 3. The drone inside. In the blockout it is red only so it can be found; in the film it is matte grey.",
+    "buzzMaking.s5.h3a": "One shot, layer by layer",
+    "buzzMaking.s5.p3": "A shot starts as two cylinders in a grey yard. The framing, the lamp post, the wall at the back and the place of each figure are already there. The people, the concrete, the sand and the long shadows arrive in the second layer. The third is the frame as it appears in the finished film: graded, and with its film grain.",
+    "buzzMaking.alt.yard_a": "Blockout: a blue and a yellow cylinder cross the grey yard",
+    "buzzMaking.alt.yard_b": "Generated shot: a mother and her son run across the yard",
+    "buzzMaking.alt.yard_c": "The same shot in the finished film, graded and with film grain",
+    "buzzMaking.l.2": "Seedance 2.5",
+    "buzzMaking.l.3": "Final grade + grain",
+    "buzzMaking.s5.h3b": "What went wrong, and what it taught",
+    "buzzMaking.k1.h": "No generated first frame",
+    "buzzMaking.k1.p": "Generating a still to start each clip kept breaking continuity: another framing, another light. The fix was to stop, and use frames of the film already edited as the reference for every new clip.",
+    "buzzMaking.k2.h": "Cost first, two tries as a rule",
+    "buzzMaking.k2.p": "Every generation shows its cost and waits for the director's yes. The rule is two attempts per shot; when a shot needed one more, the prompt or the references changed first.",
+    "buzzMaking.k3.h": "Fix only what fails",
+    "buzzMaking.k3.p": "When one stretch of a long clip is wrong, only that stretch is regenerated. If the problem is pace, a free speed test in the edit comes before any new generation.",
+    "buzzMaking.k4.h": "An outside eye",
+    "buzzMaking.k4.p": "When the cut seemed finished, a viewer who did not know the story said parts of it were not understood. The edit was reopened: a few scenes were rewritten, most of the footage was reused, and only the missing moments were generated.",
+    "buzzMaking.s5.h": "From blockout to final shot",
+    "buzzMaking.s6.p1": "There is only one whispered line, so the soundtrack carries the fear. The drone is heard even when it is not in the shot. It is one buzz, made with ElevenLabs, tuned to the same note and placed at four distances depending on where the drone is in the story.",
+    "buzzMaking.s6.p2": "Around it: one ambience for the inside of the factory and another for the open desert, footsteps matched to the picture and to the surface underfoot, and breathing. And silences, placed where they weigh the most.",
+    "buzzMaking.s6.h": "Sound: the drone is always there",
+    "buzzMaking.s7.p1": "The film was edited in DaVinci Resolve while it was still being shot. The director's timeline became the context for every new clip: before a prompt was written, the frames on either side of the gap were pulled from the edit, and the new shot had to match their light and place.",
+    "buzzMaking.s7.p2": "The grade takes <em>Dune</em> as its reference: slightly lifted blacks, soft contrast and low saturation that still respects ochre and skin. It was always done on a duplicate timeline, keeping each earlier version, so the director's cut was never at risk. On top of it went a final film look: deeper blacks, a little halation and glow in the highlights, and a soft vignette.",
+    "buzzMaking.alt.hide_c": "The shot in the finished film, with light falling through the windows",
+    "buzzMaking.alt.gen": "The same shot as generated, before the grade",
+    "buzzMaking.compare.gen": "Compare the generated shot and the finished film",
+    "buzzMaking.t.gen": "As generated",
+    "buzzMaking.t.look": "Finished film",
+    "buzzMaking.s7.c1": "The same frame as it was generated and as it appears in the finished film, with the grade and the film grain, both done in DaVinci Resolve.",
+    "buzzMaking.s7.h3": "The drone's eye",
+    "buzzMaking.s7.p3": "The drone's point of view is built in layers too. A camera attached to the drone in Blender gives the flight path; Seedance turns it into an aerial shot; the edit adds an action-camera treatment (fisheye, colour fringing, shake, sensor noise) and a cold interface on top.",
+    "buzzMaking.s7.p4": "The clips were generated at 720p. The grade and the film grain were done in DaVinci Resolve, and the finished film was then upscaled to 1080p.",
+    "buzzMaking.alt.pov_a": "Blockout seen from the drone: two tiny figures on flat sand",
+    "buzzMaking.alt.pov_b": "Generated aerial shot: two tiny figures run across the dunes",
+    "buzzMaking.alt.pov_c": "The same shot with a camera treatment and an interface on top",
+    "buzzMaking.l.4": "Camera look + interface",
+    "buzzMaking.s7.c2": "The interface on this page is a redrawn illustration; the one in the film carries the story's own text.",
+    "buzzMaking.s7.h": "Edit, colour and finishing",
+    "buzzMaking.s8.p1": "One person directed, but the work was split like a small crew. Twelve conversations with Claude, each one responsible for a single department and coordinated by an “assistant director” session: script, blockouts, VR, image, video, sound, music, editing, production accounts, social media and method.",
+    "buzzMaking.s8.p2": "What kept it safe was a handful of short rules:",
+    "buzzMaking.r1.h": "Each to its own",
+    "buzzMaking.r1.p": "A session only touches its own files. Anything in another department is requested, not edited.",
+    "buzzMaking.r2.h": "Copy before touching",
+    "buzzMaking.r2.p": "A dated backup before every change, and a note on how to undo it.",
+    "buzzMaking.r3.h": "One shared log",
+    "buzzMaking.r3.p": "Every session adds its entry at the end of a common record. Nobody rewrites what is already there.",
+    "buzzMaking.r4.h": "No spend without a yes",
+    "buzzMaking.r4.p": "The cost comes first, and the yes is the director's, given to the session that will generate.",
+    "buzzMaking.r5.h": "Say when things disagree",
+    "buzzMaking.r5.p": "If documents, files and prompts do not match, the session reports it and does not choose on its own.",
+    "buzzMaking.r6.h": "The director decides",
+    "buzzMaking.r6.p": "Technical work is delegated. Creative decisions and the script are not.",
+    "buzzMaking.s8.h": "A crew of AI sessions",
+    "buzzMaking.s9.h": "What we learned",
+    "buzzMaking.q1.h": "The blockout rules.",
+    "buzzMaking.q1.p": "Whatever is not in the blockout, the AI will invent. Position, timing and camera are decided before generating.",
+    "buzzMaking.q2.h": "The film is its own best reference.",
+    "buzzMaking.q2.p": "Frames from the approved edit keep light, costume and objects consistent better than any new image.",
+    "buzzMaking.q3.h": "Know the cost before you press the button.",
+    "buzzMaking.q3.p": "Trim the reference video to the exact stretch, and stop at two attempts.",
+    "buzzMaking.q4.h": "Repair in the cheapest place.",
+    "buzzMaking.q4.p": "Pace is fixed in the edit and a slightly wrong light in the grade. Regenerate only what cannot be repaired.",
+    "buzzMaking.q5.h": "Save after every take.",
+    "buzzMaking.q5.p": "Several VR takes survived only in autosave files. A take that is not saved does not exist.",
+    "buzzMaking.q6.h": "One current document for each thing.",
+    "buzzMaking.q6.p": "What is retired is set aside, never deleted, and everyone works from the same shot list.",
+    "buzzMaking.s9.h3n": "The shoot in numbers",
+    "buzzMaking.f1": "days of production",
+    "buzzMaking.f2": "scenes, one Blender file each",
+    "buzzMaking.f5": "handheld takes shot in VR, all scenes",
+    "buzzMaking.f6": "clips generated with AI",
+    "buzzMaking.f7": "shots in the final cut",
+    "buzzMaking.f8": "running time",
+    "buzzMaking.f3": "AI sessions, one director",
+    "buzzMaking.f4": "whispered line of dialogue",
+    "buzzMaking.play": "Watch the making of",
+    "buzzMaking.film": "Watch the short film",
+    "buzzMaking.hero.lead": "A mother and her eight-year-old son cross the desert and take shelter in an abandoned factory. This is how the film was made: a 3D blockout, a handheld camera in virtual reality, and AI that develops what was shot.",
+    "buzzMaking.s1.p1": "<em>Buzz</em> is a war-horror short of about three and a half minutes. A mother and her eight-year-old son cross the desert on foot and take shelter in an abandoned factory. There is only one whispered line: the sound carries the fear, and the tensest moments are the silent ones.",
+    "buzzMaking.s1.p2": "It was made in fifteen days, from 8 to 22 November 2026, by one director working with a virtual production chain and a team of AI assistants. This page explains the process and leaves the story alone, so you can watch the film without knowing how it ends.",
+    "buzzMaking.s1.pull": "The AI does not stage the film. Where each character stands, how long a shot lasts and how the camera moves are decided by hand. The AI develops that footage, the way a lab develops a negative.",
+    "buzzMaking.s9.h3": "Tools",
+    "buzzMaking.tl.1": "Virtual production",
+    "buzzMaking.tl.3": "AI image",
+    "buzzMaking.tl.5": "Generation platform",
+    "buzzMaking.tl.6": "Edit, colour & grain",
+    "buzzMaking.tl.8": "Production assistant",
+    "buzzMaking.vote.p": "<b>BUZZ — Behind the Scenes: Shooting an AI Film in VR</b> is officially entered in Season 2 of the Chroma Awards AI Film &amp; Media Competition. Vote today to help it win an award from a $450K+ prize pool.",
+    "buzzMaking.vote": "Vote at the Chroma Awards",
     "neverSleepAgain.e1.number": "Episode 01",
     "neverSleepAgain.e1.text": "She wakes up, looks at her phone… and screams.",
     "neverSleepAgain.e1.date": "Sunday, Oct 25",
@@ -366,7 +503,7 @@ const translations = {
     "about.p12": "And, above all, <strong>having something to say.</strong>",
     "about.quote": "\"GenAI tools expire quickly, but storytelling lasts forever\"",
     "about.noteLabel": "Creative Focus",
-    "about.note": "Visual storytelling · Human emotion · Social reflection · Atmosphere · Experimental narrative · AI-assisted filmmaking",
+    "about.note": "Visual storytelling<br>Human emotion<br>Social reflection<br>Atmosphere<br>Experimental narrative<br>AI-assisted filmmaking",
     "andSpring.title": "... AND SPRING",
     "andSpring.description1": "Through the body, dance, and the changing seasons, a woman journeys through an emotional landscape in constant transformation. Each season leaves a mark, each movement, a memory. And after winter, spring always returns.",
     "andSpring.watch": "WATCH VIDEO",
@@ -580,10 +717,12 @@ const translations = {
     "film.close": "Cerrar",
     "film.previous": "Anterior",
     "film.next": "Siguiente",
+    "neverSleepAgain.eyebrow": "Una serie episódica de Raül Torres",
     "film.interview": "Entrevista",
     "film.youtube": "Abrir en YouTube",
     "film.series": "Ver los capítulos",
     "film.certificate": "Certificado",
+    "works.film": "Cortometraje",
     "buzz.makingOf": "Cómo se hizo BUZZ",
     "awards.title": "Reconocimientos en festivales",
     "awards.all": "Todos",
@@ -619,6 +758,7 @@ const translations = {
     "series.credits": "Créditos",
     "series.back": "Volver a",
     "oneTake.e1.number": "Capítulo 1",
+    "series.watchEpisode": "Ver el capítulo",
     "oneTake.fact11": "Plano",
     "oneTake.e1.fact1": "45 segundos",
     "oneTake.fact12": "Con los créditos",
@@ -648,7 +788,6 @@ const translations = {
     "oneTake.e1.credit6": "HappyWan, Seedream y GPT Image",
     "oneTake.e1.credit7": "Programas",
     "oneTake.e1.credit8": "Blender y DaVinci Resolve",
-    "series.watchEpisode": "Ver el capítulo",
     "oneTake.e1.synopsis": "Una pareja de astronautas pierde su nave y se queda sola en el espacio, unida por un cable. Cuando la luz del casco de ella pasa a rojo, tienen que decidir qué hacen con el tiempo que les queda.",
     "oneTake.e1.path": "El recorrido de la cámara",
     "oneTake.e1.pathText": "Empieza encajada entre los dos dentro de la esclusa, sale con ellos al espacio, rodea el casco de ella y los vuelve a encontrar juntos. Estos seis instantes son de los primeros 30 segundos del plano.",
@@ -749,6 +888,141 @@ const translations = {
     "oneTake.e4.makingVideo": "Cómo se hizo «New Year, New Us», de la montaña rusa en Blender al sonido. Dura 1 minuto y 45 segundos, y no enseña el final del capítulo.",
     "oneTake.thanks": "Agradecimiento especial a Dreamina AI y a su Partner Program por hacer posible explorar y crear este tipo de cortometrajes impulsados por IA.",
     "oneTake.rights": "Todos los derechos reservados",
+    "buzzMaking.d1.h": "Lejos",
+    "buzzMaking.d1.p": "No se ve, muy arriba. Apenas se oye, nunca se va.",
+    "buzzMaking.d2.h": "Media distancia",
+    "buzzMaking.d2.p": "Cerca, pero fuera de plano: tras un muro, a su espalda.",
+    "buzzMaking.d3.h": "Cerca",
+    "buzzMaking.d3.p": "En el plano. Fuerte, con el eco de la fábrica.",
+    "buzzMaking.d4.h": "A bordo",
+    "buzzMaking.d4.p": "El punto de vista del propio dron.",
+    "buzzMaking.pp.1s": "8 escenas",
+    "buzzMaking.pp.1": "Guion",
+    "buzzMaking.pp.3": "Rodaje en VR",
+    "buzzMaking.pp.4": "Vídeo con IA",
+    "buzzMaking.pp.6": "Montaje y color",
+    "buzzMaking.st.0": "Capa 1 · Maqueta de Blender",
+    "buzzMaking.st.1": "Capa 2 · Seedance 2.5",
+    "buzzMaking.st.2": "Capa 3 · Corto terminado",
+    "buzzMaking.s2.p1": "El tratamiento divide el corto en ocho escenas, una por archivo de rodaje. Su página más útil es una tabla sencilla: cómo acaba cada escena. Dónde están los dos personajes, qué lleva cada mano, dónde se quedó cada objeto. El vídeo con IA lo olvida todo entre un clip y el siguiente; esa tabla es la memoria.",
+    "buzzMaking.s2.p2": "El guion siguió vivo durante el rodaje. Cuando una maqueta o un plano generado destapaban un problema, primero cambiaba el texto, y el cambio bajaba en un orden fijo a las maquetas, los prompts, el plan de sonido y el montaje. El guion solo lo cambia el director.",
+    "buzzMaking.s2.h": "Un guion pensado para la continuidad",
+    "buzzMaking.s3.p1": "Todo el lugar existe en Blender: una fábrica de ladrillo con su chimenea y sus silos, un patio vallado, una roca, dunas. El reparto es lo más simple posible. La madre es un cilindro azul, el niño uno amarillo, la mochila una caja verde y el dron un cuadricóptero rojo. Un visor oscuro marca hacia dónde mira cada figura.",
+    "buzzMaking.s3.p2": "Solo se modela lo que tiene posición. Los gestos, el polvo y el atrezo pequeño se dejan para el prompt. Las figuras se animan en tiempo real a 24 fps, con velocidades creíbles (nadie corre a más de 5 m/s), y cada escena empieza exactamente donde acaba la anterior. Antes de rodar se mide todo: pies en el suelo, continuidad en los cortes, que nada atraviese nada.",
+    "buzzMaking.alt.set_exterior": "Vista en Blender de la fábrica en el desierto",
+    "buzzMaking.s3.c1": "El decorado: fábrica, patio y desierto.",
+    "buzzMaking.alt.set_cast": "El reparto en Blender: cilindro azul, cilindro amarillo, dron rojo y caja verde",
+    "buzzMaking.s3.c2": "El reparto: madre, hijo, dron y mochila.",
+    "buzzMaking.alt.set_interior": "Vista en Blender del interior de la fábrica",
+    "buzzMaking.s3.c3": "El interior de la fábrica, desde el portón.",
+    "buzzMaking.s3.h": "La maqueta: una fábrica, dos cilindros y un dron rojo",
+    "buzzMaking.s4.p1": "El director se pone unas Quest 3 y entra en la maqueta con OnSetVR, un complemento de rodaje en VR para Blender. El mando se convierte en una cámara: elige la lente, se agacha, sigue la carrera, espera a que los personajes lleguen hasta él. Cada toma es un vídeo de maqueta de 4 a 30 segundos con un movimiento de cámara en mano de verdad.",
+    "buzzMaking.s4.p3": "OnSetVR es una herramienta creada por Raül Torres, el propio director, que la fue afinando mientras se rodaba el corto. Con ella se entra de forma inmersiva en el decorado 3D de Blender y se rueda cámara en mano, con muchas opciones para ajustar cada toma. Cada plano es tuyo de verdad, y el proyecto gana en autoría y trazabilidad.",
+    "buzzMaking.s4.p2": "Antes de cada sesión hay una guía breve: qué pasa en cámara, en qué segundo y dónde ponerse. La escena corre en tiempo real, así que una toma se rueda como se rodaría en un plató.",
+    "buzzMaking.vrVideo": "Cuatro vistas del mismo momento: la habitación, las gafas, la maqueta y el plano final",
+    "buzzMaking.s4.c": "El mismo instante cuatro veces: la habitación, lo que se ve en las gafas, la toma de maqueta grabada y el plano final. (Rótulos en inglés.)",
+    "buzzMaking.s4.h": "Rodar dentro de la maqueta",
+    "buzzMaking.s5.p1": "Cada toma de maqueta va a Seedance 2.5 como referencia de movimiento. Con ella viajan las fichas de referencia de los personajes y los lugares, y un prompt que traduce los colores de la maqueta (el azul es la madre, el amarillo es el niño) y describe la luz, los gestos y el polvo. La posición del sol se calcula a partir de la toma real, para que las sombras caigan donde deben.",
+    "buzzMaking.s5.p2": "Arrastra la barra de cada imagen. A la izquierda, lo que se rodó en VR; a la derecha, el mismo fotograma del clip generado.",
+    "buzzMaking.alt.walk_b": "Plano final: la madre y el hijo caminan de la mano por las dunas",
+    "buzzMaking.alt.block": "Maqueta del mismo fotograma",
+    "buzzMaking.compare.block": "Comparar la maqueta y el plano final",
+    "buzzMaking.t.final": "Plano final",
+    "buzzMaking.s5.c1": "Escena 1. La caminata por el desierto.",
+    "buzzMaking.alt.window_b": "Plano final: dos figuras cruzan un patio, vistas desde una ventana redonda",
+    "buzzMaking.s5.c2": "Escena 2. El patio, desde la ventana redonda.",
+    "buzzMaking.alt.hide_b": "Plano final: los dos corren por la fábrica",
+    "buzzMaking.s5.c3": "Escena 3. Cruzando la nave.",
+    "buzzMaking.alt.drone_b": "Plano final: un dron pequeño vuela bajo el techo de la fábrica",
+    "buzzMaking.s5.c4": "Escena 3. El dron, dentro. En la maqueta es rojo solo para localizarlo; en el corto es gris mate.",
+    "buzzMaking.s5.h3a": "Un plano, capa a capa",
+    "buzzMaking.s5.p3": "Un plano empieza siendo dos cilindros en un patio gris. El encuadre, la farola, el muro del fondo y el sitio de cada figura ya están ahí. Las personas, el hormigón, la arena y las sombras largas llegan en la segunda capa. La tercera es el fotograma tal como sale en el corto terminado: etalonado y con su grano.",
+    "buzzMaking.alt.yard_a": "Maqueta: un cilindro azul y otro amarillo cruzan el patio gris",
+    "buzzMaking.alt.yard_b": "Plano generado: una madre y su hijo corren por el patio",
+    "buzzMaking.alt.yard_c": "El mismo plano en el corto terminado, etalonado y con grano",
+    "buzzMaking.l.2": "Seedance 2.5",
+    "buzzMaking.l.3": "Etalonaje final + grano",
+    "buzzMaking.s5.h3b": "Lo que salió mal y lo que enseñó",
+    "buzzMaking.k1.h": "Sin imagen inicial generada",
+    "buzzMaking.k1.p": "Generar una imagen fija para empezar cada clip rompía una y otra vez la continuidad: otro encuadre, otra luz. La solución fue dejar de hacerlo y usar como referencia de cada clip nuevo fotogramas del corto ya montado.",
+    "buzzMaking.k2.h": "Primero el coste; dos intentos, por norma",
+    "buzzMaking.k2.p": "Cada generación enseña su coste y espera el sí del director. La norma es dos intentos por plano; cuando un plano necesitó uno más, antes se cambiaron el prompt o las referencias.",
+    "buzzMaking.k3.h": "Arreglar solo lo que falla",
+    "buzzMaking.k3.p": "Cuando un tramo de un clip largo está mal, solo se regenera ese tramo. Si el problema es de ritmo, antes de generar nada se hace una prueba de velocidad gratis en el montaje.",
+    "buzzMaking.k4.h": "Una mirada de fuera",
+    "buzzMaking.k4.p": "Cuando el montaje parecía terminado, un espectador que no conocía la historia dijo que había partes que no se entendían. Se reabrió el montaje: se reescribieron algunas escenas, se aprovechó la mayor parte del material y solo se generaron los momentos que faltaban.",
+    "buzzMaking.s5.h": "De la maqueta al plano final",
+    "buzzMaking.s6.p1": "Solo hay una frase, susurrada, así que el miedo lo lleva la banda sonora. El dron se oye incluso cuando no está en el plano. Es un solo zumbido, hecho con ElevenLabs, afinado en la misma nota y colocado a cuatro distancias según dónde esté el dron en la historia.",
+    "buzzMaking.s6.p2": "Alrededor: un ambiente para el interior de la fábrica y otro para el desierto abierto, pisadas ajustadas a la imagen y a la superficie que pisan, y respiraciones. Y silencios, colocados donde más pesan.",
+    "buzzMaking.s6.h": "Sonido: el dron siempre está ahí",
+    "buzzMaking.s7.p1": "El corto se montó en DaVinci Resolve mientras todavía se rodaba. La línea de tiempo del director pasó a ser el contexto de cada clip nuevo: antes de escribir un prompt se sacaban del montaje los fotogramas de los dos lados del hueco, y el plano nuevo tenía que encajar con su luz y su lugar.",
+    "buzzMaking.s7.p2": "El etalonaje toma <em>Dune</em> como referencia: negros algo levantados, contraste suave y una saturación baja que respeta el ocre y la piel. Se hizo siempre en una línea de tiempo duplicada, guardando cada versión anterior, de modo que el montaje del director nunca corrió peligro. Encima, un último look de cine: negros más profundos, un poco de halación y de brillo en las luces y una viñeta suave.",
+    "buzzMaking.alt.hide_c": "El plano en el corto terminado, con la luz que entra por las ventanas",
+    "buzzMaking.alt.gen": "El mismo plano tal como se generó, antes del etalonaje",
+    "buzzMaking.compare.gen": "Comparar el plano generado y el corto terminado",
+    "buzzMaking.t.gen": "Tal como se generó",
+    "buzzMaking.t.look": "Corto terminado",
+    "buzzMaking.s7.c1": "El mismo fotograma tal como se generó y tal como sale en el corto terminado, con el etalonaje y el grano, hechos los dos en DaVinci Resolve.",
+    "buzzMaking.s7.h3": "El ojo del dron",
+    "buzzMaking.s7.p3": "El punto de vista del dron también se construye por capas. Una cámara pegada al dron en Blender da la trayectoria de vuelo; Seedance la convierte en un plano aéreo; el montaje añade un tratamiento de cámara de acción (ojo de pez, aberración de color, vibración, ruido de sensor) y, encima, una interfaz fría.",
+    "buzzMaking.s7.p4": "Los clips se generaron a 720p. El etalonaje y el grano se hicieron en DaVinci Resolve, y el corto terminado se escaló después a 1080p.",
+    "buzzMaking.alt.pov_a": "Maqueta vista desde el dron: dos figuras diminutas sobre la arena",
+    "buzzMaking.alt.pov_b": "Plano aéreo generado: dos figuras diminutas corren por las dunas",
+    "buzzMaking.alt.pov_c": "El mismo plano con tratamiento de cámara y una interfaz encima",
+    "buzzMaking.l.4": "Look de cámara + interfaz",
+    "buzzMaking.s7.c2": "La interfaz de esta página es una ilustración redibujada; la del corto lleva los textos de la historia.",
+    "buzzMaking.s7.h": "Montaje, color y acabado",
+    "buzzMaking.s8.p1": "Dirigió una sola persona, pero el trabajo se repartió como en un equipo pequeño. Doce conversaciones con Claude, cada una responsable de un único departamento y coordinadas por una sesión «ayudante de dirección»: guion, maquetas, VR, imagen, vídeo, sonido, música, montaje, cuentas de producción, redes sociales y método.",
+    "buzzMaking.s8.p2": "Lo que lo hizo seguro fue un puñado de normas cortas:",
+    "buzzMaking.r1.h": "Cada uno lo suyo",
+    "buzzMaking.r1.p": "Una sesión solo toca sus archivos. Lo que es de otro departamento se pide, no se edita.",
+    "buzzMaking.r2.h": "Copia antes de tocar",
+    "buzzMaking.r2.p": "Una copia de seguridad con fecha antes de cada cambio, y una nota de cómo deshacerlo.",
+    "buzzMaking.r3.h": "Un registro común",
+    "buzzMaking.r3.p": "Cada sesión añade su entrada al final de un registro compartido. Nadie reescribe lo que ya hay.",
+    "buzzMaking.r4.h": "Ningún gasto sin un sí",
+    "buzzMaking.r4.p": "Primero el coste, y el sí es del director, dado a la sesión que va a generar.",
+    "buzzMaking.r5.h": "Decir cuándo algo no cuadra",
+    "buzzMaking.r5.p": "Si documentos, archivos y prompts no coinciden, la sesión lo dice y no elige por su cuenta.",
+    "buzzMaking.r6.h": "Decide el director",
+    "buzzMaking.r6.p": "El trabajo técnico se delega. Las decisiones creativas y el guion, no.",
+    "buzzMaking.s8.h": "Un equipo de sesiones de IA",
+    "buzzMaking.s9.h": "Lo que hemos aprendido",
+    "buzzMaking.q1.h": "La maqueta manda.",
+    "buzzMaking.q1.p": "Lo que no está en la maqueta, la IA se lo inventa. Posición, tiempos y cámara se deciden antes de generar.",
+    "buzzMaking.q2.h": "El corto es su mejor referencia.",
+    "buzzMaking.q2.p": "Los fotogramas del montaje aprobado mantienen la luz, la ropa y los objetos mejor que cualquier imagen nueva.",
+    "buzzMaking.q3.h": "Saber el coste antes de pulsar el botón.",
+    "buzzMaking.q3.p": "Recortar el vídeo de referencia al tramo exacto y parar en dos intentos.",
+    "buzzMaking.q4.h": "Arreglar donde sale más barato.",
+    "buzzMaking.q4.p": "El ritmo se arregla en el montaje y una luz algo desviada, en el etalonaje. Solo se regenera lo que no tiene arreglo.",
+    "buzzMaking.q5.h": "Guardar después de cada toma.",
+    "buzzMaking.q5.p": "Varias tomas de VR sobrevivieron solo en archivos de autoguardado. Una toma sin guardar no existe.",
+    "buzzMaking.q6.h": "Un solo documento vigente para cada cosa.",
+    "buzzMaking.q6.p": "Lo que se retira se aparta, nunca se borra, y todo el mundo trabaja con la misma lista de planos.",
+    "buzzMaking.s9.h3n": "El rodaje en cifras",
+    "buzzMaking.f1": "días de producción",
+    "buzzMaking.f2": "escenas, un archivo de Blender cada una",
+    "buzzMaking.f5": "tomas rodadas cámara en mano en VR, todas las escenas",
+    "buzzMaking.f6": "clips generados con IA",
+    "buzzMaking.f7": "planos en el montaje final",
+    "buzzMaking.f8": "de duración",
+    "buzzMaking.f3": "sesiones de IA, un director",
+    "buzzMaking.f4": "frase de diálogo, susurrada",
+    "buzzMaking.play": "Ver cómo se hizo",
+    "buzzMaking.film": "Ver el cortometraje",
+    "buzzMaking.hero.lead": "Una madre y su hijo de ocho años cruzan el desierto y se refugian en una fábrica abandonada. Así se hizo el corto: una maqueta en 3D, una cámara en mano dentro de la realidad virtual y una IA que revela lo que se ha rodado.",
+    "buzzMaking.s1.p1": "<em>Buzz</em> es un cortometraje de terror bélico de unos tres minutos y medio. Una madre y su hijo de ocho años cruzan el desierto a pie y se refugian en una fábrica abandonada. Solo hay una frase, susurrada: el miedo lo lleva el sonido, y los momentos más tensos son los de silencio.",
+    "buzzMaking.s1.p2": "Se hizo en quince días, del 8 al 22 de noviembre de 2026, con un solo director, una cadena de producción virtual y un equipo de asistentes de IA. Esta página explica el proceso y deja la historia en paz, para que puedas ver el corto sin saber cómo acaba.",
+    "buzzMaking.s1.pull": "La IA no pone en escena la película. Dónde está cada personaje, cuánto dura un plano y cómo se mueve la cámara se decide a mano. La IA revela ese material, como un laboratorio revela un negativo.",
+    "buzzMaking.s9.h3": "Herramientas",
+    "buzzMaking.tl.1": "Producción virtual",
+    "buzzMaking.tl.3": "Imagen con IA",
+    "buzzMaking.tl.5": "Plataforma de generación",
+    "buzzMaking.tl.6": "Montaje, color y grano",
+    "buzzMaking.tl.8": "Asistente de producción",
+    "buzzMaking.vote.p": "<b>BUZZ — Behind the Scenes: Shooting an AI Film in VR</b> participa oficialmente en la Temporada 2 de los Chroma Awards, el concurso de cine y medios hechos con IA. Vota hoy para ayudarle a ganar un premio de una bolsa de más de 450.000 $.",
+    "buzzMaking.vote": "Votar en los Chroma Awards",
     "neverSleepAgain.e1.number": "Episodio 01",
     "neverSleepAgain.e1.text": "Ella se despierta, mira el móvil… y grita.",
     "neverSleepAgain.e1.date": "Domingo 25 oct",
@@ -931,7 +1205,7 @@ const translations = {
     "about.p12": "Y, sobre todo, <strong>tener algo que decir.</strong>",
     "about.quote": "\"Las herramientas de IA generativa caducan rápido, pero las historias perduran para siempre\"",
     "about.noteLabel": "Enfoque creativo",
-    "about.note": "Narrativa visual · Emoción humana · Reflexión social · Atmósfera · Narrativa experimental · Cine asistido por IA",
+    "about.note": "Narrativa visual<br>Emoción humana<br>Reflexión social<br>Atmósfera<br>Narrativa experimental<br>Cine asistido por IA",
     "andSpring.title": "... AND SPRING",
     "andSpring.description1": "A través del cuerpo, la danza y el cambio de las estaciones, una mujer recorre un paisaje emocional en constante transformación. Cada estación deja una huella; cada movimiento, un recuerdo. Y después del invierno, la primavera siempre regresa.",
     "andSpring.watch": "VER VÍDEO",
@@ -1348,6 +1622,45 @@ function stopPlayer(film) {
   $(".film-now", film).textContent = "";
 }
 
+// ONE TAKE: its title is drawn in one stroke, with the red dot at the tip.
+function drawTitle() {
+  if (calm) return;
+  const line = $("#take-line");
+  const dot = $("#take-dot");
+  const length = line.getTotalLength();
+  const time = 3200;
+  let start;
+  const finish = () => {
+    line.style.strokeDasharray = "";
+    dot.setAttribute("cx", 2124);
+    dot.setAttribute("cy", 0);
+  };
+  const step = (now) => {
+    start ??= now;
+    const part = Math.min((now - start) / time, 1);
+    if (part === 1 || !line.isConnected || !$("#one-take").open) return finish();
+    const drawn = length * (part < 0.5 ? 2 * part * part : 1 - (-2 * part + 2) ** 2 / 2);
+    const tip = line.getPointAtLength(drawn);
+    line.style.strokeDasharray = `${drawn} ${length * 2}`;
+    dot.setAttribute("cx", tip.x);
+    dot.setAttribute("cy", tip.y);
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// NEVER SLEEP AGAIN: the sheet looks like a phone recording, with its counter running.
+let recording;
+function startRecording() {
+  const started = Date.now();
+  const show = () => {
+    const seconds = Math.floor((Date.now() - started) / 1000);
+    $("#rec-time").textContent = [seconds / 3600, (seconds / 60) % 60, seconds % 60].map((n) => String(Math.floor(n)).padStart(2, "0")).join(":");
+  };
+  show();
+  recording = setInterval(show, 1000);
+}
+
 function showFilmFromAddress() {
   const wanted = films.find((film) => `#${film.id}` === location.hash);
   const fromEpisode = Boolean(wanted && lastFilm?.dataset.parent === wanted.id);
@@ -1359,9 +1672,12 @@ function showFilmFromAddress() {
   if (wanted && !wanted.open) {
     wanted.showModal();
     wanted.scrollTop = fromEpisode ? scrolls.get(wanted) ?? 0 : 0;
-    const target = fromEpisode ? $(`.card[href="#${lastFilm.id}"]`, wanted) : $("h2", wanted);
+    const target = fromEpisode ? $(`a[href="#${lastFilm.id}"]`, wanted) : $("h2", wanted);
     target.focus({ preventScroll: true });
+    if (wanted.id === "one-take" && !fromEpisode) drawTitle();
   }
+  clearInterval(recording);
+  if (wanted?.id === "never-sleep-again") startRecording();
   lastFilm = wanted;
   document.body.classList.toggle("locked", Boolean(wanted));
 }
@@ -1394,7 +1710,10 @@ films.forEach((film) => {
     });
   });
 
-  $("[data-back]", film)?.addEventListener("click", () => film.close());
+  $$("[data-back]", film).forEach((button) => button.addEventListener("click", (event) => {
+    event.preventDefault();
+    film.close();
+  }));
 
   $$("[data-scroll]", film).forEach((button) => {
     button.addEventListener("click", () => {
@@ -1410,7 +1729,7 @@ films.forEach((film) => {
     stopPlayer(film);
     const now = play.closest(".episode-video") ? t("series.makingOf")
       : play.dataset.now ? t(play.dataset.now)
-      : $(".card-title", play)?.textContent;
+      : $(".card-title", play.closest("li") ?? play)?.textContent;
     const player = makePlayer(play, [$("h2", film).textContent, now].filter(Boolean).join(", "));
     const hero = $(".film-hero", film);
     $(".film-now", film).textContent = now ?? "";
@@ -1434,6 +1753,36 @@ theater.addEventListener("close", () => $(".theater-screen", theater).replaceChi
 // Blockout and final image, one over the other
 $$(".compare input").forEach((range) => {
   range.addEventListener("input", () => range.parentElement.style.setProperty("--split", `${range.value}%`));
+});
+
+// BUZZ, layer by layer: blockout, generated shot and finished film, one over the other.
+$$("[data-layers]").forEach((stack) => {
+  const layers = $$(".layer", stack);
+  const buttons = $$(".layer-steps button", stack);
+  const names = stack.dataset.names?.split(" ");
+  let shown = 0;
+  let timer;
+  const show = (index) => {
+    shown = index;
+    layers.forEach((layer, i) => layer.classList.toggle("is-on", i <= index));
+    buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+    if (!names) return;
+    const label = $(".layer-name span", stack.parentElement);
+    label.dataset.i18n = names[index];
+    label.textContent = t(names[index]);
+  };
+  const stop = () => clearInterval(timer);
+  let chosen = false;
+  buttons.forEach((button, i) => button.addEventListener("click", () => {
+    chosen = true;
+    stop();
+    show(i);
+  }));
+  if (calm) return show(layers.length - 1);
+  new IntersectionObserver(([entry]) => {
+    stop();
+    if (entry.isIntersecting && !chosen) timer = setInterval(() => show((shown + 1) % layers.length), 3400);
+  }, { threshold: 0.4 }).observe(stack);
 });
 
 // When YouTube refuses to play one video here (error 153: the browser hides the page's address),
