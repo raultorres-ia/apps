@@ -167,7 +167,7 @@ h1 { margin-left: -0.05em; font-weight: 300; font-size: clamp(54px, 7.4vw, 124px
 .wreath-links a:hover { text-decoration-thickness: 2px; }
 
 /* ---------- About */
-.about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(32px, 6vw, 110px); align-items: start; }
+.about { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 760px); gap: 32px clamp(32px, 6vw, 96px); align-items: start; }
 .portrait { width: 100%; height: auto; -webkit-mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(transparent, #000 12%, #000 80%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent) intersect, linear-gradient(transparent, #000 12%, #000 80%, transparent); }
 .about-copy > p, .about-copy .more p { max-width: 64ch; margin-top: 20px; color: var(--mist); }
 .about-copy strong { color: var(--ice); }
@@ -377,7 +377,7 @@ figcaption { margin-top: 10px; color: var(--mist); font-size: 15px; }
   .film-recognition li a { padding: 6px 0; }
   .contact ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
   .award-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 16px; }
-  .portrait { max-width: 420px; }
+  .portrait { max-width: 220px; }
   .cards-series { grid-template-columns: minmax(0, 1fr); }
   .hero-image { object-position: 55% 50%; }
   .hero-content { padding-bottom: 88px; }
