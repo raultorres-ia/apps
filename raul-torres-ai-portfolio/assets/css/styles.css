@@ -306,6 +306,7 @@ a:hover > .play-mark, a:hover .play-mark { background: var(--sky); }
 .finale .frame { grid-row: 1 / 5; }
 .finale .card:focus-visible .frame { outline: 3px solid var(--sky); outline-offset: 4px; }
 .finale .card-facts { grid-area: 1 / 2; align-self: end; }
+.finale .card-facts span { white-space: normal; }
 .finale .card-title { grid-area: 2 / 2; }
 .finale > div { grid-area: 3 / 2; }
 .series-episodes .finale .card-title { font-size: clamp(32px, 4vw, 60px); line-height: 1.05; }
@@ -554,7 +555,7 @@ figcaption { margin-top: 10px; color: var(--mist); font-size: 15px; }
   .film-recognition li { padding: 10px 0; }
   .film-recognition li a { padding: 6px 0; }
   .contact ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
-  .award-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 16px; }
+  .award-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; }
   .portrait { max-width: 220px; }
   .cards-series { grid-template-columns: minmax(0, 1fr); }
   .about-side { justify-self: center; max-width: 320px; }
@@ -595,6 +596,17 @@ figcaption { margin-top: 10px; color: var(--mist); font-size: 15px; }
   .episode-credits dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .episode-credits dd { grid-column: 1; margin-bottom: 12px; }
 }
+
+/* The narrowest phones: the filters in two columns, and the bars with a logo or REC keep the X without its word. */
+@media (max-width: 389px) {
+  .award-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .film-bar:has(.take-mark, .rec) { gap: 4px; }
+  .film-bar:has(.take-mark) .film-back { margin-right: auto; }
+  .film-bar:has(.take-mark) .film-now { display: none; }
+  .film-bar:has(.take-mark, .rec) [data-close] { margin-left: 0; }
+  .film-bar:has(.take-mark, .rec) [data-close] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 359px) { .film-heading h2 { font-size: 11.6vw; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

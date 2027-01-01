@@ -3,6 +3,16 @@ const translations = {
   en: {
     "nav.skip": "Skip to films",
     "nav.menu": "Menu",
+    "nav.label": "Primary navigation",
+    "poster.buzz": "BUZZ – short film poster",
+    "poster.andSpring": "... AND SPRING poster artwork",
+    "poster.friday": "FRIDAY poster artwork",
+    "poster.unfurnished": "UNFURNISHED poster artwork",
+    "poster.strange": "STRANGE poster artwork",
+    "poster.reviver": "REVIVER poster artwork",
+    "poster.elevator": "ELEVATOR poster artwork",
+    "poster.powerOff": "POWER OFF poster artwork",
+    "poster.neverSleepAgain": "NEVER SLEEP AGAIN poster artwork",
     "nav.awards": "Awards",
     "nav.credentials": "Jury and partners",
     "hero.reel": "Video portfolio",
@@ -495,7 +505,7 @@ const translations = {
     "about.p4": "My work is particularly focused on <strong>visual storytelling, atmosphere, and emotion</strong>. Through my films, I explore themes such as human behavior, loneliness, identity, social disconnection, memory, love, loss, transformation, and the contradictions of contemporary society.",
     "about.p5": "Projects such as <strong>“… and spring”</strong>, one of my most personal and intimate films, reflect this approach by combining visual storytelling, dance, music, symbolism, and emotion to explore human relationships and the process of accepting change and loss.",
     "about.p6": "I am interested in AI not as the source of creativity, but as a tool that can expand the possibilities of filmmaking while remaining in service of a distinctly human vision.",
-    "about.p7": "My short films have been <strong>selected, nominated, and awarded at international film festivals</strong>, receiving Best AI Film awards, official selections, nominations, and finalist recognition in international competitions.",
+    "about.p7": "My short films have been <strong>selected, nominated, and awarded at international film festivals and AI film festivals</strong>, receiving Best AI Film awards, official selections, nominations, and finalist recognition in international competitions.",
     "about.p8": "Beyond my work as a filmmaker, I am actively involved in the emerging AI filmmaking community as a <strong>Film Festival Jury Member, Dreamina Creative Partner, Kling AI Elite Creator, Shaike Certified Creator, and Founding Creator at Shoowai</strong>.",
     "about.p9": "Alongside my filmmaking practice, I bring more than <strong>20 years of experience in education and teacher training</strong>. This dual perspective allows me not only to create with emerging technologies, but also to research, teach, and critically reflect on how they are transforming creativity, audiovisual language, and the filmmaking process itself.",
     "about.p10": "For me, <strong>AI filmmaking is not about pressing a button and generating content.</strong>",
@@ -705,6 +715,16 @@ const translations = {
   es: {
     "nav.skip": "Ir a las obras",
     "nav.menu": "Menú",
+    "nav.label": "Navegación principal",
+    "poster.buzz": "Cartel de BUZZ",
+    "poster.andSpring": "Cartel de ... AND SPRING",
+    "poster.friday": "Cartel de FRIDAY",
+    "poster.unfurnished": "Cartel de UNFURNISHED",
+    "poster.strange": "Cartel de STRANGE",
+    "poster.reviver": "Cartel de REVIVER",
+    "poster.elevator": "Cartel de ELEVATOR",
+    "poster.powerOff": "Cartel de POWER OFF",
+    "poster.neverSleepAgain": "Cartel de NEVER SLEEP AGAIN",
     "nav.awards": "Premios",
     "nav.credentials": "Jurado y colaboraciones",
     "hero.reel": "Videoportfolio",
@@ -1197,7 +1217,7 @@ const translations = {
     "about.p4": "Mi trabajo se centra especialmente en <strong>la narrativa visual, la atmósfera y la emoción</strong>. A través de mis películas, exploro temas como el comportamiento humano, la soledad, la identidad, la desconexión social, la memoria, el amor, la pérdida, la transformación y las contradicciones de la sociedad contemporánea.",
     "about.p5": "Proyectos como <strong>“… and spring”</strong>, una de mis películas más personales e íntimas, reflejan este enfoque al combinar narrativa visual, danza, música, simbolismo y emoción para explorar las relaciones humanas y el proceso de aceptar el cambio y la pérdida.",
     "about.p6": "Me interesa la IA no como fuente de creatividad, sino como una herramienta capaz de ampliar las posibilidades del cine sin dejar de estar al servicio de una visión claramente humana.",
-    "about.p7": "Mis cortometrajes han sido <strong>seleccionados, nominados y premiados en festivales internacionales de cine</strong>, obteniendo premios a la Mejor Película de IA, selecciones oficiales, nominaciones y reconocimientos como finalista en competiciones internacionales.",
+    "about.p7": "Mis cortometrajes han sido <strong>seleccionados, nominados y premiados en festivales internacionales de cine y en festivales de cine con IA</strong>, obteniendo premios a la Mejor Película de IA, selecciones oficiales, nominaciones y reconocimientos como finalista en competiciones internacionales.",
     "about.p8": "Más allá de mi trabajo como cineasta, participo activamente en la comunidad emergente del cine con IA como <strong>miembro del jurado de festivales de cine, socio creativo de Dreamina, creador de élite de Kling AI, creador certificado de Shaike y creador fundador de Shoowai</strong>.",
     "about.p9": "Paralelamente a mi práctica cinematográfica, aporto más de <strong>20 años de experiencia en educación y formación docente</strong>. Esta doble perspectiva me permite no solo crear con tecnologías emergentes, sino también investigar, enseñar y reflexionar críticamente sobre cómo están transformando la creatividad, el lenguaje audiovisual y el propio proceso cinematográfico.",
     "about.p10": "Para mí, <strong>hacer cine con IA no consiste en pulsar un botón y generar contenido.</strong>",
@@ -1591,6 +1611,7 @@ function renderAwards() {
 // ---------------------------------------------------------------- Films: the address (#buzz) decides which one is open
 const scrolls = new Map(); // Where each series was left when one of its episodes opened.
 let lastFilm;
+let opener; // The link on the page that opened the film: the focus goes back to it.
 let openedHere = false;
 const playsHere = location.protocol.startsWith("http"); // A page opened as a file cannot embed YouTube.
 
@@ -1677,6 +1698,7 @@ function showFilmFromAddress() {
     target.focus({ preventScroll: true });
     if (wanted.id === "one-take" && !fromEpisode) drawTitle();
   }
+  if (!wanted && lastFilm) opener?.focus({ preventScroll: true });
   clearInterval(recording);
   if (wanted?.id === "never-sleep-again") startRecording();
   lastFilm = wanted;
@@ -1827,6 +1849,11 @@ addEventListener("message", (event) => {
   $("a", note).focus();
 });
 
+document.addEventListener("click", (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link && !link.closest("dialog") && films.some((film) => `#${film.id}` === link.hash)) opener = link;
+});
+
 addEventListener("hashchange", (event) => {
   const before = new URL(event.oldURL).hash;
   const wasFilm = films.some((film) => `#${film.id}` === before);
@@ -1888,7 +1915,7 @@ if (!calm) {
       $("video", card).loop = true;
       card.addEventListener("pointerenter", () => playPreview(card));
       card.addEventListener("pointerleave", () => stopPreview(card));
-      card.addEventListener("focus", () => playPreview(card));
+      card.addEventListener("focus", () => card.matches(":focus-visible") && playPreview(card));
       card.addEventListener("blur", () => stopPreview(card));
     });
   } else {
@@ -1913,7 +1940,9 @@ function setMenu(open) {
 menuToggle.addEventListener("click", () => setMenu(!header.classList.contains("menu-open")));
 $$("#primary-navigation a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") setMenu(false);
+  if (event.key !== "Escape" || !header.classList.contains("menu-open")) return;
+  setMenu(false);
+  menuToggle.focus();
 });
 new IntersectionObserver(([entry]) => header.classList.toggle("is-solid", !entry.isIntersecting), {
   rootMargin: "-80px 0px 0px 0px"
