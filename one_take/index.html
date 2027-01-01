@@ -36,7 +36,7 @@ p{max-width:62ch;text-wrap:pretty}
 .cabeza p{margin-top:2.2vw;font-size:clamp(17px,1.5vw,23px);line-height:1.5;max-width:27em}
 .ver{display:inline-flex;align-items:center;min-height:48px;margin-top:22px;padding:0 24px;border-radius:24px;background:var(--hueso);color:var(--tinta);font-weight:700;text-decoration:none}
 .ver:hover{background:#fff}
-.botones{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.botones{display:grid;grid-template-columns:repeat(2,max-content);gap:12px;margin-top:22px}
 .botones .ver{margin-top:0}
 .ver+.ver{background:none;color:var(--hueso);box-shadow:inset 0 0 0 2px var(--hueso)}
 .ver+.ver:hover{background:var(--hueso);color:var(--tinta)}
@@ -114,6 +114,7 @@ article+article{margin-top:clamp(96px,12vw,190px)}
 @media(max-width:600px){
   .menu{gap:0 14px}.menu a,.menu button{font-size:14px}.menu a[href='#creditos']{display:none}
   .portada{padding-top:64px}
+  .botones{grid-template-columns:repeat(2,minmax(0,1fr))}.botones .ver{justify-content:center;padding:0 4px}
   .plano img{aspect-ratio:9/16}.via{font-size:13px}
   .paradas{grid-template-columns:repeat(2,minmax(0,1fr))}
   .creditos dl{grid-template-columns:minmax(0,1fr);gap:2px}.creditos dd{grid-column:1;margin-bottom:12px}
@@ -142,6 +143,7 @@ article+article{margin-top:clamp(96px,12vw,190px)}
       <a class="ver" href="#capitulo-1" data-en="Watch episode 1">Ver el capítulo 1</a>
       <a class="ver" href="#capitulo-2" data-en="Watch episode 2">Ver el capítulo 2</a>
       <a class="ver" href="#capitulo-3" data-en="Watch episode 3">Ver el capítulo 3</a>
+      <a class="ver" href="#capitulo-4" data-en="Watch episode 4">Ver el capítulo 4</a>
     </div>
   </div>
   <img src="media/portada.jpg" width="1920" height="1080" alt="Una astronauta mira de perfil dentro del casco, con una luz roja encendida junto al cuello y la Tierra detrás." data-en-alt="An astronaut seen in profile inside her helmet, a red light glowing by her neck, with the Earth behind her.">
@@ -245,6 +247,38 @@ article+article{margin-top:clamp(96px,12vw,190px)}
       <div class="via" aria-hidden="true"><span>0:01</span><span>0:02</span><span>0:03</span><span>0:04</span><span>0:05</span><span>0:07</span></div>
     </div>
   </article>
+
+  <article id="capitulo-4">
+    <div class="ficha">
+      <div>
+        <p class="num" data-en="Episode 4">Capítulo 4</p>
+        <h2 lang="en">New Year, New Us</h2>
+      </div>
+      <p data-en="Two young women ride a roller coaster together. Then the train stops upside down.">Dos chicas se suben juntas a una montaña rusa. Entonces, el tren se para boca abajo.</p>
+    </div>
+    <div class="pantalla"><a class="yt" href="https://youtu.be/RdsrFGWN-Is" target="_blank" rel="noopener" aria-label="Ver «New Year, New Us»" data-en-aria="Watch “New Year, New Us”"><img src="media/capitulo-4.jpg" width="1920" height="1080" alt="" loading="lazy"><span class="play" style="top:77%" aria-hidden="true"><svg viewBox="0 0 20 22" fill="currentColor"><path d="M1 1.2v19.6a1 1 0 0 0 1.5.9l16.6-9.8a1 1 0 0 0 0-1.8L2.5.3A1 1 0 0 0 1 1.2z"/></svg></span></a></div>
+    <p class="enlace"><a href="https://youtu.be/RdsrFGWN-Is" target="_blank" rel="noopener" data-en="Watch on YouTube">Ver en YouTube</a></p>
+    <dl class="datos">
+      <div><dt data-en="Shot">Plano</dt><dd data-en="45 seconds">45 segundos</dd></div>
+      <div><dt data-en="With credits">Con los créditos</dt><dd data-en="55 seconds">55 segundos</dd></div>
+      <div><dt data-en="Dialogue">Diálogo</dt><dd data-en="None">No tiene</dd></div>
+      <div><dt data-en="Year">Año</dt><dd>2027</dd></div>
+    </dl>
+
+    <div class="tira">
+      <h3 data-en="The camera’s path">El recorrido de la cámara</h3>
+      <p data-en="It is fixed to the train, in front of them both. That is why they always look upright on screen, even when the train is upside down and the sea is above them. These six moments belong to the first 14 seconds of the shot.">Va fija al tren, delante de las dos. Por eso en pantalla siempre se las ve derechas, también cuando el tren está boca abajo y el mar queda arriba. Estos seis instantes son de los primeros 14 segundos del plano.</p>
+      <div class="plano">
+        <img src="media/new-year-1.jpg" alt="La chica pelirroja ríe mientras el tren sube junto al mar" data-en-alt="The red-haired young woman laughs as the train climbs by the sea" loading="lazy" style="object-position:76% 50%">
+        <img src="media/new-year-2.jpg" alt="La chica de la cazadora vaquera se gira hacia su compañera" data-en-alt="The young woman in the denim jacket turns to her companion" loading="lazy" style="object-position:22% 50%">
+        <img src="media/new-year-3.jpg" alt="Las dos, de la mano, antes de la caída" data-en-alt="The two of them, hand in hand, before the drop" loading="lazy" style="object-position:50% 50%">
+        <img src="media/new-year-4.jpg" alt="Las dos gritan al empezar la caída" data-en-alt="They both scream as the drop begins" loading="lazy" style="object-position:50% 50%">
+        <img src="media/new-year-5.jpg" alt="El tren gira y la vía morada queda detrás" data-en-alt="The train turns over, with the purple track behind" loading="lazy" style="object-position:24% 50%">
+        <img src="media/new-year-6.jpg" alt="El tren, boca abajo, con la trenza y los árboles colgando" data-en-alt="The train upside down, with the braid and the trees hanging" loading="lazy" style="object-position:74% 50%">
+      </div>
+      <div class="via" aria-hidden="true"><span>0:01</span><span>0:04</span><span>0:07</span><span>0:09</span><span>0:11</span><span>0:14</span></div>
+    </div>
+  </article>
 </section>
 
 <section class="banda claro" id="como">
@@ -315,6 +349,28 @@ article+article{margin-top:clamp(96px,12vw,190px)}
       <div class="rotulos"><span data-en="Blockout">Maqueta</span><span data-en="Final image">Imagen final</span></div>
       <p class="nota" data-en="Both are second 5.2 of the shot. Drag to compare them.">Las dos son del segundo 5,2 del plano. Arrastra para compararlas.</p>
     </div>
+
+    <div class="caso">
+      <h3 data-en="Episode 4 · New Year, New Us">Capítulo 4 · New Year, New Us</h3>
+      <div class="dos">
+        <div>
+          <p data-en="Claude, an AI, built the roller coaster in Blender and worked out the drop with gravity and friction. In that scene the train never moves. What drops and turns over is the whole park.">Claude, una IA, construyó la montaña rusa en Blender y calculó la caída con la gravedad y el rozamiento. En esa escena el tren no se mueve. Lo que cae y da la vuelta es el parque entero.</p>
+          <p data-en="HappyWan received the blockout and a text, with no images, and generated the 45 seconds in one go. The passengers behind them are not in the blockout. HappyWan added them, because Raül Torres decided it that way.">HappyWan recibió la maqueta y un texto, sin ninguna imagen, y generó los 45 segundos de una vez. Los pasajeros de atrás no están en la maqueta. Los añadió HappyWan, porque así lo decidió Raül Torres.</p>
+        </div>
+        <div>
+          <p data-en="Claude moved the camera, following Raül Torres’s directions and under his supervision. He chose a lower framing, so that the hands could be seen.">La cámara la movió Claude, con las indicaciones y la supervisión de Raül Torres. Él eligió un encuadre más bajo, para que se vieran las manos.</p>
+          <p data-en="Some of the sound comes from the HappyWan video, and the effects were made with ElevenLabs, an AI.">Una parte del sonido sale del vídeo de HappyWan, y los efectos se hicieron con ElevenLabs, una IA.</p>
+        </div>
+      </div>
+      <div class="compara">
+        <img src="media/montana-final.jpg" alt="Imagen final: las dos chicas ríen en el tren, parado boca abajo, con el mar arriba" data-en-alt="Final image: the two young women laugh on the train, stopped upside down, with the sea above">
+        <img class="encima" src="media/montana-maqueta.jpg" alt="Maqueta de Blender: una figura azul y otra amarilla en el mismo tren, sin pasajeros detrás" data-en-alt="Blender blockout: a blue figure and a yellow one on the same train, with no passengers behind">
+        <span class="tirador" aria-hidden="true"><svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1 1 7l6 6M19 1l6 6-6 6"/></svg></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar la maqueta con la imagen final de «New Year, New Us»" data-en-aria="Compare the blockout with the final image of “New Year, New Us”">
+      </div>
+      <div class="rotulos"><span data-en="Blockout">Maqueta</span><span data-en="Final image">Imagen final</span></div>
+      <p class="nota" data-en="Both are the same moment, with the train stopped upside down. Drag to compare them.">Las dos son del mismo instante, con el tren parado boca abajo. Arrastra para compararlas.</p>
+    </div>
   </div>
 </section>
 
@@ -370,6 +426,22 @@ article+article{margin-top:clamp(96px,12vw,190px)}
         <li><a class="yt" href="https://youtu.be/L-PZalPE6r0?t=90" target="_blank" rel="noopener"><span data-en="Sound">El sonido</span> <small>1:30</small></a></li>
       </ol>
     </div>
+    <div class="mo" id="making-of-4" data-yt-es="26_WLOVUUp8" data-yt-en="U5sdfibEo-Y">
+      <h3 data-en="Episode 4 · New Year, New Us">Capítulo 4 · New Year, New Us</h3>
+      <p data-en="How “New Year, New Us” was made, from the roller coaster in Blender to the sound. It lasts 1 minute and 45 seconds, and it doesn’t show the end of the episode.">Cómo se hizo «New Year, New Us», de la montaña rusa en Blender al sonido. Dura 1 minuto y 45 segundos, y no enseña el final del capítulo.</p>
+      <div class="pantalla"><a class="yt" href="https://youtu.be/26_WLOVUUp8" target="_blank" rel="noopener" aria-label="Ver el making-of de «New Year, New Us»" data-en-aria="Watch the making of “New Year, New Us”"><img src="media/making-of-4.jpg" width="1920" height="1080" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 20 22" fill="currentColor"><path d="M1 1.2v19.6a1 1 0 0 0 1.5.9l16.6-9.8a1 1 0 0 0 0-1.8L2.5.3A1 1 0 0 0 1 1.2z"/></svg></span></a></div>
+      <p class="enlace"><a href="https://youtu.be/26_WLOVUUp8" target="_blank" rel="noopener" data-en="Watch on YouTube">Ver en YouTube</a></p>
+      <ol class="paradas" aria-label="Partes del making-of de «New Year, New Us»" data-en-aria="Parts of the making of “New Year, New Us”">
+        <li><a class="yt" href="https://youtu.be/26_WLOVUUp8?t=10" target="_blank" rel="noopener"><span data-en="The idea">La idea</span> <small>0:10</small></a></li>
+        <li><a class="yt" href="https://youtu.be/26_WLOVUUp8?t=15" target="_blank" rel="noopener"><span data-en="The track">La vía</span> <small>0:15</small></a></li>
+        <li><a class="yt" href="https://youtu.be/26_WLOVUUp8?t=24" target="_blank" rel="noopener"><span data-en="The train">El tren</span> <small>0:24</small></a></li>
+        <li><a class="yt" href="https://youtu.be/26_WLOVUUp8?t=38" target="_blank" rel="noopener"><span data-en="The camera">La cámara</span> <small>0:38</small></a></li>
+        <li><a class="yt" href="https://youtu.be/26_WLOVUUp8?t=53" target="_blank" rel="noopener"><span data-en="Upside down">Boca abajo</span> <small>0:53</small></a></li>
+        <li><a class="yt" href="https://youtu.be/26_WLOVUUp8?t=60" target="_blank" rel="noopener"><span data-en="The video">El vídeo</span> <small>1:00</small></a></li>
+        <li><a class="yt" href="https://youtu.be/26_WLOVUUp8?t=80" target="_blank" rel="noopener"><span data-en="Sound">El sonido</span> <small>1:20</small></a></li>
+        <li><a class="yt" href="https://youtu.be/26_WLOVUUp8?t=91" target="_blank" rel="noopener"><span data-en="The drop">La caída</span> <small>1:31</small></a></li>
+      </ol>
+    </div>
   </div>
 </section>
 </main>
@@ -402,6 +474,14 @@ article+article{margin-top:clamp(96px,12vw,190px)}
         <dt data-en="Camera">Cámara</dt><dd data-en="Raül Torres, with OnSetMobile">Raül Torres, con OnSetMobile</dd>
         <dt data-en="Closing camera path">Recorrido final de la cámara</dt><dd data-en="Claude, directed and supervised by Raül Torres">Claude, con las indicaciones y la supervisión de Raül Torres</dd>
         <dt data-en="Video generated with AI">Vídeo hecho con IA</dt><dd>Seedance 2.5</dd>
+        <dt data-en="Sound effects generated with AI">Efectos de sonido hechos con IA</dt><dd>ElevenLabs</dd>
+        <dt data-en="Tools">Programas</dt><dd data-en="Blender and DaVinci Resolve">Blender y DaVinci Resolve</dd>
+      </dl>
+      <h3 data-en="Episode 4 · New Year, New Us">Capítulo 4 · New Year, New Us</h3>
+      <dl>
+        <dt data-en="Director">Dirección</dt><dd>Raül Torres</dd>
+        <dt data-en="Camera path">Recorrido de la cámara</dt><dd data-en="Claude, directed and supervised by Raül Torres">Claude, con las indicaciones y la supervisión de Raül Torres</dd>
+        <dt data-en="Video generated with AI">Vídeo hecho con IA</dt><dd>HappyWan</dd>
         <dt data-en="Sound effects generated with AI">Efectos de sonido hechos con IA</dt><dd>ElevenLabs</dd>
         <dt data-en="Tools">Programas</dt><dd data-en="Blender and DaVinci Resolve">Blender y DaVinci Resolve</dd>
       </dl>
