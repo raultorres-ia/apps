@@ -100,26 +100,32 @@ h2:focus { outline: 0; }
   position: relative;
   display: flex;
   align-items: flex-end;
-  min-height: max(560px, 100svh);
+  min-height: clamp(480px, 76svh, 800px);
   overflow: hidden;
   isolation: isolate;
 }
-.hero-image { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 56% 42%; animation: arrive 14s cubic-bezier(0.2, 0.6, 0.2, 1) both; }
+.hero-image {
+  position: absolute; z-index: -2; top: var(--header); left: var(--side);
+  width: calc(100% - 2 * var(--side)); height: calc(100% - var(--header));
+  object-fit: cover; object-position: 56% 42%;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(transparent, #000 12%);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent) intersect, linear-gradient(transparent, #000 12%);
+  animation: arrive 1.6s ease-out both;
+}
 .hero::before {
   content: "";
   position: absolute;
   z-index: -1;
   inset: 0;
-  background:
-    linear-gradient(0deg, var(--night) 0, rgba(7, 11, 19, 0.62) 22%, transparent 52%),
-    linear-gradient(180deg, rgba(7, 11, 19, 0.6), transparent 130px);
+  background: linear-gradient(0deg, var(--night) 0, rgba(7, 11, 19, 0.62) 22%, transparent 52%);
 }
-@keyframes arrive { from { transform: scale(1.07); } to { transform: none; } }
-.hero-content { padding: 0 var(--side) clamp(48px, 8vh, 92px); }
-h1 { margin-left: -0.05em; font-weight: 300; font-size: clamp(58px, 10vw, 176px); line-height: 0.95; letter-spacing: -0.02em; }
+@keyframes arrive { from { opacity: 0; } }
+.hero-content { padding: 0 var(--side) clamp(28px, 4vh, 48px); }
+h1 { margin-left: -0.05em; font-weight: 300; font-size: clamp(54px, 7.4vw, 124px); line-height: 0.98; letter-spacing: -0.02em; }
 .hero-subtitle { margin-top: 20px; font-size: clamp(19px, 1.7vw, 26px); line-height: 1.35; text-wrap: balance; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
-.hero-credit { position: absolute; right: var(--side); bottom: clamp(48px, 8vh, 92px); padding: 10px 0; font-size: 15px; text-decoration-color: var(--mist); }
+.hero-credit { position: absolute; right: var(--side); bottom: clamp(28px, 4vh, 48px); padding: 10px 0; font-size: 15px; text-decoration-color: var(--mist); }
 
 /* ---------- Films */
 #works { padding-top: 0; }
