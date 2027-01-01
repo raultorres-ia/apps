@@ -307,7 +307,7 @@ const translations = {
     "contact.x": "X",
     "contact.tiktok": "TikTok",
     "contact.youtube": "YouTube",
-    "footer.copyright": "© 2026 Raül Torres. Creative Portfolio.",
+    "footer.copyright": "© 2027 Raül Torres. Creative Portfolio.",
     "footer.tagline": "Cinema with AI, human perspective."
   },
   es: {
@@ -617,7 +617,7 @@ const translations = {
     "contact.x": "X",
     "contact.tiktok": "TikTok",
     "contact.youtube": "YouTube",
-    "footer.copyright": "© 2026 Raül Torres. Portfolio Creativo.",
+    "footer.copyright": "© 2027 Raül Torres. Portfolio Creativo.",
     "footer.tagline": "Cine con IA, mirada humana."
   }
 };
