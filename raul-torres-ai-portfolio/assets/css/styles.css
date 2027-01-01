@@ -363,6 +363,7 @@ figcaption { margin-top: 10px; color: var(--mist); font-size: 15px; }
 .film-bar .take-mark { width: 112px; height: auto; stroke-width: 21; }
 .card-title .take-mark { width: min(280px, 75%); margin: 14px 0 8px; stroke-width: 15; }
 #one-take { overflow-x: clip; }
+#one-take .film-bar { background: var(--night); }
 #one-take .film-hero:not(.has-player) { height: auto; padding-top: 72px; overflow: visible; }
 #one-take .film-hero::before { display: none; }
 #one-take .film-heading { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px 5vw; align-items: end; width: 100%; padding-bottom: 36px; }
@@ -376,7 +377,7 @@ figcaption { margin-top: 10px; color: var(--mist); font-size: 15px; }
 .has-player + .take-episodes { padding-top: 36px; }
 .take-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 36px; margin: 0 var(--side); }
 .take-strip li { position: relative; }
-.take-strip img { width: 100%; height: clamp(280px, calc(100dvh - 450px), 640px); object-fit: cover; }
+.take-strip img { width: 100%; height: clamp(280px, calc(100dvh - 505px), 640px); object-fit: cover; }
 .take-strip li > div { margin-top: 24px; padding: 24px 16px 0 0; border-top: 3px solid var(--ice); }
 .take-strip li:nth-child(4n+1) > div { margin-left: calc(-1 * var(--side)); padding-left: var(--side); }
 .take-number { position: relative; color: var(--mist); line-height: 1.5; }
@@ -389,6 +390,8 @@ figcaption { margin-top: 10px; color: var(--mist); font-size: 15px; }
 .take-links a { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; text-decoration-thickness: 1px; }
 .take-links a:hover { color: var(--sky); }
 .take-links small { font-weight: 400; font-size: 15px; }
+.take-strip .episode-nets { position: relative; z-index: 2; width: fit-content; }
+.film-heading .episode-nets { margin-top: 10px; }
 .take-facts { padding: clamp(28px, 3vw, 48px) var(--side) clamp(56px, 7vw, 104px); }
 .take-facts .film-meta { margin-top: 0; }
 .episode .episode-path li span { border-top: 2px solid var(--ice); }
