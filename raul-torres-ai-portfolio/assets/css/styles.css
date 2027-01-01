@@ -228,17 +228,22 @@ dialog::backdrop { background: rgba(3, 5, 9, 0.86); }
 .film-bar button:hover { color: var(--sky); }
 .film-bar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; }
 .film-bar [data-close] { margin-left: 16px; font-weight: 700; }
+/* Discreet soft edges, like the cards; the shade below only helps to read the title. */
+.film-hero {
+  --down: linear-gradient(transparent, #000 12px, #000 calc(100% - 12px), transparent);
+  --across: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+}
 .film-hero { position: relative; display: flex; align-items: flex-end; height: clamp(440px, 70dvh, 740px); overflow: hidden; isolation: isolate; }
 .film-hero > img {
   position: absolute; z-index: -2; top: 64px; left: var(--side);
   width: calc(100% - 2 * var(--side)); height: calc(100% - 64px);
   object-fit: cover; object-position: 50% 32%;
-  -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(transparent, #000 12%);
+  -webkit-mask: var(--across), var(--down);
   -webkit-mask-composite: source-in;
-  mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent) intersect, linear-gradient(transparent, #000 12%);
+  mask: var(--across) intersect, var(--down);
 }
-.film-hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, var(--night) 0, rgba(7, 11, 19, 0.66) 24%, transparent 58%); }
-.film-heading { padding: 0 var(--side) clamp(24px, 4vh, 44px); }
+.film-hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, rgba(7, 11, 19, 0.7) 0, rgba(7, 11, 19, 0.42) 20%, transparent 44%); }
+.film-heading { padding: 0 calc(var(--side) + clamp(14px, 2vw, 34px)) clamp(24px, 4vh, 44px); }
 .film-heading h2 { margin-left: -0.04em; font-size: clamp(44px, 6.4vw, 108px); line-height: 0.98; letter-spacing: -0.01em; }
 .film-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; margin-top: 26px; }
 .film-actions .text-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--ice); }
@@ -379,7 +384,7 @@ figcaption { margin-top: 10px; color: var(--mist); font-size: 15px; }
 #one-take .film-bar { background: var(--night); }
 #one-take .film-hero:not(.has-player) { height: auto; padding-top: 72px; overflow: visible; }
 #one-take .film-hero::before { display: none; }
-#one-take .film-heading { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px 5vw; align-items: end; width: 100%; padding-bottom: 36px; }
+#one-take .film-heading { padding-right: var(--side); padding-left: var(--side); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px 5vw; align-items: end; width: 100%; padding-bottom: 36px; }
 #one-take .has-player .film-heading { display: none; }
 #one-take .film-heading h2 { margin: 0; }
 #one-take .film-heading p { font-size: clamp(17px, 1.3vw, 20px); line-height: 1.5; }
@@ -456,7 +461,7 @@ figcaption { margin-top: 10px; color: var(--mist); font-size: 15px; }
 .layer { position: absolute; inset: 0; clip-path: inset(0 100% 0 0); transition: clip-path 1.3s cubic-bezier(0.6, 0, 0.2, 1); }
 .layer.is-on { clip-path: inset(0); }
 .layer img { width: 100%; height: 100%; object-fit: cover; }
-.hero-layers { position: absolute; z-index: -2; top: 64px; left: var(--side); width: calc(100% - 2 * var(--side)); height: calc(100% - 64px); -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(transparent, #000 12%); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent) intersect, linear-gradient(transparent, #000 12%); }
+.hero-layers { position: absolute; z-index: -2; top: 64px; left: var(--side); width: calc(100% - 2 * var(--side)); height: calc(100% - 64px); -webkit-mask: var(--across), var(--down); -webkit-mask-composite: source-in; mask: var(--across) intersect, var(--down); }
 .hero-layers img { object-position: 50% 60%; }
 .has-player .hero-layers { display: none; }
 .layer-name { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
@@ -597,4 +602,12 @@ figcaption { margin-top: 10px; color: var(--mist); font-size: 15px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, ::before, ::after { animation: none !important; transition: none !important; }
+}
+
+/* On a phone the episodes carry several buttons: they go below the picture, not over the faces. */
+@media (max-width: 760px) {
+  .episode .film-hero:not(.has-player) { display: block; height: auto; padding-top: 64px; }
+  .episode .film-hero::before { display: none; }
+  .episode .film-hero > img, .episode .hero-layers { position: relative; z-index: 0; top: 0; left: 0; width: calc(100% - 2 * var(--side)); height: auto; aspect-ratio: 4 / 3; margin: 0 var(--side); }
+  .episode .film-heading { padding: 18px var(--side) 0; }
 }
