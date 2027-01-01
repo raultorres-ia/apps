@@ -43,8 +43,218 @@ const translations = {
     "credentials.kling": "Elite Creators Program",
     "credentials.shoowai": "Founding Creator",
     "credentials.shaike": "Certified Creator",
-    "oneTake.description1": "Each episode is a single shot, with no cuts.",
+    "oneTake.description1": "Each episode is a single shot, with no cuts. Its length depends on the AI video model: 45 seconds with HappyWan or 30 with Seedance 2.5.",
+    "neverSleepAgain.description1": "A girl sleeps. Someone walks through her house with a phone in hand, recording everything. She finds out only when she watches the videos.",
+    "neverSleepAgain.start": "Watch from episode 1",
+    "neverSleepAgain.all": "All episodes",
     "oneTake.tech7": "Sound effects by ElevenLabs",
+    "series.episodes": "Episodes",
+    "series.makingOf": "Making of",
+    "series.credits": "Credits",
+    "series.back": "Back to",
+    "oneTake.e1.number": "Episode 1",
+    "oneTake.fact11": "Shot",
+    "oneTake.e1.fact1": "45 seconds",
+    "oneTake.fact12": "With credits",
+    "oneTake.e1.fact2": "54.5 seconds",
+    "oneTake.fact13": "Dialogue",
+    "oneTake.e1.fact3": "None",
+    "oneTake.fact14": "Year",
+    "oneTake.e1.shot1": "Both of them in the red-lit airlock",
+    "oneTake.e1.shot2": "The hatch opens behind them",
+    "oneTake.e1.shot3": "Her in space as the ship drifts away",
+    "oneTake.e1.shot4": "Her helmet, from the front",
+    "oneTake.e1.shot5": "Her helmet, in profile",
+    "oneTake.e1.shot6": "They find each other again",
+    "oneTake.e1.making1": "Raül Torres shot inside the scene with his phone. He used OnSetMobile, a Blender tool he made himself. The camera moved along a rail and he tilted it and adjusted its turns, in one 45-second take.",
+    "oneTake.e1.making2": "The blockout comes from that take. The sound of the mix comes from the video HappyWan generated.",
+    "oneTake.e1.part1": "Story",
+    "oneTake.e1.part2": "Scene",
+    "oneTake.e1.part3": "Camera",
+    "oneTake.e1.part4": "Look",
+    "oneTake.e1.part5": "Image",
+    "oneTake.e1.part6": "Colour and light",
+    "oneTake.e1.part7": "Sound",
+    "oneTake.e1.part8": "The shot",
+    "oneTake.e1.credit1": "Director",
+    "oneTake.e1.credit4": "Raül Torres, with OnSetMobile",
+    "oneTake.e1.credit5": "Video and images generated with AI",
+    "oneTake.e1.credit6": "HappyWan, Seedream and GPT Image",
+    "oneTake.e1.credit7": "Tools",
+    "oneTake.e1.credit8": "Blender and DaVinci Resolve",
+    "series.watchEpisode": "Watch the episode",
+    "oneTake.e1.synopsis": "Two astronauts, a couple, lose their ship and are left alone in space, joined by a cable. When the light in her helmet turns red, they have to decide what to do with the time they have left.",
+    "oneTake.e1.path": "The camera’s path",
+    "oneTake.e1.pathText": "It starts squeezed between the two of them inside the airlock, follows them out into space, circles her helmet and finds them together again. These six moments belong to the first 30 seconds of the shot.",
+    "oneTake.e1.final": "Final image: the two astronauts in the red-lit airlock",
+    "oneTake.e1.blockout": "Blender blockout: the same figures, in green and orange",
+    "oneTake.e1.compare": "Compare the blockout with the final image of “15 Seconds”",
+    "oneTake.label01": "Blockout",
+    "oneTake.label11": "Final image",
+    "oneTake.e1.compareNote": "Both are second 2.5 of the shot. Drag to compare them.",
+    "oneTake.e1.watchMaking": "Watch the making of “15 Seconds”",
+    "oneTake.e1.makingVideo": "How “15 Seconds” was made, from the story to the sound mix. It lasts 2 minutes and 42 seconds, and it doesn’t show the end of the episode.",
+    "oneTake.e2.number": "Episode 2",
+    "oneTake.fact22": "With slow motion and credits",
+    "oneTake.e2.fact2": "65.4 seconds",
+    "oneTake.e2.shot1": "The rooftops of Girona and the Cathedral, from the air",
+    "oneTake.e2.shot2": "The motorbike from behind, with the girl holding on",
+    "oneTake.e2.shot3": "The motorbike leans into a turn in the square, with the police behind",
+    "oneTake.e2.shot4": "The motorbike flees along the wall, with the police behind",
+    "oneTake.e2.shot5": "The motorbike reaches the top of the Cathedral steps",
+    "oneTake.e2.shot6": "The motorbike crosses the lower square towards an arch",
+    "oneTake.e2.making1": "The episode is set in Girona, but none of it was filmed there. Raül Torres chose the Cathedral steps and asked for them to be as close to the real ones as possible. Claude built the neighbourhood in Blender at full scale. The streets and the outlines of 282 buildings come from OpenStreetMap, and the heights come from an aerial laser scan by the Institut Cartogràfic i Geològic de Catalunya.",
+    "oneTake.e2.making2": "This time OnSetMobile wasn’t used, because of how difficult the scene is. Claude, an AI, made the camera’s path in Blender, following Raül Torres’s directions and under his supervision.",
+    "oneTake.e2.making3": "Some of the sound comes from the HappyWan video. Other sounds were made with ElevenLabs, an AI, or created with code.",
+    "oneTake.e2.part1": "The place",
+    "oneTake.e2.part2": "Map and laser scan",
+    "oneTake.e2.part3": "The city",
+    "oneTake.e2.part4": "The steps",
+    "oneTake.e2.part6": "The video",
+    "oneTake.e2.part7": "Light and colour",
+    "oneTake.e2.credit3": "Camera path",
+    "oneTake.e2.credit4": "Claude, directed and supervised by Raül Torres",
+    "oneTake.e2.credit6": "HappyWan and GPT Image",
+    "oneTake.e2.credit7": "Sound effects generated with AI",
+    "oneTake.e2.credit11": "Location data",
+    "oneTake.e2.credit12": "Map: © OpenStreetMap contributors, ODbL",
+    "oneTake.e2.credit13": "Laser scan and aerial photo: © Institut Cartogràfic i Geològic de Catalunya, CC BY 4.0",
+    "oneTake.e2.synopsis": "Early on a winter morning, someone flees from the police on a motorbike through the old town of Girona, with a girl holding on behind. The chase crosses the squares and goes down the Cathedral steps.",
+    "oneTake.e2.pathText": "It starts above the rooftops, drops to street level and follows the motorbike from behind. In the square it gets ahead, goes down the steps in front of it and, at the bottom, falls back behind it again. These six moments belong to the first 22 seconds of the shot.",
+    "oneTake.e2.final": "Final image: the motorbike leans over in the wet square, with a police motorbike behind",
+    "oneTake.e2.blockout": "Blender blockout: the same motorbikes and the same square, as simple shapes",
+    "oneTake.e2.compare": "Compare the blockout with the final image of “Hold On”",
+    "oneTake.e2.compareNote": "Both are second 11.2 of the shot. Drag to compare them.",
+    "oneTake.e2.watchMaking": "Watch the making of “Hold On”",
+    "oneTake.e2.makingVideo": "How Girona was recreated for “Hold On”, from the map to the sound mix. It lasts 3 minutes and 30 seconds, and it doesn’t show the end of the episode.",
+    "oneTake.e3.number": "Episode 3",
+    "oneTake.e3.fact1": "30 seconds",
+    "oneTake.e3.fact2": "40.7 seconds",
+    "oneTake.e3.shot1": "The soldier walks through the trench, seen from behind",
+    "oneTake.e3.shot2": "A comrade shaves by the entrance to a dugout",
+    "oneTake.e3.shot3": "The soldier looks back",
+    "oneTake.e3.shot4": "The soldier turns his head as he reaches the corner",
+    "oneTake.e3.shot5": "In the fog, another comrade fires over the sandbags",
+    "oneTake.e3.shot6": "The comrade turns and looks at the soldier",
+    "oneTake.e3.making1": "Claude, an AI, built the trench in Blender. It was inspired by real trenches, without copying any of them. Each person is a block of one colour, because Raül Torres asked for it that way.",
+    "oneTake.e3.making2": "Seedance 2.5 received the blockout and a text, with no images, and generated the 30 seconds in one go. Some of the sound comes from that video, and the effects were made with ElevenLabs, an AI.",
+    "oneTake.e3.making3": "This time the camera is a hybrid process. Claude planned the path and Raül Torres approved it. Then he operated the camera with his phone inside that scene, using OnSetMobile, up to second 20. The closing path is Claude’s, following his directions and under his supervision.",
+    "oneTake.e3.part1": "The idea",
+    "oneTake.e3.part2": "The trench",
+    "oneTake.e3.part3": "The rail",
+    "oneTake.e3.part4": "The phone",
+    "oneTake.e3.part5": "The two cameras",
+    "oneTake.e3.part7": "Colour",
+    "oneTake.e3.part8": "Sound",
+    "oneTake.e3.credit5": "Closing camera path",
+    "oneTake.e3.credit7": "Video generated with AI",
+    "oneTake.e3.synopsis": "In a war, a soldier makes his way through a trench, looking for one of his own comrades.",
+    "oneTake.e3.pathText": "It follows the soldier from behind, close to his back, and passes a comrade who is shaving. At the corner of the trench it turns with him, and another comrade appears in the fog, firing over the sandbags. These six moments belong to the first 7 seconds of the shot.",
+    "oneTake.e3.final": "Final image: the soldier from behind and his comrade, firing in the fog",
+    "oneTake.e3.blockout": "Blender blockout: a blue block and a yellow one in the same trench",
+    "oneTake.e3.compare": "Compare the blockout with the final image of “The Other Half”",
+    "oneTake.e3.compareNote": "Both are second 5.2 of the shot. Drag to compare them.",
+    "oneTake.e3.watchMaking": "Watch the making of “The Other Half”",
+    "oneTake.e3.makingVideo": "How “The Other Half” was made, from the 3D trench to the sound. It lasts 1 minute and 52 seconds, and it doesn’t show the end of the episode.",
+    "oneTake.e4.number": "Episode 4",
+    "oneTake.e4.fact2": "55 seconds",
+    "oneTake.e4.shot1": "The red-haired young woman laughs as the train climbs by the sea",
+    "oneTake.e4.shot2": "The young woman in the denim jacket turns to her companion",
+    "oneTake.e4.shot3": "The two of them, hand in hand, before the drop",
+    "oneTake.e4.shot4": "They both scream as the drop begins",
+    "oneTake.e4.shot5": "The train turns over, with the purple track behind",
+    "oneTake.e4.shot6": "The train upside down, with the braid and the trees hanging",
+    "oneTake.e4.making1": "Claude, an AI, built the roller coaster in Blender and worked out the drop with gravity and friction. In that scene the train never moves. What drops and turns over is the whole park.",
+    "oneTake.e4.making2": "HappyWan received the blockout and a text, with no images, and generated the 45 seconds in one go. The passengers behind them are not in the blockout. HappyWan added them, because Raül Torres decided it that way.",
+    "oneTake.e4.making3": "Claude moved the camera, following Raül Torres’s directions and under his supervision. He chose a lower framing, so that the hands could be seen.",
+    "oneTake.e4.making4": "Some of the sound comes from the HappyWan video, and the effects were made with ElevenLabs, an AI.",
+    "oneTake.e4.part2": "The track",
+    "oneTake.e4.part3": "The train",
+    "oneTake.e4.part4": "The camera",
+    "oneTake.e4.part5": "Upside down",
+    "oneTake.e4.part8": "The drop",
+    "oneTake.e4.synopsis": "Two young women ride a roller coaster together. Then the train stops upside down.",
+    "oneTake.e4.pathText": "It is fixed to the train, in front of them both. That is why they always look upright on screen, even when the train is upside down and the sea is above them. These six moments belong to the first 14 seconds of the shot.",
+    "oneTake.e4.final": "Final image: the two young women laugh on the train, stopped upside down, with the sea above",
+    "oneTake.e4.blockout": "Blender blockout: a blue figure and a yellow one on the same train, with no passengers behind",
+    "oneTake.e4.compare": "Compare the blockout with the final image of “New Year, New Us”",
+    "oneTake.e4.compareNote": "Both are the same moment, with the train stopped upside down. Drag to compare them.",
+    "oneTake.e4.watchMaking": "Watch the making of “New Year, New Us”",
+    "oneTake.e4.makingVideo": "How “New Year, New Us” was made, from the roller coaster in Blender to the sound. It lasts 1 minute and 45 seconds, and it doesn’t show the end of the episode.",
+    "oneTake.thanks": "Special thanks to Dreamina AI and its Partner Program for making it possible to explore and create this kind of AI-driven short film.",
+    "oneTake.rights": "All rights reserved",
+    "neverSleepAgain.e1.number": "Episode 01",
+    "neverSleepAgain.e1.text": "She wakes up, looks at her phone… and screams.",
+    "neverSleepAgain.e1.date": "Sunday, Oct 25",
+    "neverSleepAgain.e2.number": "Episode 02",
+    "neverSleepAgain.e2.text": "She sleeps… but someone is walking through the house.",
+    "neverSleepAgain.e2.date": "Monday, Oct 26",
+    "neverSleepAgain.e3.number": "Episode 03",
+    "neverSleepAgain.e3.text": "She sleeps… and the camera moves closer to the bed.",
+    "neverSleepAgain.e3.date": "Tuesday, Oct 27",
+    "neverSleepAgain.e4.number": "Episode 04",
+    "neverSleepAgain.e4.text": "She sleeps… but you can hear a breath that is not hers.",
+    "neverSleepAgain.e4.date": "Wednesday, Oct 28",
+    "neverSleepAgain.e5.number": "Episode 05",
+    "neverSleepAgain.e5.text": "She sleeps… and the mirror above her bed sees everything.",
+    "neverSleepAgain.e5.date": "Thursday, Oct 29",
+    "neverSleepAgain.e6.number": "Episode 06",
+    "neverSleepAgain.e6.text": "She sleeps… but someone is already inside.",
+    "neverSleepAgain.e6.date": "Friday, Oct 30",
+    "neverSleepAgain.e7.number": "Episode 07 · Final episode",
+    "neverSleepAgain.e7.text": "On Halloween night, we finally discover the truth. The grand finale. Don’t miss it!",
+    "neverSleepAgain.e7.date": "Saturday, Oct 31 · Halloween Night",
+    "neverSleepAgain.episodesTitle": "The episodes",
+    "neverSleepAgain.episodesText": "A seven-episode series: six episodes of roughly 30 seconds and a 2:08 finale on Halloween night.",
+    "neverSleepAgain.m1.b2": "The house",
+    "neverSleepAgain.m1.b3": "Before there was a single shot, there was a house. Every room of the series was built in Blender with simple volumes and flat colors, no textures: a bedroom, a bathroom, an empty room, a hallway, a living-dining room, a kitchen and an entrance, furnished down to the chairs around the table and the bowl on the hallway console.",
+    "neverSleepAgain.m1.b4": "That is why the house never changes. Every episode starts from a camera placed inside this same space, so the hallway in one episode is the same hallway in the next.",
+    "neverSleepAgain.m1.b5cap0": "The whole house from above",
+    "neverSleepAgain.m1.b5alt0": "Top-down plan of the house with the roof removed: bedroom, bathroom and empty room on top; hallway in the middle; living-dining room, kitchen and entrance below.",
+    "neverSleepAgain.m1.b5cap1": "Walkthrough of the blockout · sped up 2×",
+    "neverSleepAgain.m1.b5alt1": "Walkthrough of the Blender blockout of the house: bedroom, hallway, kitchen and living room in flat colors.",
+    "neverSleepAgain.m1.b6": "Even the light is placed here: the cold blue of the street at the windows, streetlamp stripes through the blinds, the glow of a phone. They are only lamps in Blender, but they tell every later step where the night comes from.",
+    "neverSleepAgain.m1.b7": "The night in the grade",
+    "neverSleepAgain.m1.b8": "The blockout is not the final look, and neither is the generated video. The night is built last, in DaVinci Resolve Studio. This sweep goes through the four stages of a single shot: the Blender view, the reference render, the Seedance 2.5 generation and the graded result. In the final frame almost everything has gone to black. Only the ceiling light, the door frames and the warm window survive.",
+    "neverSleepAgain.m1.b9cap0": "Blender → reference → Seedance 2.5 → DaVinci Resolve",
+    "neverSleepAgain.m1.b9alt0": "One hallway shot in four stages: Blender view, grey reference render, Seedance video and a nearly black graded result.",
+    "neverSleepAgain.m1.b10": "The look we were after: deep crushed blacks, cold blue-green walls, warm light only where there is a real source — the window, the reflections on the floor — and the soft, grainy finish of a phone recording at night.",
+    "neverSleepAgain.m1.title": "The house in Blender and building the night in the grade",
+    "neverSleepAgain.m2.b2": "Every shot of the series follows the same short path, from a camera in Blender to a clip on the timeline.",
+    "neverSleepAgain.m2.stepText1": "A camera is placed inside the Blender house and the move is rehearsed: where it starts, where it ends and how fast it travels.",
+    "neverSleepAgain.m2.step2": "Reference",
+    "neverSleepAgain.m2.stepText2": "The move is rendered as a short grey reference clip. It carries the layout of the space, the framing and the camera move. It carries no look.",
+    "neverSleepAgain.m2.step3": "Prompt",
+    "neverSleepAgain.m2.stepText3": "Seedance 2.5, in Dreamina, receives the reference clip, the images of the scene and a written prompt in English. It asks for the shake of a hand-held phone and the real sounds of the room (recording beep, clicks, footsteps, creaks, cloth rustle). Never music.",
+    "neverSleepAgain.m2.step4": "Review",
+    "neverSleepAgain.m2.stepText4": "Every result is checked against the plan. When something breaks, the references are tightened and the shot is generated again.",
+    "neverSleepAgain.m2.step5": "Edit and grade",
+    "neverSleepAgain.m2.stepText5": "The shots that survive go to DaVinci Resolve Studio, where they are joined and graded (see the first part).",
+    "neverSleepAgain.m2.title": "From reference to shot",
+    "neverSleepAgain.m3.b2": "Every episode wants to look like what it is inside the story: a recording made on a phone. That feeling does not come from the generated image. It is built on top, in Fusion, the compositing page inside DaVinci Resolve Studio.",
+    "neverSleepAgain.m3.step1": "One composition per clip",
+    "neverSleepAgain.m3.stepText1": "Every shot goes into its own Fusion composition. The generated video comes in untouched and nothing is baked into it: everything that follows is a layer on top.",
+    "neverSleepAgain.m3.step2": "The phone’s player",
+    "neverSleepAgain.m3.stepText2": "The interface of a phone playing a video back is built from scratch: color backgrounds cut with rectangle and ellipse masks for the pause button, the progress bar and the playhead; text nodes for the file name (VID_0001, VID_0002, VID_0003…) and the times; and animated merges so the playhead moves with the video.",
+    "neverSleepAgain.m3.step3": "The phone’s eye",
+    "neverSleepAgain.m3.stepText3": "A chain of small adjustments gives the image the soft, over-processed finish of a phone camera at night: a night LUT, lifted shadows, light noise reduction, a touch of sharpening and a vignette.",
+    "neverSleepAgain.m3.step4": "Fixes inside the shot",
+    "neverSleepAgain.m3.stepText4": "Fusion also solves problems. Matching the color of one episode to the one before, lifting a face or, in Reflection, using masks on the head and body of the reflection and a day-for-night correction.",
+    "neverSleepAgain.m3.b4": "Because every layer is an independent element, any detail of the phone can be adjusted without generating the shot again.",
+    "neverSleepAgain.m3.title": "The phone in Fusion",
+    "neverSleepAgain.tool1.role": "Set",
+    "neverSleepAgain.tool1.text": "The whole house is rebuilt in 3D. Every shot starts from a camera placed inside that space, so the house is always the same house.",
+    "neverSleepAgain.tool2.role": "Moving image",
+    "neverSleepAgain.tool2.text": "Generates the videos from each scene's references. This is where the light, the camera moves and the shake of the phone come to life.",
+    "neverSleepAgain.tool3.role": "Edit and color",
+    "neverSleepAgain.tool3.text": "Joins the shots and builds the night: a dark grade, deep crushed blacks and the cold, grainy look of a nighttime recording.",
+    "neverSleepAgain.tool4.role": "Creative support",
+    "neverSleepAgain.tool4.text": "Connected to Blender and Dreamina, it helps prepare the references and write the instructions for each shot.",
+    "neverSleepAgain.toolsText": "The series is made with artificial intelligence and 3D, under human direction that decides every shot. This is what sits behind it.",
+    "neverSleepAgain.noteText": "This series was inspired by 90s horror cinema, by films like A Nightmare on Elm Street and Scream, by the great Wes Craven. This is my homage.",
+    "neverSleepAgain.noteTitle": "Director’s note",
+    "neverSleepAgain.made": "Web series created by Raül Torres with artificial intelligence tools under human direction.",
+    "neverSleepAgain.thanks": "Special thanks to Dreamina AI and its Partner Program for making it possible to explore and create this kind of AI-driven series.",
     "works.eyebrow": "WORKS",
     "buzz.title": "BUZZ",
     "buzz.description1": "A mother and her eight-year-old son cross the desert on foot and take shelter in an abandoned factory. A war-horror short with a single whispered line, shot entirely in virtual reality.",
@@ -397,8 +607,218 @@ const translations = {
     "credentials.kling": "Programa Elite Creators",
     "credentials.shoowai": "Creador fundador",
     "credentials.shaike": "Creador certificado",
-    "oneTake.description1": "Cada capítulo es un único plano secuencia, sin cortes.",
+    "oneTake.description1": "Cada capítulo es un único plano secuencia, sin cortes. Su duración depende del modelo de vídeo con IA: 45 segundos con HappyWan o 30 con Seedance 2.5.",
+    "neverSleepAgain.description1": "Una chica duerme. Alguien recorre su casa con el móvil en la mano y lo graba todo. Ella no se entera hasta que ve los vídeos.",
+    "neverSleepAgain.start": "Ver desde el episodio 1",
+    "neverSleepAgain.all": "Todos los episodios",
     "oneTake.tech7": "Efectos de sonido con ElevenLabs",
+    "series.episodes": "Capítulos",
+    "series.makingOf": "Cómo se hizo",
+    "series.credits": "Créditos",
+    "series.back": "Volver a",
+    "oneTake.e1.number": "Capítulo 1",
+    "oneTake.fact11": "Plano",
+    "oneTake.e1.fact1": "45 segundos",
+    "oneTake.fact12": "Con los créditos",
+    "oneTake.e1.fact2": "54,5 segundos",
+    "oneTake.fact13": "Diálogo",
+    "oneTake.e1.fact3": "No tiene",
+    "oneTake.fact14": "Año",
+    "oneTake.e1.shot1": "Los dos en la esclusa, con luz roja",
+    "oneTake.e1.shot2": "La compuerta se abre detrás de ellos",
+    "oneTake.e1.shot3": "Ella en el espacio, con la nave alejándose",
+    "oneTake.e1.shot4": "El casco de ella, de frente",
+    "oneTake.e1.shot5": "El casco de ella, de perfil",
+    "oneTake.e1.shot6": "Los dos se encuentran otra vez",
+    "oneTake.e1.making1": "Raül Torres rodó dentro de la escena con el móvil. Usó OnSetMobile, una herramienta para Blender que ha hecho él mismo. La cámara avanzaba por un raíl y él la inclinaba y ajustaba el giro, en una sola toma de 45 segundos.",
+    "oneTake.e1.making2": "De esa toma sale la maqueta. El sonido de la mezcla sale del vídeo que generó HappyWan.",
+    "oneTake.e1.part1": "Historia",
+    "oneTake.e1.part2": "Escena",
+    "oneTake.e1.part3": "Cámara",
+    "oneTake.e1.part4": "Aspecto",
+    "oneTake.e1.part5": "Imagen",
+    "oneTake.e1.part6": "Color y luz",
+    "oneTake.e1.part7": "Sonido",
+    "oneTake.e1.part8": "El plano",
+    "oneTake.e1.credit1": "Dirección",
+    "oneTake.e1.credit4": "Raül Torres, con OnSetMobile",
+    "oneTake.e1.credit5": "Vídeo e imágenes hechos con IA",
+    "oneTake.e1.credit6": "HappyWan, Seedream y GPT Image",
+    "oneTake.e1.credit7": "Programas",
+    "oneTake.e1.credit8": "Blender y DaVinci Resolve",
+    "series.watchEpisode": "Ver el capítulo",
+    "oneTake.e1.synopsis": "Una pareja de astronautas pierde su nave y se queda sola en el espacio, unida por un cable. Cuando la luz del casco de ella pasa a rojo, tienen que decidir qué hacen con el tiempo que les queda.",
+    "oneTake.e1.path": "El recorrido de la cámara",
+    "oneTake.e1.pathText": "Empieza encajada entre los dos dentro de la esclusa, sale con ellos al espacio, rodea el casco de ella y los vuelve a encontrar juntos. Estos seis instantes son de los primeros 30 segundos del plano.",
+    "oneTake.e1.final": "Imagen final: los dos astronautas en la esclusa, con luz roja",
+    "oneTake.e1.blockout": "Maqueta de Blender: las mismas figuras, en verde y naranja",
+    "oneTake.e1.compare": "Comparar la maqueta con la imagen final de «15 Seconds»",
+    "oneTake.label01": "Maqueta",
+    "oneTake.label11": "Imagen final",
+    "oneTake.e1.compareNote": "Las dos son del segundo 2,5 del plano. Arrastra para compararlas.",
+    "oneTake.e1.watchMaking": "Ver el making-of de «15 Seconds»",
+    "oneTake.e1.makingVideo": "Cómo se hizo «15 Seconds», de la historia a la mezcla de sonido. Dura 2 minutos y 42 segundos, y no enseña el final del capítulo.",
+    "oneTake.e2.number": "Capítulo 2",
+    "oneTake.fact22": "Con la cámara lenta y los créditos",
+    "oneTake.e2.fact2": "65,4 segundos",
+    "oneTake.e2.shot1": "Los tejados de Girona y la Catedral, desde el aire",
+    "oneTake.e2.shot2": "La moto, vista desde detrás, con la niña agarrada",
+    "oneTake.e2.shot3": "La moto se inclina para girar en la plaza, con la policía detrás",
+    "oneTake.e2.shot4": "La moto huye junto a la muralla, con la policía detrás",
+    "oneTake.e2.shot5": "La moto llega a lo alto de la escalinata de la Catedral",
+    "oneTake.e2.shot6": "La moto cruza la plaza de abajo hacia un arco",
+    "oneTake.e2.making1": "El capítulo pasa en Girona, pero nada se ha filmado allí. Raül Torres eligió la escalinata de la Catedral y pidió que se pareciera todo lo posible a la real. Claude levantó el barrio en Blender a escala real. Las calles y las plantas de 282 edificios salen de OpenStreetMap, y las alturas, de un escaneado láser aéreo del Institut Cartogràfic i Geològic de Catalunya.",
+    "oneTake.e2.making2": "Esta vez no se usó OnSetMobile, por la dificultad de la escena. El recorrido de la cámara lo hizo Claude, una IA, en Blender, con las indicaciones y la supervisión de Raül Torres.",
+    "oneTake.e2.making3": "Una parte del sonido sale del vídeo de HappyWan. Otros sonidos se hicieron con ElevenLabs, una IA, o se fabricaron con código.",
+    "oneTake.e2.part1": "El lugar",
+    "oneTake.e2.part2": "Mapa y láser",
+    "oneTake.e2.part3": "La ciudad",
+    "oneTake.e2.part4": "La escalinata",
+    "oneTake.e2.part6": "El vídeo",
+    "oneTake.e2.part7": "Luz y color",
+    "oneTake.e2.credit3": "Recorrido de la cámara",
+    "oneTake.e2.credit4": "Claude, con las indicaciones y la supervisión de Raül Torres",
+    "oneTake.e2.credit6": "HappyWan y GPT Image",
+    "oneTake.e2.credit7": "Efectos de sonido hechos con IA",
+    "oneTake.e2.credit11": "Datos del lugar",
+    "oneTake.e2.credit12": "Mapa: © OpenStreetMap contributors, ODbL",
+    "oneTake.e2.credit13": "Láser y foto aérea: © Institut Cartogràfic i Geològic de Catalunya, CC BY 4.0",
+    "oneTake.e2.synopsis": "A primera hora de una mañana de invierno, alguien huye de la policía en moto por el casco antiguo de Girona, con una niña agarrada detrás. La persecución cruza las plazas y baja por la escalinata de la Catedral.",
+    "oneTake.e2.pathText": "Empieza sobre los tejados, cae hasta la calle y sigue a la moto por detrás. En la plaza se le adelanta, baja la escalinata por delante de ella y, abajo, vuelve a quedarse detrás. Estos seis instantes son de los primeros 22 segundos del plano.",
+    "oneTake.e2.final": "Imagen final: la moto se inclina en la plaza mojada, con un policía en moto detrás",
+    "oneTake.e2.blockout": "Maqueta de Blender: las mismas motos y la misma plaza, con volúmenes sencillos",
+    "oneTake.e2.compare": "Comparar la maqueta con la imagen final de «Hold On»",
+    "oneTake.e2.compareNote": "Las dos son del segundo 11,2 del plano. Arrastra para compararlas.",
+    "oneTake.e2.watchMaking": "Ver el making-of de «Hold On»",
+    "oneTake.e2.makingVideo": "Cómo se recreó Girona para «Hold On», del mapa a la mezcla de sonido. Dura 3 minutos y 30 segundos, y no enseña el final del capítulo.",
+    "oneTake.e3.number": "Capítulo 3",
+    "oneTake.e3.fact1": "30 segundos",
+    "oneTake.e3.fact2": "40,7 segundos",
+    "oneTake.e3.shot1": "El soldado avanza por la trinchera, visto desde detrás",
+    "oneTake.e3.shot2": "Un compañero se afeita junto a la entrada de un refugio",
+    "oneTake.e3.shot3": "El soldado mira atrás",
+    "oneTake.e3.shot4": "El soldado gira la cabeza al llegar a la esquina",
+    "oneTake.e3.shot5": "Entre la niebla, otro compañero dispara por encima de los sacos",
+    "oneTake.e3.shot6": "El compañero se vuelve y mira al soldado",
+    "oneTake.e3.making1": "Claude, una IA, construyó la trinchera en Blender. Se inspiró en trincheras reales, sin copiar ninguna. Cada persona es un bloque de un color, porque así lo pidió Raül Torres.",
+    "oneTake.e3.making2": "Seedance 2.5 recibió la maqueta y un texto, sin ninguna imagen, y generó los 30 segundos de una vez. Una parte del sonido sale de ese vídeo, y los efectos se hicieron con ElevenLabs, una IA.",
+    "oneTake.e3.making3": "Esta vez la cámara es un proceso híbrido. Claude planificó el recorrido y Raül Torres lo aprobó. Después, él llevó la cámara con el móvil dentro de esa escena, con OnSetMobile, hasta el segundo 20. El recorrido final es de Claude, con sus indicaciones y su supervisión.",
+    "oneTake.e3.part1": "La idea",
+    "oneTake.e3.part2": "La trinchera",
+    "oneTake.e3.part3": "El raíl",
+    "oneTake.e3.part4": "El móvil",
+    "oneTake.e3.part5": "Las dos cámaras",
+    "oneTake.e3.part7": "El color",
+    "oneTake.e3.part8": "El sonido",
+    "oneTake.e3.credit5": "Recorrido final de la cámara",
+    "oneTake.e3.credit7": "Vídeo hecho con IA",
+    "oneTake.e3.synopsis": "En una guerra, un soldado avanza por una trinchera en busca de uno de sus propios compañeros.",
+    "oneTake.e3.pathText": "Sigue al soldado por detrás, muy cerca de su espalda, y pasa junto a un compañero que se afeita. En la esquina de la trinchera gira con él, y entre la niebla aparece otro compañero, que dispara por encima de los sacos. Estos seis instantes son de los primeros 7 segundos del plano.",
+    "oneTake.e3.final": "Imagen final: el soldado, de espaldas, y su compañero, que dispara entre la niebla",
+    "oneTake.e3.blockout": "Maqueta de Blender: un bloque azul y otro amarillo en la misma trinchera",
+    "oneTake.e3.compare": "Comparar la maqueta con la imagen final de «The Other Half»",
+    "oneTake.e3.compareNote": "Las dos son del segundo 5,2 del plano. Arrastra para compararlas.",
+    "oneTake.e3.watchMaking": "Ver el making-of de «The Other Half»",
+    "oneTake.e3.makingVideo": "Cómo se hizo «The Other Half», de la trinchera en 3D al sonido. Dura 1 minuto y 52 segundos, y no enseña el final del capítulo.",
+    "oneTake.e4.number": "Capítulo 4",
+    "oneTake.e4.fact2": "55 segundos",
+    "oneTake.e4.shot1": "La chica pelirroja ríe mientras el tren sube junto al mar",
+    "oneTake.e4.shot2": "La chica de la cazadora vaquera se gira hacia su compañera",
+    "oneTake.e4.shot3": "Las dos, de la mano, antes de la caída",
+    "oneTake.e4.shot4": "Las dos gritan al empezar la caída",
+    "oneTake.e4.shot5": "El tren gira y la vía morada queda detrás",
+    "oneTake.e4.shot6": "El tren, boca abajo, con la trenza y los árboles colgando",
+    "oneTake.e4.making1": "Claude, una IA, construyó la montaña rusa en Blender y calculó la caída con la gravedad y el rozamiento. En esa escena el tren no se mueve. Lo que cae y da la vuelta es el parque entero.",
+    "oneTake.e4.making2": "HappyWan recibió la maqueta y un texto, sin ninguna imagen, y generó los 45 segundos de una vez. Los pasajeros de atrás no están en la maqueta. Los añadió HappyWan, porque así lo decidió Raül Torres.",
+    "oneTake.e4.making3": "La cámara la movió Claude, con las indicaciones y la supervisión de Raül Torres. Él eligió un encuadre más bajo, para que se vieran las manos.",
+    "oneTake.e4.making4": "Una parte del sonido sale del vídeo de HappyWan, y los efectos se hicieron con ElevenLabs, una IA.",
+    "oneTake.e4.part2": "La vía",
+    "oneTake.e4.part3": "El tren",
+    "oneTake.e4.part4": "La cámara",
+    "oneTake.e4.part5": "Boca abajo",
+    "oneTake.e4.part8": "La caída",
+    "oneTake.e4.synopsis": "Dos chicas se suben juntas a una montaña rusa. Entonces, el tren se para boca abajo.",
+    "oneTake.e4.pathText": "Va fija al tren, delante de las dos. Por eso en pantalla siempre se las ve derechas, también cuando el tren está boca abajo y el mar queda arriba. Estos seis instantes son de los primeros 14 segundos del plano.",
+    "oneTake.e4.final": "Imagen final: las dos chicas ríen en el tren, parado boca abajo, con el mar arriba",
+    "oneTake.e4.blockout": "Maqueta de Blender: una figura azul y otra amarilla en el mismo tren, sin pasajeros detrás",
+    "oneTake.e4.compare": "Comparar la maqueta con la imagen final de «New Year, New Us»",
+    "oneTake.e4.compareNote": "Las dos son del mismo instante, con el tren parado boca abajo. Arrastra para compararlas.",
+    "oneTake.e4.watchMaking": "Ver el making-of de «New Year, New Us»",
+    "oneTake.e4.makingVideo": "Cómo se hizo «New Year, New Us», de la montaña rusa en Blender al sonido. Dura 1 minuto y 45 segundos, y no enseña el final del capítulo.",
+    "oneTake.thanks": "Agradecimiento especial a Dreamina AI y a su Partner Program por hacer posible explorar y crear este tipo de cortometrajes impulsados por IA.",
+    "oneTake.rights": "Todos los derechos reservados",
+    "neverSleepAgain.e1.number": "Episodio 01",
+    "neverSleepAgain.e1.text": "Ella se despierta, mira el móvil… y grita.",
+    "neverSleepAgain.e1.date": "Domingo 25 oct",
+    "neverSleepAgain.e2.number": "Episodio 02",
+    "neverSleepAgain.e2.text": "Ella duerme… pero alguien recorre la casa.",
+    "neverSleepAgain.e2.date": "Lunes 26 oct",
+    "neverSleepAgain.e3.number": "Episodio 03",
+    "neverSleepAgain.e3.text": "Ella duerme… y la cámara se acerca a la cama.",
+    "neverSleepAgain.e3.date": "Martes 27 oct",
+    "neverSleepAgain.e4.number": "Episodio 04",
+    "neverSleepAgain.e4.text": "Ella duerme… pero se oye una respiración que no es la suya.",
+    "neverSleepAgain.e4.date": "Miércoles 28 oct",
+    "neverSleepAgain.e5.number": "Episodio 05",
+    "neverSleepAgain.e5.text": "Ella duerme… y el espejo sobre la cama lo ve todo.",
+    "neverSleepAgain.e5.date": "Jueves 29 oct",
+    "neverSleepAgain.e6.number": "Episodio 06",
+    "neverSleepAgain.e6.text": "Ella duerme… pero alguien ya está dentro.",
+    "neverSleepAgain.e6.date": "Viernes 30 oct",
+    "neverSleepAgain.e7.number": "Episodio 07 · Episodio final",
+    "neverSleepAgain.e7.text": "En la noche de Halloween descubriremos por fin la verdad. El gran final. ¡No te lo pierdas!",
+    "neverSleepAgain.e7.date": "Sábado 31 oct · Noche de Halloween",
+    "neverSleepAgain.episodesTitle": "Los episodios",
+    "neverSleepAgain.episodesText": "Una serie de siete episodios, seis de unos 30 segundos y un final de 2:08 que llega la noche de Halloween.",
+    "neverSleepAgain.m1.b2": "La casa",
+    "neverSleepAgain.m1.b3": "Antes de que existiera un solo plano, existía una casa. Cada estancia de la serie se construyó en Blender con volúmenes simples y colores planos, sin texturas: un dormitorio, un baño, una habitación vacía, un pasillo, un salón-comedor, una cocina y una entrada, todo amueblado hasta las sillas de la mesa y el cuenco de la consola del pasillo.",
+    "neverSleepAgain.m1.b4": "Por eso la casa nunca cambia. Cada episodio parte de una cámara colocada dentro de este mismo espacio, así que el pasillo de un episodio es el mismo pasillo del siguiente.",
+    "neverSleepAgain.m1.b5cap0": "Toda la casa vista desde arriba",
+    "neverSleepAgain.m1.b5alt0": "Plano de la casa visto desde arriba, sin techo: dormitorio, baño y habitación vacía arriba; pasillo en el centro; salón-comedor, cocina y entrada abajo.",
+    "neverSleepAgain.m1.b5cap1": "Recorrido por el blockout · a doble velocidad",
+    "neverSleepAgain.m1.b5alt1": "Recorrido por el blockout de la casa en Blender: dormitorio, pasillo, cocina y salón con colores planos.",
+    "neverSleepAgain.m1.b6": "Hasta la luz se coloca aquí: el azul frío de la calle en las ventanas, las rayas de la farola entre las persianas, el brillo de un móvil. Son solo lámparas en Blender, pero les dicen a todos los pasos siguientes de dónde viene la noche.",
+    "neverSleepAgain.m1.b7": "La noche en el etalonaje",
+    "neverSleepAgain.m1.b8": "El blockout no es el aspecto final, y el vídeo generado tampoco. La noche se construye al final, en DaVinci Resolve Studio. Este barrido recorre las cuatro fases de un mismo plano: la vista de Blender, el render de referencia, la generación con Seedance 2.5 y el resultado etalonado. En el último fotograma casi todo se ha ido a negro. Solo sobreviven la luz del techo, los marcos de las puertas y la ventana cálida.",
+    "neverSleepAgain.m1.b9cap0": "Blender → referencia → Seedance 2.5 → DaVinci Resolve",
+    "neverSleepAgain.m1.b9alt0": "Un mismo plano del pasillo en cuatro fases: vista de Blender, render gris de referencia, vídeo generado con Seedance y resultado etalonado casi negro.",
+    "neverSleepAgain.m1.b10": "El aspecto que buscábamos: negros profundos y aplastados, paredes de un verde azulado frío, luz cálida solo donde hay una fuente real —la ventana, los reflejos del suelo— y el acabado blando y granulado de una grabación de móvil por la noche.",
+    "neverSleepAgain.m1.title": "La casa en Blender y la noche en el etalonaje",
+    "neverSleepAgain.m2.b2": "Todos los planos de la serie siguen el mismo camino corto, de una cámara en Blender a un clip en la línea de tiempo.",
+    "neverSleepAgain.m2.stepText1": "Se coloca una cámara dentro de la casa en Blender y se ensaya el movimiento: dónde empieza, dónde acaba y a qué ritmo avanza.",
+    "neverSleepAgain.m2.step2": "Referencia",
+    "neverSleepAgain.m2.stepText2": "El movimiento se renderiza como un clip corto de referencia en gris. Lleva la distribución del espacio, el encuadre y el movimiento de cámara. No lleva aspecto.",
+    "neverSleepAgain.m2.step3": "Instrucciones",
+    "neverSleepAgain.m2.stepText3": "Seedance 2.5, en Dreamina, recibe el clip de referencia, las imágenes de la escena y unas instrucciones escritas en inglés. Piden el pulso de un móvil en la mano y los sonidos reales de la habitación (pitido de grabación, clics, pasos, crujidos, roce de tela). Música, nunca.",
+    "neverSleepAgain.m2.step4": "Revisión",
+    "neverSleepAgain.m2.stepText4": "Cada resultado se compara con el plano. Cuando algo falla, se refuerzan las referencias y se vuelve a generar.",
+    "neverSleepAgain.m2.step5": "Montaje y color",
+    "neverSleepAgain.m2.stepText5": "Los planos que sobreviven pasan a DaVinci Resolve Studio, donde se unen y se etalonan (está en la primera parte).",
+    "neverSleepAgain.m2.title": "De la referencia al plano",
+    "neverSleepAgain.m3.b2": "Cada episodio quiere parecer lo que es dentro de la historia: una grabación hecha con un móvil. Esa sensación no sale de la imagen generada. Se construye encima, con Fusion, la página de composición que viene dentro de DaVinci Resolve Studio.",
+    "neverSleepAgain.m3.step1": "Una composición por clip",
+    "neverSleepAgain.m3.stepText1": "Cada plano entra en su propia composición de Fusion. El vídeo generado llega tal cual y nada queda incrustado en él: todo lo que viene después es una capa encima.",
+    "neverSleepAgain.m3.step2": "El reproductor del móvil",
+    "neverSleepAgain.m3.stepText2": "La interfaz de un móvil reproduciendo un vídeo se construye desde cero: fondos de color recortados con máscaras de rectángulo y elipse para el botón de pausa, la barra de progreso y el cursor; nodos de texto para el nombre del archivo (VID_0001, VID_0002, VID_0003…) y los tiempos; y fusiones animadas para que el cursor avance al ritmo del vídeo.",
+    "neverSleepAgain.m3.step3": "La mirada del móvil",
+    "neverSleepAgain.m3.stepText3": "Una cadena de pequeños ajustes da a la imagen el acabado blando y sobreprocesado de una cámara de móvil por la noche: una LUT nocturna, un levantamiento de las sombras, una reducción de ruido suave, un poco de nitidez y una viñeta.",
+    "neverSleepAgain.m3.step4": "Arreglos dentro del plano",
+    "neverSleepAgain.m3.stepText4": "Fusion también resuelve problemas. Igualar el color de un episodio con el anterior, aclarar una cara o, en Reflection, usar máscaras sobre la cabeza y el cuerpo del reflejo y una corrección de día a noche.",
+    "neverSleepAgain.m3.b4": "Como cada capa es un elemento independiente, se puede ajustar cualquier detalle del móvil sin volver a generar el plano.",
+    "neverSleepAgain.m3.title": "El móvil en Fusion",
+    "neverSleepAgain.tool1.role": "Escenario",
+    "neverSleepAgain.tool1.text": "La casa está recreada entera en 3D. Cada plano nace de una cámara colocada dentro de ese espacio, así la casa es siempre la misma.",
+    "neverSleepAgain.tool2.role": "Imagen en movimiento",
+    "neverSleepAgain.tool2.text": "Genera los vídeos a partir de las referencias de cada escena. Aquí se le da vida a la luz, a los movimientos de cámara y al pulso del móvil.",
+    "neverSleepAgain.tool3.role": "Montaje y color",
+    "neverSleepAgain.tool3.text": "Une los planos y construye la noche: etalonaje oscuro, negros potenciados y un acabado frío y sucio de grabación nocturna.",
+    "neverSleepAgain.tool4.role": "Apoyo creativo",
+    "neverSleepAgain.tool4.text": "Conectado a Blender y a Dreamina, ayuda a preparar las referencias y a escribir las instrucciones de cada plano.",
+    "neverSleepAgain.toolsText": "La serie está hecha con inteligencia artificial y con 3D, bajo una dirección humana que decide cada plano. Esto es lo que hay detrás.",
+    "neverSleepAgain.noteText": "Esta serie se ha inspirado en el cine de terror de los 90, en películas como Pesadilla en Elm Street y Scream, del gran Wes Craven. Este es mi homenaje.",
+    "neverSleepAgain.noteTitle": "Nota de dirección",
+    "neverSleepAgain.made": "Webserie creada por Raül Torres con herramientas de inteligencia artificial bajo dirección humana.",
+    "neverSleepAgain.thanks": "Agradecimiento especial a Dreamina AI y a su Partner Program por hacer posible explorar y crear esta serie impulsada por IA.",
     "works.eyebrow": "OBRAS",
     "buzz.title": "BUZZ",
     "buzz.description1": "Una madre y su hijo de ocho años cruzan el desierto a pie y se refugian en una fábrica abandonada. Un cortometraje de terror bélico con una sola frase susurrada, rodado íntegramente en realidad virtual.",
@@ -760,9 +1180,14 @@ function applyLanguage(language) {
     if (text !== undefined) element.innerHTML = text;
   });
 
-  // Linked pages that open in English with ?lang=en and in Spanish without it.
-  $$("[data-lang-link]").forEach((link) => {
-    link.href = link.dataset.langLink + (language === "en" ? "?lang=en" : "");
+  $$("[data-i18n-alt]").forEach((image) => { image.alt = t(image.dataset.i18nAlt); });
+  $$("[data-i18n-aria]").forEach((element) => element.setAttribute("aria-label", t(element.dataset.i18nAria)));
+
+  // Videos with one version in each language.
+  $$("[data-youtube-es]").forEach((link) => {
+    const id = language === "es" ? link.dataset.youtubeEs : link.dataset.youtubeEn;
+    link.href = link.href.replace(link.dataset.youtube, id);
+    link.dataset.youtube = id;
   });
 
   // The button names the language it switches to.
@@ -887,29 +1312,39 @@ function renderAwards() {
 }
 
 // ---------------------------------------------------------------- Films: the address (#buzz) decides which one is open
+const scrolls = new Map(); // Where each series was left when one of its episodes opened.
+let lastFilm;
 let openedHere = false;
 let playsHere = location.protocol.startsWith("http"); // A page opened as a file cannot embed YouTube.
 
 function stopPlayer(film) {
   $("iframe", film)?.remove();
   $(".film-hero", film).classList.remove("has-player");
+  $(".film-now", film).textContent = "";
 }
 
 function showFilmFromAddress() {
   const wanted = films.find((film) => `#${film.id}` === location.hash);
-  films.forEach((film) => {
-    if (film !== wanted && film.open) film.close();
-  });
+  const fromEpisode = Boolean(wanted && lastFilm?.dataset.parent === wanted.id);
+  const left = films.find((film) => film !== wanted && film.open);
+  if (left) {
+    scrolls.set(left, left.scrollTop);
+    left.close();
+  }
   if (wanted && !wanted.open) {
     wanted.showModal();
-    wanted.scrollTop = 0;
-    $("h2", wanted).focus({ preventScroll: true });
+    wanted.scrollTop = fromEpisode ? scrolls.get(wanted) ?? 0 : 0;
+    const target = fromEpisode ? $(`.card[href="#${lastFilm.id}"]`, wanted) : $("h2", wanted);
+    target.focus({ preventScroll: true });
   }
+  lastFilm = wanted;
   document.body.classList.toggle("locked", Boolean(wanted));
 }
 
-films.forEach((film, index) => {
-  const play = $(".film-play", film);
+films.forEach((film) => {
+  // The arrows go through the films, or through the episodes of one series.
+  const group = films.filter((item) => item.dataset.parent === film.dataset.parent);
+  const index = group.indexOf(film);
   const bar = $(".film-bar", film);
   film.addEventListener("scroll", () => {
     bar.classList.toggle("is-solid", film.scrollTop > $(".film-hero", film).offsetHeight - 80);
@@ -921,7 +1356,7 @@ films.forEach((film, index) => {
     if (openedHere) {
       history.back();
     } else {
-      history.replaceState(null, "", location.pathname + location.search);
+      history.replaceState(null, "", film.dataset.parent ? `#${film.dataset.parent}` : location.pathname + location.search);
       showFilmFromAddress();
     }
   });
@@ -929,29 +1364,49 @@ films.forEach((film, index) => {
   $$("[data-step]", film).forEach((button) => {
     button.addEventListener("click", (event) => {
       event.preventDefault();
-      const next = films[(index + Number(button.dataset.step) + films.length) % films.length];
+      const next = group[(index + Number(button.dataset.step) + group.length) % group.length];
       location.replace(`#${next.id}`);
     });
   });
 
-  play?.addEventListener("click", (event) => {
+  $("[data-back]", film)?.addEventListener("click", () => film.close());
+
+  $$("[data-scroll]", film).forEach((button) => {
+    button.addEventListener("click", () => {
+      const block = document.getElementById(button.dataset.scroll);
+      block.scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+      $("h3", block).focus({ preventScroll: true });
+    });
+  });
+
+  // Every video of the sheet plays at the top of it: the film, the making of or one episode.
+  $$("[data-youtube]", film).forEach((play) => play.addEventListener("click", (event) => {
     if (!playsHere || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
+    stopPlayer(film);
     const hero = $(".film-hero", film);
     const player = make("iframe");
-    player.title = $("h2", film).textContent;
+    const episode = $(".card-title", play)?.textContent;
+    const now = play.closest(".episode-video") || play.dataset.now ? t("series.makingOf") : episode;
+    player.title = [$("h2", film).textContent, now].filter(Boolean).join(", ");
+    $(".film-now", film).textContent = now ?? "";
     player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     player.allowFullscreen = true;
     player.referrerPolicy = "strict-origin-when-cross-origin";
-    player.src = `https://www.youtube.com/embed/${play.dataset.youtube}?autoplay=1&playsinline=1&rel=0&hl=${currentLanguage}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+    player.src = `https://www.youtube.com/embed/${play.dataset.youtube}?autoplay=1&playsinline=1&rel=0&hl=${currentLanguage}&start=${play.dataset.start ?? 0}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
     player.addEventListener("load", () => {
       player.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}', "https://www.youtube.com");
     });
     hero.classList.add("has-player");
     hero.append(player);
     film.scrollTop = 0;
-    player.focus();
-  });
+    player.focus({ preventScroll: true });
+  }));
+});
+
+// Blockout and final image, one over the other
+$$(".compare input").forEach((range) => {
+  range.addEventListener("input", () => range.parentElement.style.setProperty("--split", `${range.value}%`));
 });
 
 // YouTube refuses to play inside a page when the browser hides the page's address (error 153).
@@ -1035,7 +1490,7 @@ function stopPreview(card) {
 }
 
 if (!calm) {
-  const cards = $$(".card");
+  const cards = $$(".card").filter((card) => $("video", card));
   if (matchMedia("(hover: hover)").matches) {
     cards.forEach((card) => {
       $("video", card).loop = true;
