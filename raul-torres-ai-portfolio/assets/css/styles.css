@@ -170,16 +170,6 @@ h1 { margin-left: -0.05em; font-weight: 300; font-size: clamp(54px, 7.4vw, 124px
 .about { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 96px); align-items: center; }
 .about:has(.more[open]) { align-items: start; }
 .portrait { width: 100%; height: auto; }
-/* The same soft edges as the cover: the sides, the top and a longer fade at the bottom. */
-.portrait, .cards:not(.cards-nsa) .frame {
-  --down: linear-gradient(transparent, #000 12%, #000 48%, rgba(0, 0, 0, 0.38) 78%, transparent);
-  --across: linear-gradient(90deg, transparent 0.5%, #000 12%, #000 88%, transparent 99.5%);
-  -webkit-mask: var(--across), var(--down);
-  -webkit-mask-composite: source-in;
-  mask: var(--across) intersect, var(--down);
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-}
 .about-copy > p, .about-copy .more p { margin-top: 20px; color: var(--mist); }
 .about-copy strong { color: var(--ice); }
 .about-copy h2 + p { margin-top: 28px; color: var(--ice); font-size: clamp(20px, 1.7vw, 25px); line-height: 1.45; }
