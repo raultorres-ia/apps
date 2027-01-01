@@ -56,7 +56,7 @@ const translations = {
     "series.credits": "Credits",
     "series.back": "Back to",
     "oneTake.e1.number": "Episode 1",
-    "series.watchEpisode": "Watch the episode",
+    "series.watchOn": "Watch it on",
     "oneTake.fact11": "Shot",
     "oneTake.e1.fact1": "45 seconds",
     "oneTake.fact12": "With credits",
@@ -86,6 +86,7 @@ const translations = {
     "oneTake.e1.credit6": "HappyWan, Seedream and GPT Image",
     "oneTake.e1.credit7": "Tools",
     "oneTake.e1.credit8": "Blender and DaVinci Resolve",
+    "series.watchEpisode": "Watch the episode",
     "oneTake.e1.synopsis": "Two astronauts, a couple, lose their ship and are left alone in space, joined by a cable. When the light in her helmet turns red, they have to decide what to do with the time they have left.",
     "oneTake.e1.path": "The camera’s path",
     "oneTake.e1.pathText": "It starts squeezed between the two of them inside the airlock, follows them out into space, circles her helmet and finds them together again. These six moments belong to the first 30 seconds of the shot.",
@@ -757,7 +758,7 @@ const translations = {
     "series.credits": "Créditos",
     "series.back": "Volver a",
     "oneTake.e1.number": "Capítulo 1",
-    "series.watchEpisode": "Ver el capítulo",
+    "series.watchOn": "Míralo en",
     "oneTake.fact11": "Plano",
     "oneTake.e1.fact1": "45 segundos",
     "oneTake.fact12": "Con los créditos",
@@ -787,6 +788,7 @@ const translations = {
     "oneTake.e1.credit6": "HappyWan, Seedream y GPT Image",
     "oneTake.e1.credit7": "Programas",
     "oneTake.e1.credit8": "Blender y DaVinci Resolve",
+    "series.watchEpisode": "Ver el capítulo",
     "oneTake.e1.synopsis": "Una pareja de astronautas pierde su nave y se queda sola en el espacio, unida por un cable. Cuando la luz del casco de ella pasa a rojo, tienen que decidir qué hacen con el tiempo que les queda.",
     "oneTake.e1.path": "El recorrido de la cámara",
     "oneTake.e1.pathText": "Empieza encajada entre los dos dentro de la esclusa, sale con ellos al espacio, rodea el casco de ella y los vuelve a encontrar juntos. Estos seis instantes son de los primeros 30 segundos del plano.",
@@ -1617,6 +1619,7 @@ function stopPlayer(film) {
   $("iframe", film)?.remove();
   $(".film-note", film)?.remove();
   $(".film-hero", film).classList.remove("has-player");
+  $(".episode-video", film)?.classList.remove("is-playing");
   $(".film-now", film).textContent = "";
 }
 
@@ -1722,13 +1725,22 @@ films.forEach((film) => {
   });
 
   // Every video of the sheet plays at the top of it: the film, the making of, an interview or one episode.
+  // The making of a ONE TAKE episode, and each of its parts, plays in its own frame further down.
   $$("[data-youtube]", film).forEach((play) => play.addEventListener("click", (event) => {
     if (!staysHere(event)) return;
     stopPlayer(film);
-    const now = play.closest(".episode-video") ? t("series.makingOf")
+    const box = play.closest(".episode-video");
+    const now = box ? t("series.makingOf")
       : play.dataset.now ? t(play.dataset.now)
       : $(".card-title", play.closest("li") ?? play)?.textContent;
     const player = makePlayer(play, [$("h2", film).textContent, now].filter(Boolean).join(", "));
+    if (box) {
+      box.classList.add("is-playing");
+      box.prepend(player);
+      player.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
+      player.focus({ preventScroll: true });
+      return;
+    }
     const hero = $(".film-hero", film);
     $(".film-now", film).textContent = now ?? "";
     hero.classList.add("has-player");
@@ -1806,8 +1818,9 @@ addEventListener("message", (event) => {
   const note = blockedNote(player.dataset.video);
   const film = player.closest(".film");
   if (film) {
+    const box = player.closest(".episode-video");
     stopPlayer(film);
-    $(".film-heading", film).append(note);
+    (box ? $("div", box) : $(".film-heading", film)).append(note);
   } else {
     player.replaceWith(note);
   }

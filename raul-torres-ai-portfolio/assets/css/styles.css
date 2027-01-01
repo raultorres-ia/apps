@@ -365,6 +365,8 @@ figcaption { margin-top: 10px; color: var(--mist); font-size: 15px; }
 .compare-labels { display: flex; justify-content: space-between; gap: 24px; margin-top: 12px; font-weight: 700; }
 .compare-note { color: var(--mist); font-size: 15px; }
 .episode-video { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(24px, 4vw, 72px); align-items: center; margin-top: clamp(44px, 5vw, 76px); }
+.episode-video iframe { width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; background: #000; scroll-margin: 88px 0 24px; }
+.episode-video.is-playing > .frame { display: none; }
 .episode-video ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin: 16px 0 0; padding: 0; list-style: none; }
 .episode-video li { border-top: 1px solid var(--line); }
 .episode-video li a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; text-decoration: none; }
@@ -398,6 +400,7 @@ figcaption { margin-top: 10px; color: var(--mist); font-size: 15px; }
 .take-strip li:nth-child(4n+1) > div { margin-left: calc(-1 * var(--side)); padding-left: var(--side); }
 .take-number { position: relative; color: var(--mist); line-height: 1.5; }
 .take-number::before { content: ""; position: absolute; left: 0; top: -37.5px; width: 24px; height: 24px; border: 3px solid var(--ice); border-radius: 50%; background: var(--night); transition: background 160ms; }
+.take-strip li:hover .card-title { color: var(--sky); }
 .take-strip li:hover .take-number::before { background: #ff2b20; }
 .take-strip li:last-child .take-number::after { content: ""; position: absolute; right: -25px; top: -34.5px; width: 18px; height: 18px; border-radius: 50%; background: #ff2b20; }
 .take-strip .card-title { display: block; margin-top: 2px; font-weight: 300; font-size: clamp(23px, 2.1vw, 32px); line-height: 1.15; text-decoration: none; }
@@ -406,9 +409,9 @@ figcaption { margin-top: 10px; color: var(--mist); font-size: 15px; }
 .take-links a { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; text-decoration-thickness: 1px; }
 .take-links a:hover { color: var(--sky); }
 .take-links small { font-weight: 400; font-size: 15px; }
-.take-strip .episode-nets { position: relative; z-index: 2; gap: 0; max-width: 220px; }
-.take-strip .episode-nets a { flex: 0 1 44px; width: auto; min-width: 0; }
-.film-heading .episode-nets { margin-top: 10px; }
+.film-heading .episode-nets { align-items: center; margin: 10px 0 0; }
+.film-heading .episode-nets span { margin-right: 6px; font-size: 16px; }
+.take-number small { margin-left: 8px; font-size: 15px; font-variant-numeric: tabular-nums; }
 .take-facts { padding: clamp(28px, 3vw, 48px) var(--side) clamp(56px, 7vw, 104px); }
 .take-facts .film-meta { margin-top: 0; }
 .episode .episode-path li span { border-top: 2px solid var(--ice); }
