@@ -9,6 +9,9 @@ const translations = {
     "hero.credit": "Frame from",
     "works.series": "Web series",
     "works.shorts": "Short films",
+    "film.blocked": "Your browser does not allow the film to play here. You can watch it on YouTube.",
+    "film.play": "Watch the film",
+    "elevator.nominee1Certificate": "Certificate",
     "film.close": "Close",
     "film.previous": "Previous",
     "film.next": "Next",
@@ -164,7 +167,7 @@ const translations = {
     "andSpring.tech5": "Music by Suno",
     "andSpring.tech6": "Editing by DaVinci Resolve Studio",
     "andSpring.awardsTitle": "AWARDS",
-    "andSpring.award1": "Clown International Film Festival 2026 - Paris - ",
+    "andSpring.award1": "Clown International Film Festival 2026 - Paris",
     "andSpring.award2": "Los Angeles Film and Documentary Awards 2026",
     "andSpring.award3": "Hollywood Stage Script Film Competition 2026",
     "andSpring.honorableMentionTitle": "HONORABLE MENTION",
@@ -172,12 +175,12 @@ const translations = {
     "andSpring.honorableMention2": "Los Angeles Short Film Awards 2026",
     "andSpring.honorableMention3": "Tokyo Film and Screenplay Awards 2026",
     "andSpring.nomineeTitle": "NOMINEE",
-    "andSpring.nominee1": "LAAIMPA 2026 - Los Angeles - ",
+    "andSpring.nominee1": "LAAIMPA 2026 - Los Angeles",
     "andSpring.nominee2": "The North Film Festival Madrid 2027 - Spain",
     "andSpring.certificate": "Certificate",
     "andSpring.finalistTitle": "FINALIST",
-    "andSpring.finalist1": "Elegant International Film Festival 2026 - India - ",
-    "andSpring.finalist2": "Zeal International Film Festival 2026 - Paris - ",
+    "andSpring.finalist1": "Elegant International Film Festival 2026 - India",
+    "andSpring.finalist2": "Zeal International Film Festival 2026 - Paris",
     "andSpring.finalist3": "Spring Time International Film Festival 2026 - India",
     "andSpring.officialSelectionTitle": "OFFICIAL SELECTION",
     "andSpring.officialSelection1": "Humro Cinema Film Fest 2026 - Nepal",
@@ -185,15 +188,15 @@ const translations = {
     "project.description1": "On one side, a mother and daughter survive war. On the other, they live in peace, unaware. Same moments. Two realities in sync… until everything breaks.",
     "project.watch": "WATCH VIDEO",
     "project.awardsTitle": "Awards",
-    "project.award1Text": "LAAIMPA WINNERS APRIL 2026 - Los Angeles - ",
+    "project.award1Text": "LAAIMPA WINNERS APRIL 2026 - Los Angeles",
     "project.award1Certificate": "Certificate",
-    "project.award2Text": "Zeal International Film Festival 2026 - Paris - ",
+    "project.award2Text": "Zeal International Film Festival 2026 - Paris",
     "project.award2Certificate": "Certificate",
-    "project.award3Text": "Hollywood Hype International Film Festival - ",
+    "project.award3Text": "Hollywood Hype International Film Festival",
     "project.award3Certificate": "Certificate",
-    "project.award4Text": "FilmNest International Film Festival - 2026 - India - ",
+    "project.award4Text": "FilmNest International Film Festival - 2026 - India",
     "project.award4Certificate": "Certificate",
-    "project.award5Text": "Script Symphony Award 2026 - India - ",
+    "project.award5Text": "Script Symphony Award 2026 - India",
     "project.award5Certificate": "Certificate",
     "project.award6": "Berlin Short Film Awards 2026",
     "project.award6Certificate": "Certificate",
@@ -203,9 +206,9 @@ const translations = {
     "project.finalist2": "Quarter-Finalist AI Film Awards INDIA",
     "project.finalist3": "Finalist AI London Film Festival 2026",
     "project.finalist4": "Filmovia International Film Festival 2026 - India",
-    "project.finalist5Text": "Humro Cinema Film Fest 2026 - Nepal - Best AI Film - ",
+    "project.finalist5Text": "Humro Cinema Film Fest 2026 - Nepal - Best AI Film",
     "project.finalist5Certificate": "Certificate",
-    "project.finalist6Text": "Cinevista Oasis Film Awards 2026 - Best AI Film - ",
+    "project.finalist6Text": "Cinevista Oasis Film Awards 2026 - Best AI Film",
     "project.finalist6Certificate": "Certificate",
     "project.nominationTitle": "NOMINATION",
     "project.nomination1": "BAIFF - Burano Artificial Intelligence Film Festival",
@@ -256,13 +259,13 @@ const translations = {
     "friday.credit1": "Concept, script, & direction: Raül Torres",
     "friday.credit2": "Character & Environment: Jordi Serra",
     "friday.officialSelectionTitle": "OFFICIAL SELECTION",
-    "friday.officialSelection1Prefix": "LAAIMPA Los Angeles AI Motion Pictures Awards September 2026 - ",
+    "friday.officialSelection1Prefix": "LAAIMPA Los Angeles AI Motion Pictures Awards September 2026",
     "friday.officialSelection1Certificate": "Certificate",
     "unfurnished.title": "UNFURNISHED",
     "unfurnished.description1": "A couple buys an unfurnished apartment to begin a new chapter of their lives together. As the empty space gradually fills with furniture, memories, and everyday objects, the home evolves alongside the life they build within its walls.",
     "unfurnished.watch": "WATCH VIDEO",
     "unfurnished.semiFinalistTitle": "SEMI-FINALIST",
-    "unfurnished.semiFinalist1Text": "Zeal International Film Festival 2026 - Paris - ",
+    "unfurnished.semiFinalist1Text": "Zeal International Film Festival 2026 - Paris",
     "unfurnished.semiFinalist1Certificate": "Certificate",
     "unfurnished.techTitle": "Technologies used",
     "unfurnished.tech1": "Assisted by ChatGPT 5.5",
@@ -298,17 +301,17 @@ const translations = {
     "elevator.finalistTitle": "Finalist",
     "elevator.finalist1": "SEOUL INTERNATIONAL AI Film Festival 2026",
     "elevator.finalist2": "Finalist AI London Film Festival 2026",
-    "elevator.finalist3Text": "Zeal International Film Festival 2026 - Paris - ",
+    "elevator.finalist3Text": "Zeal International Film Festival 2026 - Paris",
     "elevator.finalist3Certificate": "Certificate",
-    "elevator.finalist4Text": "FilmNest International Film Festival - 2026 - ",
+    "elevator.finalist4Text": "FilmNest International Film Festival - 2026",
     "elevator.finalist4Certificate": "Certificate",
     "elevator.finalist5": "Future Frames: Corfu International AI & Film Fest 2026",
     "elevator.finalist6": "Filmovia International Film Festival 2026 - India",
-    "elevator.finalist7Text": "Script Symphony Award 2026 - India - ",
+    "elevator.finalist7Text": "Script Symphony Award 2026 - India",
     "elevator.finalist7Certificate": "Certificate",
     "elevator.nomineeTitle": "Nomination",
     "elevator.nominee1Link": "Best Horror",
-    "elevator.nominee1Rest": ": LAAIMPA JUNE 2026 - Los Angeles",
+    "elevator.nominee1Rest": "Best Horror: LAAIMPA JUNE 2026 - Los Angeles",
     "elevator.techTitle": "Technologies used",
     "elevator.tech1": "Assisted by ChatGPT 5.5",
     "elevator.tech2": "Character and Environment Design by Midjourney 8.1",
@@ -360,6 +363,9 @@ const translations = {
     "hero.credit": "Fotograma de",
     "works.series": "Webseries",
     "works.shorts": "Cortometrajes",
+    "film.blocked": "Tu navegador no permite verlo aquí. Puedes verlo en YouTube.",
+    "film.play": "Ver el corto",
+    "elevator.nominee1Certificate": "Certificado",
     "film.close": "Cerrar",
     "film.previous": "Anterior",
     "film.next": "Siguiente",
@@ -515,7 +521,7 @@ const translations = {
     "andSpring.tech5": "Música por Suno",
     "andSpring.tech6": "Edición por DaVinci Resolve Studio",
     "andSpring.awardsTitle": "PREMIOS",
-    "andSpring.award1": "Clown International Film Festival 2026 - París - ",
+    "andSpring.award1": "Clown International Film Festival 2026 - París",
     "andSpring.award2": "Los Angeles Film and Documentary Awards 2026",
     "andSpring.award3": "Hollywood Stage Script Film Competition 2026",
     "andSpring.honorableMentionTitle": "MENCIÓN HONORÍFICA",
@@ -523,12 +529,12 @@ const translations = {
     "andSpring.honorableMention2": "Los Angeles Short Film Awards 2026",
     "andSpring.honorableMention3": "Tokyo Film and Screenplay Awards 2026",
     "andSpring.nomineeTitle": "NOMINADO",
-    "andSpring.nominee1": "LAAIMPA 2026 - Los Ángeles - ",
+    "andSpring.nominee1": "LAAIMPA 2026 - Los Ángeles",
     "andSpring.nominee2": "The North Film Festival Madrid 2027 - España",
     "andSpring.certificate": "Certificado",
     "andSpring.finalistTitle": "FINALISTA",
-    "andSpring.finalist1": "Elegant International Film Festival 2026 - India - ",
-    "andSpring.finalist2": "Zeal International Film Festival 2026 - París - ",
+    "andSpring.finalist1": "Elegant International Film Festival 2026 - India",
+    "andSpring.finalist2": "Zeal International Film Festival 2026 - París",
     "andSpring.finalist3": "Spring Time International Film Festival 2026 - India",
     "andSpring.officialSelectionTitle": "SELECCIÓN OFICIAL",
     "andSpring.officialSelection1": "Humro Cinema Film Fest 2026 - Nepal",
@@ -536,15 +542,15 @@ const translations = {
     "project.description1": "Por un lado, madre e hija sobreviven a la guerra. Por otro, viven en paz, ajenas. Los mismos momentos. Dos realidades sincronizadas… hasta que todo se rompe.",
     "project.watch": "VER VÍDEO",
     "project.awardsTitle": "Premios",
-    "project.award1Text": "LAAIMPA WINNERS APRIL 2026 - Los Ángeles - ",
+    "project.award1Text": "LAAIMPA WINNERS APRIL 2026 - Los Ángeles",
     "project.award1Certificate": "Certificado",
-    "project.award2Text": "Zeal International Film Festival 2026 - París - ",
+    "project.award2Text": "Zeal International Film Festival 2026 - París",
     "project.award2Certificate": "Certificado",
-    "project.award3Text": "Hollywood Hype International Film Festival - ",
+    "project.award3Text": "Hollywood Hype International Film Festival",
     "project.award3Certificate": "Certificado",
-    "project.award4Text": "FilmNest International Film Festival - 2026 - India - ",
+    "project.award4Text": "FilmNest International Film Festival - 2026 - India",
     "project.award4Certificate": "Certificado",
-    "project.award5Text": "Script Symphony Award 2026 - India - ",
+    "project.award5Text": "Script Symphony Award 2026 - India",
     "project.award5Certificate": "Certificado",
     "project.award6": "Berlin Short Film Awards 2026",
     "project.award6Certificate": "Certificado",
@@ -554,9 +560,9 @@ const translations = {
     "project.finalist2": "Cuartofinalista en AI Film Awards India",
     "project.finalist3": "Finalista en AI London Film Festival 2026",
     "project.finalist4": "Filmovia International Film Festival 2026 - India",
-    "project.finalist5Text": "Humro Cinema Film Fest 2026 - Nepal - Mejor Película de IA - ",
+    "project.finalist5Text": "Humro Cinema Film Fest 2026 - Nepal - Mejor Película de IA",
     "project.finalist5Certificate": "Certificado",
-    "project.finalist6Text": "Cinevista Oasis Film Awards 2026 - Mejor Película de IA - ",
+    "project.finalist6Text": "Cinevista Oasis Film Awards 2026 - Mejor Película de IA",
     "project.finalist6Certificate": "Certificado",
     "project.nominationTitle": "NOMINACIONES",
     "project.nomination1": "BAIFF - Burano Artificial Intelligence Film Festival",
@@ -607,13 +613,13 @@ const translations = {
     "friday.credit1": "Concepto, guion y dirección: Raül Torres",
     "friday.credit2": "Personajes y entornos: Jordi Serra",
     "friday.officialSelectionTitle": "SELECCIÓN OFICIAL",
-    "friday.officialSelection1Prefix": "LAAIMPA Los Angeles AI Motion Pictures Awards septiembre de 2026 - ",
+    "friday.officialSelection1Prefix": "LAAIMPA Los Angeles AI Motion Pictures Awards septiembre de 2026",
     "friday.officialSelection1Certificate": "Certificado",
     "unfurnished.title": "UNFURNISHED",
     "unfurnished.description1": "Una pareja compra un apartamento sin amueblar para comenzar una nueva etapa de sus vidas juntos. A medida que el espacio vacío se llena poco a poco de muebles, recuerdos y objetos cotidianos, el hogar evoluciona junto con la vida que construyen entre sus paredes.",
     "unfurnished.watch": "VER VÍDEO",
     "unfurnished.semiFinalistTitle": "SEMIFINALISTA",
-    "unfurnished.semiFinalist1Text": "Zeal International Film Festival 2026 - París - ",
+    "unfurnished.semiFinalist1Text": "Zeal International Film Festival 2026 - París",
     "unfurnished.semiFinalist1Certificate": "Certificado",
     "unfurnished.techTitle": "Tecnologías utilizadas",
     "unfurnished.tech1": "Asistido por ChatGPT 5.5",
@@ -649,17 +655,17 @@ const translations = {
     "elevator.finalistTitle": "Finalista",
     "elevator.finalist1": "SEOUL INTERNATIONAL AI Film Festival 2026",
     "elevator.finalist2": "Finalista en AI London Film Festival 2026",
-    "elevator.finalist3Text": "Zeal International Film Festival 2026 - París - ",
+    "elevator.finalist3Text": "Zeal International Film Festival 2026 - París",
     "elevator.finalist3Certificate": "Certificado",
-    "elevator.finalist4Text": "FilmNest International Film Festival - 2026 - ",
+    "elevator.finalist4Text": "FilmNest International Film Festival - 2026",
     "elevator.finalist4Certificate": "Certificado",
     "elevator.finalist5": "Future Frames: Corfu International AI & Film Fest 2026",
     "elevator.finalist6": "Filmovia International Film Festival 2026 - India",
-    "elevator.finalist7Text": "Script Symphony Award 2026 - India - ",
+    "elevator.finalist7Text": "Script Symphony Award 2026 - India",
     "elevator.finalist7Certificate": "Certificado",
     "elevator.nomineeTitle": "Nominación",
     "elevator.nominee1Link": "Mejor terror",
-    "elevator.nominee1Rest": ": LAAIMPA JUNIO 2026 - Los Ángeles",
+    "elevator.nominee1Rest": "Mejor terror: LAAIMPA JUNIO 2026 - Los Ángeles",
     "elevator.techTitle": "Tecnologías utilizadas",
     "elevator.tech1": "Asistido por ChatGPT 5.5",
     "elevator.tech2": "Diseño de personajes y entornos por Midjourney 8.1",
@@ -802,6 +808,44 @@ function readAwards() {
   );
 }
 
+function make(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text) element.textContent = text;
+  return element;
+}
+
+// A festival laurel: what it won, the festival, where; and below, the film and its certificate.
+function laurelCard(award) {
+  let [festival, ...place] = award.name.split(" - ");
+  let kind = t(`awards.one.${award.category}`);
+  const placed = festival.match(/^((?:quarter-|cuarto)?finalista?)\s+(?:en\s+)?(.+)$/i);
+  if (placed) [, kind, festival] = placed;
+
+  const card = make("li");
+  const wreath = make("div", "wreath");
+  const text = make("p");
+  text.append(make("span", "", kind), " ", make("strong", "", festival), " ");
+  if (place.length) text.append(make("span", "", place.join(", ")));
+  wreath.innerHTML = '<svg aria-hidden="true"><use href="#laurel"/></svg><svg aria-hidden="true"><use href="#laurel"/></svg>';
+  wreath.firstChild.after(text);
+
+  const links = make("p", "wreath-links");
+  const film = make("a", "", $("h2", award.film).textContent);
+  film.href = `#${award.film.id}`;
+  links.append(film);
+  if (award.certificate) {
+    const link = make("a", "", t("film.certificate"));
+    link.href = award.certificate;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.setAttribute("aria-label", `${t("film.certificate")}: ${award.name}`);
+    links.append(" ", link);
+  }
+  card.append(wreath, links);
+  return card;
+}
+
 function renderAwards() {
   const awards = readAwards();
   const present = categories.map(([id]) => id).filter((id) => awards.some((award) => award.category === id));
@@ -811,11 +855,11 @@ function renderAwards() {
   filters.replaceChildren(
     ...[...present, "all"].map((id) => {
       const button = document.createElement("button");
-      const count = document.createElement("span");
+      const count = document.createElement("strong");
       button.type = "button";
       button.setAttribute("aria-pressed", String(id === currentCategory));
       count.textContent = id === "all" ? awards.length : awards.filter((award) => award.category === id).length;
-      button.append(t(`awards.${id}`), " ", count);
+      button.append(count, " ", t(`awards.${id}`));
       button.addEventListener("click", () => {
         currentCategory = id;
         renderAwards();
@@ -828,31 +872,7 @@ function renderAwards() {
   $("#award-list").replaceChildren(
     ...awards
       .filter((award) => currentCategory === "all" || award.category === currentCategory)
-      .map((award) => {
-        const row = document.createElement("li");
-        const name = document.createElement("span");
-        const film = document.createElement("a");
-        name.className = "award-name";
-        name.textContent = award.name;
-        if (currentCategory === "all") {
-          const kind = document.createElement("small");
-          kind.textContent = t(`awards.one.${award.category}`);
-          name.append(kind);
-        }
-        film.href = `#${award.film.id}`;
-        film.textContent = $("h2", award.film).textContent;
-        row.append(name, film);
-        if (award.certificate) {
-          const link = document.createElement("a");
-          link.href = award.certificate;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.textContent = t("film.certificate");
-          link.setAttribute("aria-label", `${t("film.certificate")}: ${award.name}`);
-          row.append(link);
-        }
-        return row;
-      })
+      .map(laurelCard)
   );
 
   $$("[data-recognition]").forEach((label) => {
@@ -868,11 +888,11 @@ function renderAwards() {
 
 // ---------------------------------------------------------------- Films: the address (#buzz) decides which one is open
 let openedHere = false;
+let playsHere = location.protocol.startsWith("http"); // A page opened as a file cannot embed YouTube.
 
 function stopPlayer(film) {
-  const player = $("iframe", film);
-  if (!player) return;
-  player.replaceWith(film.screen);
+  $("iframe", film)?.remove();
+  $(".film-hero", film).classList.remove("has-player");
 }
 
 function showFilmFromAddress() {
@@ -889,7 +909,11 @@ function showFilmFromAddress() {
 }
 
 films.forEach((film, index) => {
-  film.screen = $(".film-screen", film);
+  const play = $(".film-play", film);
+  const bar = $(".film-bar", film);
+  film.addEventListener("scroll", () => {
+    bar.classList.toggle("is-solid", film.scrollTop > $(".film-hero", film).offsetHeight - 80);
+  }, { passive: true });
 
   film.addEventListener("close", () => {
     stopPlayer(film);
@@ -903,27 +927,58 @@ films.forEach((film, index) => {
   });
 
   $$("[data-step]", film).forEach((button) => {
-    button.addEventListener("click", () => {
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
       const next = films[(index + Number(button.dataset.step) + films.length) % films.length];
       location.replace(`#${next.id}`);
     });
   });
 
-  film.screen.addEventListener("click", (event) => {
-    const id = film.screen.dataset.youtube;
-    if (!id || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  play?.addEventListener("click", (event) => {
+    if (!playsHere || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
-    const player = document.createElement("iframe");
-    player.className = "film-screen";
-    player.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&hl=${currentLanguage}`;
+    const hero = $(".film-hero", film);
+    const player = make("iframe");
     player.title = $("h2", film).textContent;
     player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     player.allowFullscreen = true;
     player.referrerPolicy = "strict-origin-when-cross-origin";
-    film.screen.replaceWith(player);
+    player.src = `https://www.youtube.com/embed/${play.dataset.youtube}?autoplay=1&playsinline=1&rel=0&hl=${currentLanguage}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+    player.addEventListener("load", () => {
+      player.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}', "https://www.youtube.com");
+    });
+    hero.classList.add("has-player");
+    hero.append(player);
+    film.scrollTop = 0;
     player.focus();
   });
 });
+
+// YouTube refuses to play inside a page when the browser hides the page's address (error 153).
+// Then the film sheet comes back and its button opens YouTube instead.
+function playOnYouTube() {
+  playsHere = false;
+  $$(".film-play span").forEach((label) => {
+    label.dataset.i18n = "film.youtube";
+    label.textContent = t("film.youtube");
+  });
+  $$(".film-play + .text-link").forEach((link) => link.remove());
+}
+
+addEventListener("message", (event) => {
+  if (event.origin !== "https://www.youtube.com" || typeof event.data !== "string") return;
+  const film = films.find((item) => $("iframe", item)?.contentWindow === event.source);
+  if (!film || !event.data.includes('"onError"')) return;
+  stopPlayer(film);
+  playOnYouTube();
+  const note = make("p", "film-note", t("film.blocked"));
+  note.dataset.i18n = "film.blocked";
+  note.setAttribute("role", "status");
+  $(".film-heading", film).append(note);
+  $(".film-play", film).focus();
+});
+
+if (!playsHere) playOnYouTube();
 
 addEventListener("hashchange", (event) => {
   const before = new URL(event.oldURL).hash;
@@ -948,7 +1003,7 @@ document.addEventListener("click", (event) => {
   const original = link.getAttribute("href");
   const name = original.split("/").pop().replace(/\.\w+$/, "");
   const image = $("img", viewer);
-  const item = link.closest(".film-info li:not(.platform-list li)");
+  const item = link.closest(".film-recognition li:not(.platform-list li)");
   const title = link.getAttribute("aria-label") ?? (item ? awardName(item) : link.textContent);
 
   // A lighter copy lives in certificates/web; without one, the original is shown.

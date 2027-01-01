@@ -122,9 +122,10 @@ h1 { margin-left: -0.05em; font-weight: 300; font-size: clamp(58px, 10vw, 176px)
 .hero-credit { position: absolute; right: var(--side); bottom: clamp(48px, 8vh, 92px); padding: 10px 0; font-size: 15px; text-decoration-color: var(--mist); }
 
 /* ---------- Films */
-#works { padding-top: clamp(40px, 5vw, 72px); }
+#works { padding-top: 0; }
 .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 3vw, 48px) clamp(16px, 1.6vw, 26px); margin-top: 28px; }
-.cards-series { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: clamp(56px, 7vw, 104px); }
+.cards-series { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cards + h2 { margin-top: clamp(56px, 7vw, 104px); }
 .card { display: block; text-decoration: none; }
 .card > span { display: block; }
 .frame { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: var(--deep); }
@@ -140,20 +141,25 @@ h1 { margin-left: -0.05em; font-weight: 300; font-size: clamp(58px, 10vw, 176px)
 .card-awards { color: var(--dusk); }
 .card-awards:empty { display: none !important; }
 
-/* ---------- Awards */
-.light { background: var(--snow); color: var(--ink); color-scheme: light; }
-.light :focus-visible { outline-color: #a03c1e; }
-.award-filters { display: flex; flex-wrap: wrap; gap: 4px clamp(18px, 2.4vw, 38px); margin-top: 28px; border-bottom: 1px solid var(--ink); }
-.award-filters button { min-height: 48px; padding-bottom: 2px; border-bottom: 4px solid transparent; color: var(--slate); }
-.award-filters button:hover { color: var(--ink); }
-.award-filters [aria-pressed="true"] { border-color: var(--ink); color: var(--ink); font-weight: 700; }
-.award-filters span { margin-left: 4px; font-variant-numeric: tabular-nums; }
-.award-list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 17em) 7em; gap: 4px 28px; align-items: center; min-height: 64px; padding: 8px 0; border-bottom: 1px solid rgba(10, 18, 32, 0.2); }
-.award-name { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.3; }
-.award-name small { display: block; color: var(--slate); font-size: 15px; }
-.award-list a { display: inline-flex; align-items: center; min-height: 44px; text-decoration-thickness: 1px; }
-.award-list a:hover { text-decoration-thickness: 2px; }
-.award-list a:nth-child(3) { justify-self: end; font-weight: 700; }
+/* ---------- Awards: festival laurels on the dusk of the film */
+.dusk, .film-recognition { background: var(--dusk); color: var(--ink); color-scheme: light; }
+.dusk :focus-visible, .film-recognition :focus-visible { outline-color: var(--ink); }
+.award-filters { display: flex; flex-wrap: wrap; gap: 20px clamp(24px, 3.4vw, 60px); margin-top: 32px; }
+.award-filters button { display: grid; justify-items: start; align-content: start; padding-bottom: 8px; border-bottom: 4px solid transparent; line-height: 1.3; text-align: left; }
+.award-filters strong { font-weight: 300; font-size: clamp(44px, 4.6vw, 76px); line-height: 1; font-variant-numeric: tabular-nums; }
+.award-filters button:hover { border-color: rgba(10, 18, 32, 0.35); }
+.award-filters [aria-pressed="true"] { border-color: var(--ink); font-weight: 700; }
+.award-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: clamp(40px, 4.4vw, 68px) clamp(20px, 2.4vw, 40px); margin-top: clamp(40px, 5vw, 72px); }
+.award-list li { display: flex; flex-direction: column; text-align: center; }
+.wreath { display: grid; grid-template-columns: 62px minmax(0, 1fr) 62px; gap: 2px; align-items: center; flex: 1; width: 100%; max-width: 336px; margin: 0 auto; }
+.wreath svg { width: 62px; height: 124px; }
+.wreath svg:last-child { transform: scaleX(-1); }
+.wreath p { line-height: 1.3; text-wrap: balance; }
+.wreath p > * { display: block; }
+.wreath strong { margin: 4px 0; font-size: 19px; line-height: 1.22; }
+.wreath-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; margin-top: 4px; }
+.wreath-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration-thickness: 1px; }
+.wreath-links a:hover { text-decoration-thickness: 2px; }
 
 /* ---------- About */
 .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(32px, 6vw, 110px); align-items: start; }
@@ -184,51 +190,71 @@ blockquote { max-width: 24em; margin: 40px 0 32px; color: var(--dusk); font-weig
 
 /* ---------- Contact and footer */
 .contact { background: var(--deep); }
-.contact ul { display: flex; flex-wrap: wrap; gap: 8px clamp(24px, 4vw, 64px); margin-top: 24px; }
-.contact a { display: inline-flex; align-items: center; min-height: 48px; font-size: clamp(20px, 1.9vw, 28px); text-decoration-thickness: 1px; }
+.contact ul { display: flex; flex-wrap: wrap; gap: 12px clamp(28px, 5vw, 84px); margin-top: 32px; }
+.contact li a { display: inline-flex; align-items: center; gap: 14px; min-height: 56px; font-size: 20px; text-decoration: none; }
+.contact svg { width: 34px; height: 34px; fill: currentColor; transition: color 160ms; }
 .contact a:hover { color: var(--dusk); }
 .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; padding: 24px var(--side); background: var(--deep); color: var(--mist); font-size: 15px; }
 
 /* ---------- Film sheet */
 dialog { border: 0; padding: 0; color: var(--ice); background: var(--night); }
 dialog::backdrop { background: rgba(3, 5, 9, 0.86); }
-.film { width: min(1240px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0 auto; overflow-y: auto; overscroll-behavior: contain; }
+.film { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; overflow-y: auto; overscroll-behavior: contain; }
 .film[open] { animation: rise 260ms ease-out; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
-.film-bar { position: sticky; z-index: 2; top: 0; display: flex; align-items: center; gap: 28px; min-height: 56px; padding: 0 clamp(20px, 4vw, 48px); background: var(--night); }
-.film-bar button { min-height: 44px; }
-.film-bar button:hover { text-decoration: underline; text-underline-offset: 0.25em; }
-.film-close { margin-left: auto; font-weight: 700; color: var(--dusk); }
-.film-screen { position: relative; display: block; width: 100%; max-width: calc((100dvh - 210px) * 16 / 9); margin: 0 auto; aspect-ratio: 16 / 9; border: 0; background: #000; }
-.film-screen img { width: 100%; height: 100%; object-fit: cover; }
-.play { position: absolute; inset: 0; margin: auto; display: grid; place-items: center; width: clamp(64px, 8vw, 96px); aspect-ratio: 1; border-radius: 50%; background: var(--ice); color: var(--ink); transition: background 160ms; }
-.play svg { width: 46%; fill: currentColor; }
-.film-screen:hover .play { background: var(--dusk); }
-.film-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px clamp(32px, 5vw, 72px); padding: 36px clamp(20px, 4vw, 48px) 72px; }
-.project-description { margin-top: 18px; }
+.film-bar { position: sticky; z-index: 2; top: 0; display: flex; align-items: center; justify-content: flex-end; gap: 8px; height: 64px; margin-bottom: -64px; padding: 0 var(--side); transition: background 200ms; }
+.film-bar.is-solid { background: var(--night); }
+.film-bar button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 44px; min-height: 44px; }
+.film-bar button:hover { color: var(--dusk); }
+.film-bar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; }
+.film-bar [data-close] { margin-left: 16px; font-weight: 700; }
+.film-hero { position: relative; display: flex; align-items: flex-end; height: 82dvh; min-height: 420px; overflow: hidden; isolation: isolate; }
+.film-hero > img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; }
+.film-hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, var(--night) 0, rgba(7, 11, 19, 0.66) 24%, transparent 58%), linear-gradient(180deg, rgba(7, 11, 19, 0.72), transparent 120px); }
+.film-heading { padding: 0 var(--side) clamp(24px, 4vh, 44px); }
+.film-heading h2 { margin-left: -0.04em; font-size: clamp(46px, 8vw, 132px); line-height: 0.98; letter-spacing: -0.01em; }
+.film-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; margin-top: 26px; }
+.film-actions .text-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--ice); }
+.film-actions .text-link:hover { color: var(--dusk); }
+.film-note { margin-top: 14px; }
+.film-play { gap: 12px; }
+.film-play svg { width: 20px; height: 20px; fill: currentColor; }
+.film-hero.has-player { padding-top: 64px; background: #000; }
+.has-player > img, .has-player::before, .has-player .film-heading { display: none; }
+.film-hero iframe { width: 100%; height: 100%; border: 0; }
+.film-intro { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px clamp(32px, 6vw, 110px); align-items: center; padding: clamp(36px, 5vw, 72px) var(--side) clamp(56px, 7vw, 104px); }
+.film-poster { width: min(100%, 360px); height: auto; }
+.project-description { max-width: 36em; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.55; }
 .project-description p + p { margin-top: 12px; }
-.film-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; margin-top: 26px; }
+.film-meta { display: flex; flex-wrap: wrap; gap: 18px clamp(28px, 3.4vw, 56px); margin-top: 34px; }
 .film-meta dt { color: var(--mist); font-size: 15px; line-height: 1.4; }
-.film-meta dd { line-height: 1.35; }
-.film-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; margin-top: 24px; }
-.film-actions .text-link { display: inline-flex; align-items: center; min-height: 44px; }
-.film-poster { width: min(100%, 340px); margin-top: 32px; }
-.film-info { display: grid; gap: 30px; align-content: start; }
-.film-info h3 { margin-bottom: 6px; font-weight: 700; font-size: 20px; line-height: 1.3; }
-.film-info :is(.project-awards, .project-nominee, .project-nomination, .project-honorable-mention, .project-finalist, .project-semi-finalist, .project-official-selection) h3 { text-transform: lowercase; }
-.film-info h3::first-letter { text-transform: uppercase; }
-.film-info li { padding: 9px 0; border-top: 1px solid var(--line); line-height: 1.45; }
-.project-tech li, .project-credits li { color: var(--mist); }
-.award-certificate-link, .award-interview-link, .platform-links a { color: var(--dusk); font-weight: 700; text-decoration-thickness: 1px; }
-.award-certificate-link:hover, .award-interview-link:hover, .platform-links a:hover { color: var(--ice); }
-.award-interview-link { display: block; width: fit-content; margin-top: 4px; }
-.platform-list p { margin-top: 6px; color: var(--mist); }
-.platform-list .cultural-recognition-certificate { color: var(--ice); }
+.film-meta dd { font-size: 18px; line-height: 1.35; }
+.film-recognition { padding: clamp(24px, 3vw, 44px) var(--side); }
+.film-recognition > section { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 8px clamp(32px, 6vw, 110px); padding: 26px 0; }
+.film-recognition > section + section { border-top: 1px solid rgba(10, 18, 32, 0.3); }
+.film-recognition h3 { font-weight: 300; font-size: clamp(28px, 2.7vw, 42px); line-height: 1.1; text-transform: lowercase; }
+.film-recognition h3::first-letter { text-transform: uppercase; }
+.film-recognition > section > :not(h3) { grid-column: 2; }
+.film-recognition li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; padding: 7px 0; font-size: 18px; line-height: 1.45; }
+.film-recognition a { font-weight: 700; text-decoration-thickness: 1px; }
+.film-recognition a:hover { text-decoration-thickness: 2px; }
+.film-recognition .award-interview-link { width: 100%; }
+.film-recognition .platform-list li { display: block; }
+.film-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 40px clamp(32px, 6vw, 110px); padding: clamp(48px, 6vw, 88px) var(--side); }
+.film-notes h3 { margin-bottom: 10px; font-weight: 700; font-size: 20px; line-height: 1.3; }
+.film-notes li { padding: 6px 0; color: var(--mist); line-height: 1.45; }
+.film-notes a { color: var(--dusk); font-weight: 700; text-decoration-thickness: 1px; }
+.film-notes a:hover { color: var(--ice); }
+.platform-list p { margin-top: 6px; }
 .platform-links { display: flex; gap: 24px; margin-top: 8px; }
+.film-next { position: relative; display: flex; align-items: center; min-height: 220px; padding: 32px var(--side); overflow: hidden; isolation: isolate; text-decoration: none; }
+.film-next img { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; opacity: 0.34; transition: opacity 220ms; }
+.film-next:hover img { opacity: 0.6; }
+.film-next strong { display: block; font-weight: 300; font-size: clamp(36px, 5vw, 76px); line-height: 1.05; }
 
 /* ---------- Certificate viewer */
 .viewer { width: fit-content; max-width: min(1200px, 96vw); max-height: 96dvh; margin: auto; background: var(--deep); }
-.viewer .film-bar { background: var(--deep); padding: 6px 20px; }
+.viewer .film-bar { height: auto; min-height: 56px; margin: 0; justify-content: space-between; background: var(--deep); padding: 6px 20px; }
 .viewer .film-bar p { line-height: 1.35; }
 .viewer img { width: auto; max-width: 100%; max-height: calc(96dvh - 72px); margin: 0 auto; min-height: 200px; }
 
@@ -243,14 +269,21 @@ dialog::backdrop { background: rgba(3, 5, 9, 0.86); }
 }
 
 @media (max-width: 760px) {
-  .about, .film-body { grid-template-columns: minmax(0, 1fr); }
+  .about, .film-intro, .film-recognition > section { grid-template-columns: minmax(0, 1fr); }
+  .film-recognition > section > :not(h3) { grid-column: 1; }
+  .film-hero { height: 62dvh; }
+  .film-hero.has-player { height: auto; min-height: 0; }
+  .film-hero iframe { aspect-ratio: 16 / 9; height: auto; }
+  .film-intro > div { order: -1; }
+  .film-recognition li { padding: 10px 0; }
+  .film-recognition li a { padding: 6px 0; }
+  .contact ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
+  .award-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 16px; }
   .portrait { max-width: 420px; }
   .cards-series { grid-template-columns: minmax(0, 1fr); }
   .hero-image { object-position: 55% 50%; }
   .hero-content { padding-bottom: 88px; }
   .hero-credit { right: auto; left: var(--side); bottom: 24px; }
-  .award-list li { grid-template-columns: minmax(0, 1fr) auto; padding: 14px 0 6px; }
-  .award-name { grid-column: 1 / -1; }
   .credentials summary { grid-template-columns: minmax(0, 1fr) 24px; }
   .cred-name, .cred-role { grid-column: 1; }
   .credentials summary::after { grid-area: 1 / 2 / 3 / 3; }
